@@ -1,0 +1,115 @@
+{
+  "model_name": "Video Edit Detection System (Two-Stage v3 - Real Clips)",
+  "version": "3.1.0",
+  "date": "2026-11-13",
+  "training_data_description": "real source clips",
+  "num_real_source_clips": 10,
+  "total_generated_videos": 100,
+  "architecture": {
+    "stage_1_cut_detector": {
+      "type": "RandomForestClassifier",
+      "n_estimators": 100,
+      "max_depth": 18,
+      "input_dimensions": 837,
+      "stacked_window": "+/-15 frame pairs"
+    },
+    "stage_2_classifier": "Rule-based temporal decision cascade (Insertion -> Duplication -> Deletion)",
+    "separate_framedrop_detector": {
+      "type": "RandomForestClassifier",
+      "n_estimators": 100,
+      "max_depth": 18,
+      "input_dimensions": 837
+    }
+  },
+  "operating_thresholds": {
+    "thresh_cut": 0.4,
+    "thresh_fd": 0.15
+  },
+  "leave_one_source_out_validation_metrics": {
+    "training_data": "real source clips",
+    "macro_f1": 0.3799,
+    "video_level_accuracy": 0.73,
+    "false_positives_per_clean_video": 0.4,
+    "mean_boundary_error_frames": 0.15,
+    "per_class": {
+      "deletion": {
+        "precision": 0.5385,
+        "recall": 0.35,
+        "f1": 0.4242,
+        "tp": 7,
+        "fp": 6,
+        "fn": 13,
+        "mean_boundary_error_frames": 0.0
+      },
+      "duplication": {
+        "precision": 0.2791,
+        "recall": 0.6,
+        "f1": 0.381,
+        "tp": 12,
+        "fp": 31,
+        "fn": 8,
+        "mean_boundary_error_frames": 0.38
+      },
+      "frame_drop": {
+        "precision": 0.0455,
+        "recall": 0.05,
+        "f1": 0.0476,
+        "tp": 1,
+        "fp": 21,
+        "fn": 19,
+        "mean_boundary_error_frames": 1.0
+      },
+      "insertion": {
+        "precision": 0.5714,
+        "recall": 0.8,
+        "f1": 0.6667,
+        "tp": 16,
+        "fp": 12,
+        "fn": 4,
+        "mean_boundary_error_frames": 0.0
+      }
+    },
+    "nested_fold_thresholds": {
+      "src_01.MOV": {
+        "thresh_cut": 0.4,
+        "thresh_fd": 0.15
+      },
+      "src_02.MOV": {
+        "thresh_cut": 0.4,
+        "thresh_fd": 0.15
+      },
+      "src_03.MOV": {
+        "thresh_cut": 0.4,
+        "thresh_fd": 0.2
+      },
+      "src_04.MOV": {
+        "thresh_cut": 0.4,
+        "thresh_fd": 0.15
+      },
+      "src_05.MOV": {
+        "thresh_cut": 0.4,
+        "thresh_fd": 0.25
+      },
+      "src_06.MOV": {
+        "thresh_cut": 0.4,
+        "thresh_fd": 0.25
+      },
+      "src_07.MOV": {
+        "thresh_cut": 0.4,
+        "thresh_fd": 0.15
+      },
+      "src_08.MP4": {
+        "thresh_cut": 0.4,
+        "thresh_fd": 0.25
+      },
+      "src_10.MP4": {
+        "thresh_cut": 0.4,
+        "thresh_fd": 0.25
+      },
+      "src_17.MP4": {
+        "thresh_cut": 0.4,
+        "thresh_fd": 0.25
+      }
+    }
+  }
+}

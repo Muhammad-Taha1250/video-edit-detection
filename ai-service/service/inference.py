@@ -49,12 +49,16 @@ def decode_video_ffmpeg(
     video_path: Path,
     target_fps: float = 30.0,
     max_long_side: int = 320,
-) -> tuple[list[np.ndarray], float, int, float]:
+) -> tuple[list[np.ndarray], float, int, float, Optional[np.ndarray]]:
     """
     Decodes video frames using ffmpeg piped rawvideo with autorotation,
     fps normalization (target_fps=30), and scaling to long side 320.
-    Tries -hwaccel videotoolbox first and falls back to software decode on failure.
-    Returns: (frames, orig_fps, orig_total_frames, orig_duration).
+    Defaults to software decode. Hardware decode (-hwaccel videotoolbox) is
+    used only when USE_HWACCEL=1 is set.
+    For high-frame-rate videos (stride > 1), decodes once at the original frame rate,
+    computes full-rate grayscale pixel_mad on the fly (retaining only that 1-D array),
+    and returns every stride-th frame for feature extraction.
+    Returns: (frames, orig_fps, orig_total_frames, orig_duration, full_rate_mad).
     """
     cap = cv2.VideoCapture(str(video_path))
     if not cap.isOpened():
@@ -64,47 +68,118 @@ def decode_video_ffmpeg(
     cap.release()
     orig_duration = float(orig_total / orig_fps) if orig_fps > 0 else 0.0
 
-    vf = f"scale={max_long_side}:{max_long_side}:force_original_aspect_ratio=decrease,fps={target_fps}"
+    stride = max(1, int(round(orig_fps / target_fps)))
 
-    raw_bytes = None
+    # Software decode by default; use hardware acceleration only when USE_HWACCEL=1
+    candidate_hw_args = (
+        [["-hwaccel", "videotoolbox"], []]
+        if os.environ.get("USE_HWACCEL") == "1"
+        else [[]]
+    )
+
+    frames: list[np.ndarray] = []
+    full_rate_mad: Optional[np.ndarray] = None
     h, w = 0, 0
 
-    # 1. Try hardware acceleration (-hwaccel videotoolbox) first; fallback to software decode
-    for hw_args in [["-hwaccel", "videotoolbox"], []]:
-        try:
-            probe_cmd = (
-                ["ffmpeg", "-v", "error"]
-                + hw_args
-                + ["-i", str(video_path), "-vf", vf, "-vframes", "1", "-f", "image2", "-vcodec", "png", "-"]
-            )
-            png_bytes = subprocess.check_output(probe_cmd, stderr=subprocess.PIPE)
-            first_frame = cv2.imdecode(np.frombuffer(png_bytes, np.uint8), cv2.IMREAD_COLOR)
-            if first_frame is None:
+    if stride == 1:
+        # Standard 30 fps video: use existing ffmpeg filter with target_fps
+        vf = f"scale={max_long_side}:{max_long_side}:force_original_aspect_ratio=decrease,fps={target_fps}"
+        raw_bytes = None
+        for hw_args in candidate_hw_args:
+            try:
+                probe_cmd = (
+                    ["ffmpeg", "-v", "error"]
+                    + hw_args
+                    + ["-i", str(video_path), "-vf", vf, "-vframes", "1", "-f", "image2", "-vcodec", "png", "-"]
+                )
+                png_bytes = subprocess.check_output(probe_cmd, stderr=subprocess.PIPE)
+                first_frame = cv2.imdecode(np.frombuffer(png_bytes, np.uint8), cv2.IMREAD_COLOR)
+                if first_frame is None:
+                    continue
+                cur_h, cur_w = first_frame.shape[:2]
+
+                read_cmd = (
+                    ["ffmpeg", "-v", "error"]
+                    + hw_args
+                    + ["-i", str(video_path), "-vf", vf, "-f", "rawvideo", "-pix_fmt", "bgr24", "-"]
+                )
+                raw_bytes = subprocess.check_output(read_cmd, stderr=subprocess.PIPE)
+                if not raw_bytes:
+                    continue
+                h, w = cur_h, cur_w
+                break
+            except Exception:
                 continue
-            cur_h, cur_w = first_frame.shape[:2]
 
-            read_cmd = (
-                ["ffmpeg", "-v", "error"]
-                + hw_args
-                + ["-i", str(video_path), "-vf", vf, "-f", "rawvideo", "-pix_fmt", "bgr24", "-"]
-            )
-            raw_bytes = subprocess.check_output(read_cmd, stderr=subprocess.PIPE)
-            if not raw_bytes:
+        if raw_bytes is None or h == 0 or w == 0:
+            raise RuntimeError(f"FFmpeg failed to decode video {video_path}")
+
+        frame_size = h * w * 3
+        n_frames = len(raw_bytes) // frame_size
+        arr = np.frombuffer(raw_bytes[:n_frames * frame_size], dtype=np.uint8).reshape((n_frames, h, w, 3))
+        frames = [arr[i] for i in range(n_frames)]
+        full_rate_mad = None
+    else:
+        # High-rate video (stride > 1): decode once at original rate scaled to max_long_side
+        vf = f"scale={max_long_side}:{max_long_side}:force_original_aspect_ratio=decrease"
+        for hw_args in candidate_hw_args:
+            try:
+                probe_cmd = (
+                    ["ffmpeg", "-v", "error"]
+                    + hw_args
+                    + ["-i", str(video_path), "-vf", vf, "-vframes", "1", "-f", "image2", "-vcodec", "png", "-"]
+                )
+                png_bytes = subprocess.check_output(probe_cmd, stderr=subprocess.PIPE)
+                first_frame = cv2.imdecode(np.frombuffer(png_bytes, np.uint8), cv2.IMREAD_COLOR)
+                if first_frame is None:
+                    continue
+                cur_h, cur_w = first_frame.shape[:2]
+
+                read_cmd = (
+                    ["ffmpeg", "-v", "error"]
+                    + hw_args
+                    + ["-i", str(video_path), "-vf", vf, "-f", "rawvideo", "-pix_fmt", "bgr24", "-"]
+                )
+                pipe = subprocess.Popen(read_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, bufsize=10**7)
+                frame_size = cur_h * cur_w * 3
+                decoded_sub_frames: list[np.ndarray] = []
+                mad_list: list[float] = []
+                prev_gray: Optional[np.ndarray] = None
+                frame_idx = 0
+
+                while True:
+                    buf = pipe.stdout.read(frame_size)
+                    if len(buf) < frame_size:
+                        break
+                    frame = np.frombuffer(buf, dtype=np.uint8).reshape((cur_h, cur_w, 3))
+                    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+                    if prev_gray is not None:
+                        mad_list.append(float(cv2.absdiff(prev_gray, gray).mean()))
+                    prev_gray = gray
+                    if frame_idx % stride == 0:
+                        decoded_sub_frames.append(frame)
+                    frame_idx += 1
+
+                pipe.stdout.close()
+                pipe.wait()
+
+                if not decoded_sub_frames or frame_idx == 0:
+                    continue
+
+                frames = decoded_sub_frames
+                full_rate_mad = np.array(mad_list, dtype=np.float32)
+                h, w = cur_h, cur_w
+                if frame_idx > 0:
+                    orig_total = frame_idx
+                    orig_duration = float(orig_total / orig_fps) if orig_fps > 0 else orig_duration
+                break
+            except Exception:
                 continue
-            h, w = cur_h, cur_w
-            break
-        except Exception:
-            continue
 
-    if raw_bytes is None or h == 0 or w == 0:
-        raise RuntimeError(f"FFmpeg failed to decode video {video_path}")
+        if not frames or h == 0 or w == 0:
+            raise RuntimeError(f"FFmpeg failed to decode video {video_path}")
 
-    frame_size = h * w * 3
-    n_frames = len(raw_bytes) // frame_size
-    arr = np.frombuffer(raw_bytes[:n_frames * frame_size], dtype=np.uint8).reshape((n_frames, h, w, 3))
-    frames = [arr[i] for i in range(n_frames)]
-
-    return frames, orig_fps, orig_total, orig_duration
+    return frames, orig_fps, orig_total, orig_duration, full_rate_mad
 
 
 def get_active_model_info() -> dict:
@@ -301,8 +376,10 @@ def analyze_video(
     analysis_fps = 30.0
 
     # 1. Decode video at 30 fps using ffmpeg piped output
+    t_stage_0 = time.perf_counter()
+    full_rate_mad: Optional[np.ndarray] = None
     try:
-        frames, orig_fps, orig_total, orig_duration = decode_video_ffmpeg(
+        frames, orig_fps, orig_total, orig_duration, full_rate_mad = decode_video_ffmpeg(
             video_path=video_path,
             target_fps=analysis_fps,
             max_long_side=320,
@@ -324,12 +401,15 @@ def analyze_video(
             scale = 320 / max(h, w)
             frames.append(cv2.resize(raw, (int(round(w * scale / 2) * 2), int(round(h * scale / 2) * 2))))
         cap.release()
+        full_rate_mad = None
+    t_decode = time.perf_counter() - t_stage_0
 
     n_analysis_frames = len(frames)
     if n_analysis_frames < 2:
         raise ValueError(f"Video has insufficient frames ({n_analysis_frames}) for pairwise analysis.")
 
     # 2. Extract 27 temporal features per frame pair
+    t_stage_1 = time.perf_counter()
     _progress(20, "Extracting temporal features (27 dimensions)...")
     feats_mat = compute_features_from_frames(frames, n_workers=6)
     n_pairs = len(feats_mat)
@@ -339,8 +419,10 @@ def analyze_video(
     # 3. Build stacked window features
     _progress(60, "Building temporal neighborhood features (837 dimensions)...")
     X = build_stacked_features(feats_mat, w=15)
+    t_features = time.perf_counter() - t_stage_1
 
     # 4. Model inference
+    t_stage_2 = time.perf_counter()
     _progress(70, "Running cut detector & frame drop detector...")
     cut_detector, fd_detector, thresholds = get_models()
     thresh_cut = thresholds.get("thresh_cut", 0.35)
@@ -363,7 +445,7 @@ def analyze_video(
         min_distance=min_cut_dist,
     )
 
-    # 6. Map to full-rate timeline & refine junctions within +/-stride using raw pixel_mad
+    # 6. Map to full-rate timeline & refine junctions within +/-stride using full_rate_mad
     _progress(82, "Refining junction boundaries on full-rate frames...")
     stride = max(1, int(round(orig_fps / analysis_fps)))
     ratio = orig_fps / analysis_fps
@@ -371,7 +453,7 @@ def analyze_video(
     cached_full_frames: dict[int, np.ndarray] = {}
     cut_mapped_info: list[dict] = []
 
-    if stride == 1:
+    if stride == 1 or full_rate_mad is None:
         # Re-use frames already decoded at 30 fps without re-opening video
         for f_idx in range(len(frames)):
             cached_full_frames[f_idx] = frames[f_idx]
@@ -388,65 +470,28 @@ def analyze_video(
                 "z_score": float(z_scores[c_refined]),
             })
     else:
-        # High-rate video (e.g. 60 fps): decode only short window (+/- 3 frames at orig_fps)
-        needed_ranges: list[tuple[int, int]] = []
+        # Single decode pass: refine cut positions using full_rate_mad argmax within +/- stride pairs
+        for i, f in enumerate(frames):
+            cached_full_frames[i * stride] = f
+
         for c in raw_cuts:
             c_refined = refine_cut_pair(c, feats_mat, w=3)
             est_full = int(round((c_refined + 1) * ratio))
-            search_radius = 3
-            lo = max(1, est_full - search_radius)
-            hi = min(orig_total - 1, est_full + search_radius)
-            needed_ranges.append((max(0, lo - 1), min(orig_total - 1, hi + 1)))
+            est_pair = est_full - 1
+            lo = max(0, est_pair - stride)
+            hi = min(len(full_rate_mad) - 1, est_pair + stride)
+            best_pair = lo + int(np.argmax(full_rate_mad[lo : hi + 1]))
+            refined_full_j = best_pair + 1
             cut_mapped_info.append({
                 "analysis_c": c_refined,
                 "est_full": est_full,
-                "lo": lo,
-                "hi": hi,
+                "refined_full_j": refined_full_j,
+                "lo": lo + 1,
+                "hi": hi + 1,
                 "prob_cut": float(prob_cut[c_refined]),
                 "z_score": float(z_scores[c_refined]),
+                "full_mad": float(full_rate_mad[best_pair]),
             })
-
-        # Merge overlapping ranges and read needed full-rate frames in forward sequential order
-        merged_ranges: list[tuple[int, int]] = []
-        for r_start, r_end in sorted(needed_ranges, key=lambda r: r[0]):
-            if not merged_ranges or r_start > merged_ranges[-1][1]:
-                merged_ranges.append((r_start, r_end))
-            else:
-                merged_ranges[-1] = (merged_ranges[-1][0], max(merged_ranges[-1][1], r_end))
-
-        cap = cv2.VideoCapture(str(video_path))
-        cur_pos = -1
-        for r_start, r_end in merged_ranges:
-            if cur_pos != r_start:
-                cap.set(cv2.CAP_PROP_POS_FRAMES, r_start)
-                cur_pos = r_start
-            for f_idx in range(r_start, r_end + 1):
-                ok, img = cap.read()
-                if not ok or img is None:
-                    break
-                cur_pos = f_idx + 1
-                h, w = img.shape[:2]
-                scale = 320 / max(h, w)
-                cached_full_frames[f_idx] = cv2.resize(
-                    img, (int(round(w * scale / 2) * 2), int(round(h * scale / 2) * 2))
-                )
-        cap.release()
-
-        # Refine each cut to exact argmax of pixel_mad within short window
-        for info in cut_mapped_info:
-            lo, hi = info["lo"], info["hi"]
-            best_mad = -1.0
-            best_j = info["est_full"]
-            for f in range(lo, hi + 1):
-                if (f - 1) in cached_full_frames and f in cached_full_frames:
-                    f_prev = cached_full_frames[f - 1].astype(np.float32)
-                    f_curr = cached_full_frames[f].astype(np.float32)
-                    mad = float(np.mean(np.abs(f_prev - f_curr)))
-                    if mad > best_mad:
-                        best_mad = mad
-                        best_j = f
-            info["refined_full_j"] = best_j
-            info["full_mad"] = best_mad
 
     # Deduplicate junctions that snapped to the same frame (within +/-2 frames)
     deduped_cuts: list[dict] = []
@@ -646,8 +691,10 @@ def analyze_video(
                 break
 
     events.sort(key=lambda e: (e["start_frame"], -e["confidence"]))
+    t_models = time.perf_counter() - t_stage_2
 
     # 8. Extract representative frames around junctions
+    t_stage_3 = time.perf_counter()
     _progress(90, "Extracting and saving junction frames...")
     job_frames_dir = EXTRACTED_FRAMES_DIR / job_id
     job_frames_dir.mkdir(parents=True, exist_ok=True)
@@ -704,6 +751,15 @@ def analyze_video(
         critical_indices={int(round(ev["start_frame"] / ratio)) for ev in events},
         max_points=500,
     )
+    t_saving = time.perf_counter() - t_stage_3
+
+    stage_timings = {
+        "decode_s": round(t_decode, 3),
+        "features_s": round(t_features, 3),
+        "models_s": round(t_models, 3),
+        "saving_s": round(t_saving, 3),
+        "total_s": round(t_decode + t_features + t_models + t_saving, 3),
+    }
 
     _progress(100, "Analysis complete.")
     active_info = get_active_model_info()
@@ -718,6 +774,7 @@ def analyze_video(
         "duration": round(orig_duration, 3),
         "events": events,
         "cut_probabilities": chart_series,
+        "stage_timings": stage_timings,
         "model_set": active_info["model_set"],
         "training_data_description": active_info["training_data_description"],
         "model_name": active_info["model_name"],

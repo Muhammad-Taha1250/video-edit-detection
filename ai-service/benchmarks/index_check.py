@@ -8,9 +8,13 @@ on 20 generated videos (4 per edit type: none, deletion, insertion, duplication,
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 import pandas as pd
+
+# Default to final_v3 model set for synthetic index verification
+os.environ.setdefault("MODEL_SET", "final_v3")
 
 # Add ai-service to sys.path
 _HERE = Path(__file__).resolve().parent

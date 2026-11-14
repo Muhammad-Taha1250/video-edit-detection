@@ -21,3 +21,20 @@ ai-service/models/*.csv
 ai-service/models/*.joblib
 ai-service/models/*.pt
 logs/
+
+# generated / large / local-only
+ai-service/_discarded_run_nov13/
+ai-service/tools/_review/
+ai-service/cache/
+ai-service/cache_v2/
+ai-service/cache_v2_real/
+ai-service/dataset/generated/
+ai-service/dataset/generated_real/
+ai-service/dataset/sources/
+ai-service/dataset/sources_real/
+ai-service/dataset/inspection_frames/
+ai-service/models/feature_table*.csv
+ai-service/models/*.npy
+leakage.csv
+logs/
+.DS_Store

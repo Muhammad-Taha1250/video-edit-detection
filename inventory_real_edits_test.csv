@@ -1,0 +1,35 @@
+relative_path,size_mb,duration_s,width,height,rotation,avg_fps,nb_frames,codec,is_vfr,flagged,flag_reasons
+clip10_deletion.mp4,1.21,1.22,464,832,0,59.0,72,mpeg4,False,True,duration under 8 s (1.22 s); name starts with clip_ or synthetic_
+clip10_dimmed.mp4,0.73,1.53,464,832,0,59.0,90,mpeg4,False,True,duration under 8 s (1.53 s); name starts with clip_ or synthetic_
+clip10_reversed.mp4,1.53,1.53,464,832,0,59.0,90,mpeg4,False,True,duration under 8 s (1.53 s); name starts with clip_ or synthetic_
+clip11_deletion.mp4,0.96,2.69,464,832,0,59.0,159,mpeg4,False,True,duration under 8 s (2.69 s); name starts with clip_ or synthetic_
+clip11_dimmed.mp4,0.63,3.37,464,832,0,59.0,199,mpeg4,False,True,duration under 8 s (3.37 s); name starts with clip_ or synthetic_
+clip11_reversed (1).mp4,1.19,3.37,464,832,0,59.0,199,mpeg4,False,True,duration under 8 s (3.37 s); name starts with clip_ or synthetic_
+clip11_reversed.mp4,1.19,3.37,464,832,0,59.0,199,mpeg4,False,True,duration under 8 s (3.37 s); name starts with clip_ or synthetic_
+clip1_deletion.mp4,1.22,1.63,464,832,0,59.0,96,mpeg4,False,True,duration under 8 s (1.63 s); name starts with clip_ or synthetic_
+clip1_dimmed.mp4,0.73,2.03,464,832,0,59.0,120,mpeg4,False,True,duration under 8 s (2.03 s); name starts with clip_ or synthetic_
+clip1_reversed.mp4,1.54,2.03,464,832,0,59.0,120,mpeg4,False,True,duration under 8 s (2.03 s); name starts with clip_ or synthetic_
+clip2_deletion.mp4,1.76,3.51,464,832,0,59.0,207,mpeg4,False,True,duration under 8 s (3.51 s); name starts with clip_ or synthetic_
+clip2_dimmed.mp4,1.09,4.39,464,832,0,59.0,259,mpeg4,False,True,duration under 8 s (4.39 s); name starts with clip_ or synthetic_
+clip2_reversed.mp4,2.17,4.39,464,832,0,59.0,259,mpeg4,False,True,duration under 8 s (4.39 s); name starts with clip_ or synthetic_
+clip3_deletion.mp4,0.54,1.81,464,832,0,59.0,107,mpeg4,False,True,duration under 8 s (1.81 s); name starts with clip_ or synthetic_
+clip3_dimmed.mp4,0.36,2.27,464,832,0,59.0,134,mpeg4,False,True,duration under 8 s (2.27 s); name starts with clip_ or synthetic_
+clip3_reversed.mp4,0.68,2.27,464,832,0,59.0,134,mpeg4,False,True,duration under 8 s (2.27 s); name starts with clip_ or synthetic_
+clip4_deletion.mp4,0.57,1.9,464,832,0,59.0,112,mpeg4,False,True,duration under 8 s (1.90 s); name starts with clip_ or synthetic_
+clip4_dimmed.mp4,0.39,2.37,464,832,0,59.0,140,mpeg4,False,True,duration under 8 s (2.37 s); name starts with clip_ or synthetic_
+clip4_reversed.mp4,0.71,2.37,464,832,0,59.0,140,mpeg4,False,True,duration under 8 s (2.37 s); name starts with clip_ or synthetic_
+clip5_deletion.mp4,0.28,1.56,464,832,0,59.0,92,mpeg4,False,True,duration under 8 s (1.56 s); name starts with clip_ or synthetic_
+clip5_dimmed.mp4,0.2,1.97,464,832,0,59.0,116,mpeg4,False,True,duration under 8 s (1.97 s); name starts with clip_ or synthetic_
+clip5_reversed.mp4,0.34,1.97,464,832,0,59.0,116,mpeg4,False,True,duration under 8 s (1.97 s); name starts with clip_ or synthetic_
+clip6_deletion.mp4,0.71,2.42,464,832,0,59.0,143,mpeg4,False,True,duration under 8 s (2.42 s); name starts with clip_ or synthetic_
+clip6_dimmed.mp4,0.5,3.03,464,832,0,59.0,179,mpeg4,False,True,duration under 8 s (3.03 s); name starts with clip_ or synthetic_
+clip6_reversed.mp4,0.88,3.03,464,832,0,59.0,179,mpeg4,False,True,duration under 8 s (3.03 s); name starts with clip_ or synthetic_
+clip7_deletion.mp4,0.44,1.66,464,832,0,59.0,98,mpeg4,False,True,duration under 8 s (1.66 s); name starts with clip_ or synthetic_
+clip7_dimmed.mp4,0.3,2.08,464,832,0,59.0,123,mpeg4,False,True,duration under 8 s (2.08 s); name starts with clip_ or synthetic_
+clip7_reversed.mp4,0.54,2.08,464,832,0,59.0,123,mpeg4,False,True,duration under 8 s (2.08 s); name starts with clip_ or synthetic_
+clip8_deletion.mp4,0.48,1.97,464,832,0,59.0,116,mpeg4,False,True,duration under 8 s (1.97 s); name starts with clip_ or synthetic_
+clip8_dimmed.mp4,0.33,2.47,464,832,0,59.0,146,mpeg4,False,True,duration under 8 s (2.47 s); name starts with clip_ or synthetic_
+clip8_reversed.mp4,0.59,2.47,464,832,0,59.0,146,mpeg4,False,True,duration under 8 s (2.47 s); name starts with clip_ or synthetic_
+clip9_deletion.mp4,0.59,2.73,464,832,0,59.0,161,mpeg4,False,True,duration under 8 s (2.73 s); name starts with clip_ or synthetic_
+clip9_dimmed.mp4,0.39,3.42,464,832,0,59.0,202,mpeg4,False,True,duration under 8 s (3.42 s); name starts with clip_ or synthetic_
+clip9_reversed.mp4,0.7,3.42,464,832,0,59.0,202,mpeg4,False,True,duration under 8 s (3.42 s); name starts with clip_ or synthetic_

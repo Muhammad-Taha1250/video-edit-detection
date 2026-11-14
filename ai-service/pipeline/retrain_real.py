@@ -43,7 +43,7 @@ AI_SERVICE = _HERE.parent
 if str(AI_SERVICE) not in sys.path:
     sys.path.insert(0, str(AI_SERVICE))
 
-from dataset.generate_dataset import generate_dataset
+from dataset.generate_dataset import DEFAULT_MIN_DURATION, generate_dataset, scan_sources
 from pipeline.build_table_v2 import build_table_v2
 from pipeline.events_v3 import extract_events_v3
 
@@ -69,11 +69,16 @@ EDIT_CLASSES = ["deletion", "duplication", "frame_drop", "insertion"]
 
 # ─────────────────────────── Step 1: Validation ───────────────────────
 
-def validate_sources(sources_dir: Path) -> list[Path]:
+def validate_sources(
+    sources_dir: Path,
+    min_sources: int = 8,
+    min_duration: float = DEFAULT_MIN_DURATION,
+) -> tuple[list[Path], list[dict], list[dict]]:
     """
     Validates the source clips folder:
       - Refuses if folder contains synthetic clips (clip_* or synthetic_*)
-      - Refuses if folder contains fewer than 8 videos
+      - Scans sources via ffprobe reporting duration, fps, rotation, output size, and status
+      - Refuses if fewer than min_sources are usable
     """
     if not sources_dir.exists() or not sources_dir.is_dir():
         print(f"\n❌ ERROR: Sources folder does not exist or is not a directory: '{sources_dir}'")
@@ -96,21 +101,21 @@ def validate_sources(sources_dir: Path) -> list[Path]:
         )
         sys.exit(1)
 
-    # Filter recognized video formats
-    video_files = [
-        f for f in all_files
-        if f.suffix.lower() in VIDEO_EXTS
-    ]
+    # Scan sources with ffprobe reporting duration, fps, rotation, output size, and status
+    source_props, used_sources, skipped_sources = scan_sources(
+        sources_dir, min_duration=min_duration
+    )
 
-    if len(video_files) < 8:
+    if len(used_sources) < min_sources:
         print(
-            f"\n❌ ERROR: Refusing to run: sources folder contains fewer than 8 videos "
-            f"(found {len(video_files)} video file(s) in '{sources_dir}'). "
-            f"Minimum 8 real source videos are required for leave-one-source-out training."
+            f"\n❌ ERROR: Refusing to run: sources folder contains fewer usable videos ({len(used_sources)}) "
+            f"than required (--min-sources {min_sources}, duration ≥ {min_duration:.1f} s). "
+            f"Minimum {min_sources} real source videos are required for leave-one-source-out training."
         )
         sys.exit(1)
 
-    return sorted(video_files)
+    valid_paths = [s["path"] for s in used_sources]
+    return valid_paths, used_sources, skipped_sources
 
 
 # ─────────────────────────── Stacked Features Helper ──────────────────
@@ -266,38 +271,62 @@ def optimize_thresholds_for_sources(
 
 # ─────────────────────────── Full Pipeline Runner ─────────────────────
 
-def run_retrain_real(sources_dir: Path, rounds: int = 5, seed: int = 7) -> None:
+def run_retrain_real(
+    sources_dir: Path,
+    rounds: int = 5,
+    seed: int = 7,
+    min_sources: int = 8,
+    min_duration: float = DEFAULT_MIN_DURATION,
+    short_clips: int = 1,
+) -> None:
     print("\n" + "=" * 70)
     print("  RETRAINING PIPELINE ON REAL SOURCE CLIPS")
     print("=" * 70)
     print(f"Sources input folder : {sources_dir}")
     print(f"Rounds per source    : {rounds}")
     print(f"Random seed          : {seed}")
+    print(f"Min sources required : {min_sources}")
+    print(f"Min source duration  : {min_duration:.1f} s")
+    print(f"Short clips per src  : {short_clips}")
 
     # ── Step 1: Validate Sources ─────────────────────────────────
     print("\n[Step 1/5] Validating source clips …")
-    valid_videos = validate_sources(sources_dir)
-    print(f"✓ Validated {len(valid_videos)} real source videos (≥ 8 required, no synthetic names).")
+    valid_videos, used_sources, skipped_sources = validate_sources(
+        sources_dir, min_sources=min_sources, min_duration=min_duration
+    )
+    print(f"✓ Validated {len(valid_videos)} real source videos (≥ {min_sources} required, no synthetic names).")
 
     # ── Step 2: Copy clips & Generate Dataset ────────────────────
     print(f"\n[Step 2/5] Setting up real dataset in {SOURCES_REAL_DIR} & {GENERATED_REAL_DIR} …")
     SOURCES_REAL_DIR.mkdir(parents=True, exist_ok=True)
     GENERATED_REAL_DIR.mkdir(parents=True, exist_ok=True)
 
+    # Clean old source copies to ensure exact alignment with valid_videos
+    for old_f in SOURCES_REAL_DIR.glob("*"):
+        if old_f.is_file():
+            old_f.unlink()
+
     for v in valid_videos:
         dest = SOURCES_REAL_DIR / v.name
-        if not dest.exists():
-            shutil.copy2(v, dest)
+        shutil.copy2(v, dest)
 
     print(f"Generating edited variants into {GENERATED_REAL_DIR} with {LABELS_REAL_CSV.name} …")
-    labels = generate_dataset(
+    dataset_res = generate_dataset(
         src_dir=SOURCES_REAL_DIR,
         out_dir=GENERATED_REAL_DIR,
         labels_csv=LABELS_REAL_CSV,
         rounds=rounds,
         seed=seed,
+        min_duration=min_duration,
+        short_clips=short_clips,
     )
-    df_labels = pd.DataFrame(labels)
+    if len(dataset_res.used_sources) < min_sources:
+        print(
+            f"\n❌ ERROR: Fewer sources were used ({len(dataset_res.used_sources)}) "
+            f"than the minimum required (--min-sources {min_sources})."
+        )
+        sys.exit(1)
+    df_labels = pd.DataFrame(dataset_res)
 
     # ── Step 3: Extract Features into cache_v2_real/ ─────────────
     print(f"\n[Step 3/5] Extracting features into isolated cache {CACHE_V2_REAL_DIR} …")
@@ -471,12 +500,19 @@ def run_retrain_real(sources_dir: Path, rounds: int = 5, seed: int = 7) -> None:
     print(f"✓ Saved thresholds {thresholds} → {thresh_path}")
 
     # 4. Model Card
+    sources_used_names = [s["name"] for s in dataset_res.used_sources]
+    sources_skipped_records = [
+        {"name": s["name"], "reason": s["reason"]} for s in dataset_res.skipped_sources
+    ]
+
     model_card = {
         "model_name": "Video Edit Detection System (Two-Stage v3 - Real Clips)",
         "version": "3.1.0",
         "date": datetime.now().strftime("%Y-%m-%d"),
-        "training_data_description": "real source clips",
-        "num_real_source_clips": n_sources,
+        "training_data_description": "edits were generated by script on real clips",
+        "num_real_source_clips": len(dataset_res.used_sources),
+        "sources_used": sources_used_names,
+        "sources_skipped": sources_skipped_records,
         "total_generated_videos": len(all_videos),
         "architecture": {
             "stage_1_cut_detector": {
@@ -541,6 +577,24 @@ def main() -> None:
         help="Random seed for reproducibility (default: 7).",
     )
     parser.add_argument(
+        "--min-sources",
+        type=int,
+        default=8,
+        help="Minimum number of real source videos required (default: 8).",
+    )
+    parser.add_argument(
+        "--min-duration",
+        type=float,
+        default=DEFAULT_MIN_DURATION,
+        help=f"Minimum real source duration in seconds (default: {DEFAULT_MIN_DURATION}).",
+    )
+    parser.add_argument(
+        "--short-clips",
+        type=int,
+        default=1,
+        help="Number of extra short sub-clips (2-5 s) per source clip ≥ 8 s (default: 1).",
+    )
+    parser.add_argument(
         "--validate-only",
         action="store_true",
         help="Run only Step 1 validation without training.",
@@ -548,10 +602,14 @@ def main() -> None:
     args = parser.parse_args()
 
     # Step 1 validation
-    validate_sources(args.sources)
+    valid_videos, used_sources, skipped_sources = validate_sources(
+        args.sources,
+        min_sources=args.min_sources,
+        min_duration=args.min_duration,
+    )
 
     if args.validate_only:
-        print(f"✓ Sources in '{args.sources}' passed validation.")
+        print(f"✓ Sources in '{args.sources}' passed validation ({len(used_sources)} usable ≥ {args.min_sources} required).")
         return
 
     # Run full retraining
@@ -559,6 +617,9 @@ def main() -> None:
         sources_dir=args.sources,
         rounds=args.rounds,
         seed=args.seed,
+        min_sources=args.min_sources,
+        min_duration=args.min_duration,
+        short_clips=args.short_clips,
     )
 
 
