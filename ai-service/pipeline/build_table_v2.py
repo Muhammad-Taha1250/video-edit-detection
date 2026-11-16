@@ -104,17 +104,37 @@ def build_table_v2(
     out_pq = Path(out_parquet) if out_parquet is not None else (MODELS_DIR / "feature_table_v2.parquet")
     out_c  = Path(out_csv) if out_csv is not None else (MODELS_DIR / "feature_table_v2.csv")
 
-    if out_pq.exists() and not force:
-        print(f"Loading cached v2 table from {out_pq}")
-        return pd.read_parquet(out_pq)
-    if out_c.exists() and not force:
-        print(f"Loading cached v2 table from {out_c}")
-        return pd.read_csv(out_c)
-
     if not lab_csv.exists():
         raise FileNotFoundError(f"labels.csv not found at {lab_csv}")
 
     df_labels = pd.read_csv(lab_csv)
+    label_video_names = set(Path(f).name for f in df_labels["output_file"].unique())
+    label_stems = {Path(f).stem for f in df_labels["output_file"].unique()}
+    lab_mtime = lab_csv.stat().st_mtime
+
+    if not force:
+        for cand_path, reader in [(out_pq, pd.read_parquet), (out_c, pd.read_csv)]:
+            if cand_path.exists():
+                try:
+                    if cand_path.stat().st_mtime > lab_mtime:
+                        df_cand = reader(cand_path)
+                        if "video" in df_cand.columns:
+                            cand_videos = set(df_cand["video"].unique())
+                            if cand_videos == label_video_names:
+                                print(f"feature table: REUSED ({len(label_video_names)} videos, matches labels)")
+                                return df_cand
+                except Exception:
+                    pass
+
+    # If rebuilding, delete per-video cache files not present in labels_real.csv
+    if active_cache.exists():
+        for cache_f in active_cache.iterdir():
+            if not cache_f.is_file():
+                continue
+            stem = cache_f.stem
+            base_stem = stem[:-5] if stem.endswith("_meta") else stem
+            if base_stem not in label_stems:
+                cache_f.unlink(missing_ok=True)
 
     unique_videos = [
         gen_dir / Path(f).name
@@ -187,6 +207,8 @@ def build_table_v2(
     except Exception:
         table.to_csv(out_c, index=False)
         print(f"\n✓ Feature table saved → {out_c} ({len(table):,} rows)")
+
+    print(f"feature table: REBUILT ({len(unique_videos)} videos)")
 
     dist = table["label"].value_counts()
     print("\nLabel distribution (v2 boundary labeling):")

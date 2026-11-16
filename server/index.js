@@ -55,6 +55,26 @@ const pool = mysql.createPool({
   }
 })();
 
+// Auto-run Migration 004: ensure nullable cadence JSON column exists in analysis_results
+(async function ensureCadenceColumn() {
+  try {
+    const [cols] = await pool.query(`
+      SELECT COLUMN_NAME 
+      FROM INFORMATION_SCHEMA.COLUMNS 
+      WHERE TABLE_SCHEMA = DATABASE() 
+        AND TABLE_NAME = 'analysis_results' 
+        AND COLUMN_NAME = 'cadence'
+    `);
+    if (cols.length === 0) {
+      console.log("[Migration 004] Adding nullable cadence column to analysis_results...");
+      await pool.query("ALTER TABLE analysis_results ADD COLUMN cadence JSON NULL DEFAULT NULL");
+      console.log("[Migration 004] Column cadence added successfully.");
+    }
+  } catch (err) {
+    console.warn("[Migration 004] Notice checking/adding cadence column:", err.message);
+  }
+})();
+
 // Configure Multer storage and file filter
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
@@ -231,6 +251,7 @@ async function saveCompletedJobResults(videoId, result) {
     }
 
     // 3. Upsert analysis_results
+    const cadenceJson = result.cadence ? JSON.stringify(result.cadence) : null;
     const [existingRes] = await conn.query(
       "SELECT result_id FROM analysis_results WHERE video_id = ?",
       [videoId]
@@ -240,15 +261,15 @@ async function saveCompletedJobResults(videoId, result) {
       resultId = existingRes[0].result_id;
       await conn.query(
         `UPDATE analysis_results 
-         SET total_frames = ?, edits_detected = ?, confidence_score = ?, model_name = 'VideoEditDetect v3', model_version = '3.0.0', cut_probabilities = ?, analysis_date = NOW()
+         SET total_frames = ?, edits_detected = ?, confidence_score = ?, model_name = 'VideoEditDetect v3', model_version = '3.0.0', cut_probabilities = ?, cadence = ?, analysis_date = NOW()
          WHERE result_id = ?`,
-        [totalFrames, events.length, avgConfidence, JSON.stringify(cutProbs), resultId]
+        [totalFrames, events.length, avgConfidence, JSON.stringify(cutProbs), cadenceJson, resultId]
       );
     } else {
       const [insRes] = await conn.query(
-        `INSERT INTO analysis_results (video_id, total_frames, edits_detected, confidence_score, model_name, model_version, cut_probabilities)
-         VALUES (?, ?, ?, ?, 'VideoEditDetect v3', '3.0.0', ?)`,
-        [videoId, totalFrames, events.length, avgConfidence, JSON.stringify(cutProbs)]
+        `INSERT INTO analysis_results (video_id, total_frames, edits_detected, confidence_score, model_name, model_version, cut_probabilities, cadence)
+         VALUES (?, ?, ?, ?, 'VideoEditDetect v3', '3.0.0', ?, ?)`,
+        [videoId, totalFrames, events.length, avgConfidence, JSON.stringify(cutProbs), cadenceJson]
       );
       resultId = insRes.insertId;
     }
@@ -485,6 +506,15 @@ app.get("/api/videos/:id/results", async (req, res) => {
     const modelSet = meta?.model_set || "final_v3";
     const trainingDataDesc = meta?.training_data_description || "synthetic smoke-test clips";
 
+    let cadence = null;
+    if (result?.cadence) {
+      try {
+        cadence = typeof result.cadence === "string" ? JSON.parse(result.cadence) : result.cadence;
+      } catch (e) {
+        cadence = null;
+      }
+    }
+
     const summary = {
       video_id: video.video_id,
       filename: video.filename,
@@ -500,6 +530,7 @@ app.get("/api/videos/:id/results", async (req, res) => {
       training_data_description: trainingDataDesc,
       analysis_date: result?.analysis_date || video.upload_date,
       error: video.error_message,
+      cadence,
     };
 
     res.json({
@@ -512,6 +543,7 @@ app.get("/api/videos/:id/results", async (req, res) => {
       detected_frames: detectedFrames,
       model_set: modelSet,
       training_data_description: trainingDataDesc,
+      cadence,
     });
   } catch (err) {
     console.error(err);

@@ -368,6 +368,8 @@ def check_output_durations(
         fps = float(row.get("fps", MAX_FPS))
         total_frames = int(row["total_frames"])
         expected_s = total_frames / fps if fps > 0 else 0.0
+        if int(row.get("extra_generations", 0)) == 1 and expected_s > MAX_DURATION:
+            expected_s = float(MAX_DURATION)
 
         try:
             cmd = [

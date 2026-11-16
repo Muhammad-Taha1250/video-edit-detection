@@ -35,6 +35,7 @@ from pipeline.events_v3 import (
     pick_peaks,
 )
 from pipeline.features_v2 import compute_features_from_frames, extract_features_v2
+from pipeline.cadence_v2 import cadence_report
 
 AI_SERVICE = Path(__file__).resolve().parent.parent
 MODELS_DIR = AI_SERVICE / "models"
@@ -506,6 +507,24 @@ def analyze_video(
                 deduped_cuts.append(d)
     deduped_cuts.sort(key=lambda d: d["refined_full_j"])
 
+    # Ensure +/-1 frames around each cut junction are cached at analysis resolution
+    needed_cut_frames = set()
+    for d in deduped_cuts:
+        j = d["refined_full_j"]
+        for f_idx in (max(0, j - 1), j, min(orig_total - 1, j + 1)):
+            if f_idx not in cached_full_frames:
+                needed_cut_frames.add(f_idx)
+
+    if needed_cut_frames and frames:
+        target_h, target_w = frames[0].shape[:2]
+        cap = cv2.VideoCapture(str(video_path))
+        for f_idx in sorted(needed_cut_frames):
+            cap.set(cv2.CAP_PROP_POS_FRAMES, f_idx)
+            ret, f_raw = cap.read()
+            if ret and f_raw is not None:
+                cached_full_frames[f_idx] = cv2.resize(f_raw, (target_w, target_h))
+        cap.release()
+
     # 7. Event Typing after cut detection
     _progress(86, "Classifying event types (insertion, duplication, scene_cut, deletion)...")
     used_indices = set()
@@ -753,12 +772,67 @@ def analyze_video(
     )
     t_saving = time.perf_counter() - t_stage_3
 
+    # 10. Periodic frame removal (cadence) check (v2)
+    _progress(97, "Running periodic frame removal check...")
+    t_stage_cadence = time.perf_counter()
+    cadence_thresholds: Optional[dict[str, float]] = None
+    cadence_th_path = MODELS_DIR / "cadence_v2_thresholds.json"
+    if cadence_th_path.exists():
+        try:
+            with open(cadence_th_path, "r", encoding="utf-8") as f:
+                cadence_thresholds = json.load(f)
+        except Exception:
+            cadence_thresholds = None
+
+    if cadence_thresholds is None:
+        cadence_thresholds = {"comb": 0.15, "peakiness": 0.05, "phase_contrast": 0.05}
+
+    cadence_result: dict[str, Any] = {
+        "checked": False,
+        "detected": False,
+        "period_frames": None,
+        "comb": None,
+        "peakiness": None,
+        "phase_contrast": None,
+        "thresholds": cadence_thresholds,
+        "note": None,
+    }
+
+    try:
+        if orig_total < 41:
+            cadence_result["checked"] = False
+            cadence_result["note"] = f"Video has fewer than 40 frame pairs ({max(0, orig_total - 1)} pairs found)."
+        else:
+            rep = cadence_report(video_path, thresholds=cadence_thresholds, max_seconds=20.0)
+            n_pairs = rep.get("n_pairs", 0)
+            if n_pairs < 40:
+                cadence_result["checked"] = False
+                cadence_result["note"] = f"Video has fewer than 40 frame pairs ({n_pairs} pairs analyzed)."
+            else:
+                cadence_result["checked"] = True
+                cadence_result["detected"] = bool(rep.get("detected", False))
+                cadence_result["period_frames"] = int(rep["best_p"]) if "best_p" in rep else None
+                cadence_result["comb"] = float(rep["comb"]) if "comb" in rep else None
+                cadence_result["peakiness"] = float(rep["peakiness"]) if "peakiness" in rep else None
+                cadence_result["phase_contrast"] = float(rep["phase_contrast"]) if "phase_contrast" in rep else None
+                cadence_result["thresholds"] = rep.get("applied_thresholds", cadence_thresholds)
+                cadence_result["note"] = (
+                    "Experimental check, tested on 50 short clips (10 positives); can flag videos with natural periodic motion."
+                )
+    except Exception as exc:
+        cadence_result["checked"] = False
+        cadence_result["detected"] = False
+        cadence_result["note"] = f"Cadence check error: {str(exc)}"
+
+    t_cadence = time.perf_counter() - t_stage_cadence
+
     stage_timings = {
         "decode_s": round(t_decode, 3),
         "features_s": round(t_features, 3),
         "models_s": round(t_models, 3),
         "saving_s": round(t_saving, 3),
-        "total_s": round(t_decode + t_features + t_models + t_saving, 3),
+        "cadence_s": round(t_cadence, 3),
+        "total_s": round(t_decode + t_features + t_models + t_saving + t_cadence, 3),
     }
 
     _progress(100, "Analysis complete.")
@@ -775,6 +849,7 @@ def analyze_video(
         "events": events,
         "cut_probabilities": chart_series,
         "stage_timings": stage_timings,
+        "cadence": cadence_result,
         "model_set": active_info["model_set"],
         "training_data_description": active_info["training_data_description"],
         "model_name": active_info["model_name"],

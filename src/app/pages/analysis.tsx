@@ -125,6 +125,7 @@ export function AnalysisPage() {
   }
 
   const { summary, events, series } = data;
+  const cadence = data.cadence || summary.cadence;
   const editsDetected = summary.edits_detected || events.length || 0;
   const isClean = editsDetected === 0;
 
@@ -360,6 +361,89 @@ export function AnalysisPage() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Periodic Frame Removal Check Card */}
+      <Card className="border border-slate-200 shadow-sm">
+        <CardHeader className="pb-3 pt-4 px-5">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Layers className="size-5 text-indigo-600" />
+              <CardTitle className="text-base font-semibold">Periodic frame removal check</CardTitle>
+            </div>
+            {cadence?.checked ? (
+              cadence.detected ? (
+                <Badge className="bg-amber-500 hover:bg-amber-600 text-white font-medium">
+                  Detected
+                </Badge>
+              ) : (
+                <Badge className="bg-emerald-600 hover:bg-emerald-700 text-white font-medium">
+                  Not detected
+                </Badge>
+              )
+            ) : (
+              <Badge variant="outline" className="bg-slate-100 text-slate-500 border-slate-300">
+                Not checked
+              </Badge>
+            )}
+          </div>
+        </CardHeader>
+        <CardContent className="px-5 pb-4 space-y-3">
+          {cadence?.checked ? (
+            cadence.detected ? (
+              <div className="p-3 bg-amber-50 border border-amber-200 rounded-md text-amber-900">
+                <div className="flex items-start gap-2.5">
+                  <AlertTriangle className="size-5 text-amber-600 shrink-0 mt-0.5" />
+                  <div className="space-y-1">
+                    <p className="font-semibold text-sm text-amber-950">
+                      Pattern consistent with periodic frame removal (repeats about every {cadence.period_frames} frames, strength {typeof cadence.comb === "number" ? cadence.comb.toFixed(2) : "N/A"})
+                    </p>
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-amber-800 font-mono pt-1">
+                      <span>Period: {cadence.period_frames} frames</span>
+                      <span>Harmonic Comb: {typeof cadence.comb === "number" ? cadence.comb.toFixed(3) : "—"}</span>
+                      <span>Peakiness: {typeof cadence.peakiness === "number" ? cadence.peakiness.toFixed(3) : "—"}</span>
+                      <span>Phase Contrast: {typeof cadence.phase_contrast === "number" ? cadence.phase_contrast.toFixed(3) : "—"}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="p-3 bg-slate-50 border border-slate-200 rounded-md text-slate-800">
+                <div className="flex items-start gap-2.5">
+                  <CheckCircle className="size-5 text-emerald-600 shrink-0 mt-0.5" />
+                  <div className="space-y-1">
+                    <p className="font-semibold text-sm text-slate-900">
+                      No periodic frame-removal pattern found
+                    </p>
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600 font-mono pt-1">
+                      <span>Best candidate period: {cadence.period_frames ?? "—"} frames</span>
+                      <span>Harmonic Comb: {typeof cadence.comb === "number" ? cadence.comb.toFixed(3) : "—"}</span>
+                      <span>Peakiness: {typeof cadence.peakiness === "number" ? cadence.peakiness.toFixed(3) : "—"}</span>
+                      <span>Phase Contrast: {typeof cadence.phase_contrast === "number" ? cadence.phase_contrast.toFixed(3) : "—"}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )
+          ) : (
+            <div className="p-3 bg-slate-100 border border-slate-200 rounded-md text-slate-600">
+              <div className="flex items-start gap-2.5">
+                <Info className="size-5 text-slate-400 shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-medium text-sm text-slate-700">Not checked</p>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    {cadence?.note || "Video has fewer than 40 frame pairs or cadence check was skipped."}
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          <p className="text-xs text-muted-foreground flex items-center gap-1.5 pt-0.5">
+            <Info className="size-3.5 text-slate-400 shrink-0" />
+            <span>Experimental check, tested on 50 short clips (10 positives); can flag videos with natural periodic motion.</span>
+          </p>
+        </CardContent>
+      </Card>
 
       {/* Note under summary cards */}
       <div className="space-y-2">
@@ -734,6 +818,24 @@ export function AnalysisPage() {
                       <span className="text-muted-foreground">Operating FD Threshold:</span>
                       <span className="font-mono">0.20</span>
                     </div>
+                    <div className="flex justify-between border-b pb-1">
+                      <span className="text-muted-foreground">Cadence Comb Threshold:</span>
+                      <span className="font-mono">
+                        {cadence?.thresholds?.comb !== undefined ? cadence.thresholds.comb : "0.15"}
+                      </span>
+                    </div>
+                    <div className="flex justify-between border-b pb-1">
+                      <span className="text-muted-foreground">Cadence Peakiness Threshold:</span>
+                      <span className="font-mono">
+                        {cadence?.thresholds?.peakiness !== undefined ? cadence.thresholds.peakiness : "0.05"}
+                      </span>
+                    </div>
+                    <div className="flex justify-between border-b pb-1">
+                      <span className="text-muted-foreground">Cadence Contrast Threshold:</span>
+                      <span className="font-mono">
+                        {cadence?.thresholds?.phase_contrast !== undefined ? cadence.thresholds.phase_contrast : "0.05"}
+                      </span>
+                    </div>
                   </div>
                 </div>
 
@@ -784,6 +886,7 @@ export function AnalysisPage() {
                     "pHash Self-Similarity & Lag Run",
                     "Junction Peak Snapping (±2 pairs)",
                     "Temporal Rule-Based Cascade",
+                    "Periodic Cadence & Drop Comb (v2)",
                   ].map((feat) => (
                     <div key={feat} className="flex items-center gap-2 bg-slate-50 border p-2 rounded">
                       <CheckCircle className="size-3.5 text-blue-600 flex-shrink-0" />

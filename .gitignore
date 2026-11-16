@@ -38,3 +38,4 @@ ai-service/models/*.npy
 leakage.csv
 logs/
 .DS_Store
+ai-service/_discarded_run_nov14/

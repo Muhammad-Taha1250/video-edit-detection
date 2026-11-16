@@ -43,7 +43,12 @@ AI_SERVICE = _HERE.parent
 if str(AI_SERVICE) not in sys.path:
     sys.path.insert(0, str(AI_SERVICE))
 
-from dataset.generate_dataset import DEFAULT_MIN_DURATION, generate_dataset, scan_sources
+from dataset.generate_dataset import (
+    DEFAULT_MIN_DURATION,
+    DatasetResult,
+    generate_dataset,
+    scan_sources,
+)
 from pipeline.build_table_v2 import build_table_v2
 from pipeline.events_v3 import extract_events_v3
 
@@ -278,6 +283,7 @@ def run_retrain_real(
     min_sources: int = 8,
     min_duration: float = DEFAULT_MIN_DURATION,
     short_clips: int = 1,
+    skip_generation: bool = False,
 ) -> None:
     print("\n" + "=" * 70)
     print("  RETRAINING PIPELINE ON REAL SOURCE CLIPS")
@@ -288,6 +294,7 @@ def run_retrain_real(
     print(f"Min sources required : {min_sources}")
     print(f"Min source duration  : {min_duration:.1f} s")
     print(f"Short clips per src  : {short_clips}")
+    print(f"Skip generation      : {skip_generation}")
 
     # ── Step 1: Validate Sources ─────────────────────────────────
     print("\n[Step 1/5] Validating source clips …")
@@ -297,36 +304,77 @@ def run_retrain_real(
     print(f"✓ Validated {len(valid_videos)} real source videos (≥ {min_sources} required, no synthetic names).")
 
     # ── Step 2: Copy clips & Generate Dataset ────────────────────
-    print(f"\n[Step 2/5] Setting up real dataset in {SOURCES_REAL_DIR} & {GENERATED_REAL_DIR} …")
     SOURCES_REAL_DIR.mkdir(parents=True, exist_ok=True)
     GENERATED_REAL_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Clean old source copies to ensure exact alignment with valid_videos
-    for old_f in SOURCES_REAL_DIR.glob("*"):
-        if old_f.is_file():
-            old_f.unlink()
+    if skip_generation:
+        print(f"\n[Step 2/5] --skip-generation enabled: checking existing dataset in {GENERATED_REAL_DIR} …")
+        if not LABELS_REAL_CSV.exists():
+            print(f"\n❌ ERROR: Cannot --skip-generation: '{LABELS_REAL_CSV}' does not exist.")
+            sys.exit(1)
 
-    for v in valid_videos:
-        dest = SOURCES_REAL_DIR / v.name
-        shutil.copy2(v, dest)
+        try:
+            df_labels = pd.read_csv(LABELS_REAL_CSV)
+        except Exception as exc:
+            print(f"\n❌ ERROR: Failed to read '{LABELS_REAL_CSV}': {exc}")
+            sys.exit(1)
 
-    print(f"Generating edited variants into {GENERATED_REAL_DIR} with {LABELS_REAL_CSV.name} …")
-    dataset_res = generate_dataset(
-        src_dir=SOURCES_REAL_DIR,
-        out_dir=GENERATED_REAL_DIR,
-        labels_csv=LABELS_REAL_CSV,
-        rounds=rounds,
-        seed=seed,
-        min_duration=min_duration,
-        short_clips=short_clips,
-    )
-    if len(dataset_res.used_sources) < min_sources:
+        if df_labels.empty or "output_file" not in df_labels.columns:
+            print(f"\n❌ ERROR: '{LABELS_REAL_CSV}' is empty or invalid.")
+            sys.exit(1)
+
+        missing_videos = [
+            row["output_file"]
+            for _, row in df_labels.iterrows()
+            if not (GENERATED_REAL_DIR / Path(row["output_file"]).name).exists()
+        ]
+        if missing_videos:
+            sample = ", ".join(missing_videos[:3])
+            if len(missing_videos) > 3:
+                sample += f", ... ({len(missing_videos)} total)"
+            print(
+                f"\n❌ ERROR: Cannot --skip-generation: {len(missing_videos)} video(s) listed in "
+                f"{LABELS_REAL_CSV.name} are missing from {GENERATED_REAL_DIR} (e.g. {sample})."
+            )
+            sys.exit(1)
+
         print(
-            f"\n❌ ERROR: Fewer sources were used ({len(dataset_res.used_sources)}) "
-            f"than the minimum required (--min-sources {min_sources})."
+            f"✓ Reusing existing {GENERATED_REAL_DIR.name}/ and {LABELS_REAL_CSV.name} "
+            f"({len(df_labels)} videos, all exist on disk)."
         )
-        sys.exit(1)
-    df_labels = pd.DataFrame(dataset_res)
+        dataset_res = DatasetResult(
+            df_labels.to_dict(orient="records"),
+            used_sources=used_sources,
+            skipped_sources=skipped_sources,
+        )
+    else:
+        print(f"\n[Step 2/5] Setting up real dataset in {SOURCES_REAL_DIR} & {GENERATED_REAL_DIR} …")
+        # Clean old source copies to ensure exact alignment with valid_videos
+        for old_f in SOURCES_REAL_DIR.glob("*"):
+            if old_f.is_file():
+                old_f.unlink()
+
+        for v in valid_videos:
+            dest = SOURCES_REAL_DIR / v.name
+            shutil.copy2(v, dest)
+
+        print(f"Generating edited variants into {GENERATED_REAL_DIR} with {LABELS_REAL_CSV.name} …")
+        dataset_res = generate_dataset(
+            src_dir=SOURCES_REAL_DIR,
+            out_dir=GENERATED_REAL_DIR,
+            labels_csv=LABELS_REAL_CSV,
+            rounds=rounds,
+            seed=seed,
+            min_duration=min_duration,
+            short_clips=short_clips,
+        )
+        if len(dataset_res.used_sources) < min_sources:
+            print(
+                f"\n❌ ERROR: Fewer sources were used ({len(dataset_res.used_sources)}) "
+                f"than the minimum required (--min-sources {min_sources})."
+            )
+            sys.exit(1)
+        df_labels = pd.DataFrame(dataset_res)
 
     # ── Step 3: Extract Features into cache_v2_real/ ─────────────
     print(f"\n[Step 3/5] Extracting features into isolated cache {CACHE_V2_REAL_DIR} …")
@@ -355,7 +403,19 @@ def run_retrain_real(
     print(f"Frame drop positives   : {np.sum(y_fd):,}")
 
     # ── Step 4: Leave-One-Source-Out Evaluation ──────────────────
-    print(f"\n[Step 4/5] Running Leave-One-Source-Out (LOSO) Cross-Validation across {n_sources} folds …")
+    print(f"\n[Step 4/5] Running Leave-One-Source-Out (LOSO) Cross-Validation …")
+    n_table_videos = table["video"].nunique()
+    n_table_rows = len(table)
+    print(f"Videos: {n_table_videos:,} | Rows: {n_table_rows:,} | Held-out source groups ({n_sources}): {unique_sources}")
+
+    expected_usable_sources = len(used_sources)
+    if n_sources != expected_usable_sources:
+        print(
+            f"\n❌ ERROR: Number of source groups in feature table ({n_sources}) "
+            f"differs from number of usable sources ({expected_usable_sources}). Aborting."
+        )
+        sys.exit(1)
+
     t0_s = time.time()
     X = build_stacked_features(table, w=STACK_W)
     print(f"✓ Stacked features ready ({X.shape}) in {time.time() - t0_s:.2f}s")
@@ -430,6 +490,17 @@ def run_retrain_real(
     per_class, macro_f1, fp_clean, video_acc, overall_err = evaluate_events_batch(
         final_predicted_events_by_video, df_labels, all_videos
     )
+
+    # In the LOSO evaluation, abort if ground-truth event counts per class do not match edited-video counts in labels_real.csv
+    for c in EDIT_CLASSES:
+        eval_gt_count = per_class[c]["tp"] + per_class[c]["fn"]
+        label_gt_count = int((df_labels["edit_type"] == c).sum())
+        if eval_gt_count != label_gt_count:
+            print(
+                f"\n❌ ERROR: Ground-truth event count in LOSO evaluation for class '{c}' ({eval_gt_count}) "
+                f"does not match edited-video count in {LABELS_REAL_CSV.name} ({label_gt_count}). Aborting."
+            )
+            sys.exit(1)
 
     # Print Event-Level Table
     print("\n" + "=" * 78)
@@ -561,7 +632,7 @@ def main() -> None:
     parser.add_argument(
         "--sources",
         type=Path,
-        required=True,
+        default=None,
         help="Folder containing real source video clips (min 8 videos, no synthetic names).",
     )
     parser.add_argument(
@@ -595,11 +666,22 @@ def main() -> None:
         help="Number of extra short sub-clips (2-5 s) per source clip ≥ 8 s (default: 1).",
     )
     parser.add_argument(
+        "--skip-generation",
+        action="store_true",
+        help="Reuse existing generated_real/ and labels_real.csv if all videos exist on disk.",
+    )
+    parser.add_argument(
         "--validate-only",
         action="store_true",
         help="Run only Step 1 validation without training.",
     )
     args = parser.parse_args()
+
+    if args.sources is None:
+        if args.skip_generation and SOURCES_REAL_DIR.exists():
+            args.sources = SOURCES_REAL_DIR
+        else:
+            parser.error("the following arguments are required: --sources")
 
     # Step 1 validation
     valid_videos, used_sources, skipped_sources = validate_sources(
@@ -620,6 +702,7 @@ def main() -> None:
         min_sources=args.min_sources,
         min_duration=args.min_duration,
         short_clips=args.short_clips,
+        skip_generation=args.skip_generation,
     )
 
 

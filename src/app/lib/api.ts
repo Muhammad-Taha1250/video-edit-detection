@@ -107,6 +107,23 @@ export interface ProbabilityPoint {
   time: number;
 }
 
+export interface CadenceThresholds {
+  comb: number;
+  peakiness: number;
+  phase_contrast: number;
+}
+
+export interface CadenceResult {
+  checked: boolean;
+  detected: boolean;
+  period_frames: number | null;
+  comb: number | null;
+  peakiness: number | null;
+  phase_contrast: number | null;
+  thresholds?: CadenceThresholds | null;
+  note?: string | null;
+}
+
 export interface AnalysisSummary {
   video_id: number;
   filename: string;
@@ -122,6 +139,7 @@ export interface AnalysisSummary {
   training_data_description?: string;
   analysis_date: string;
   error?: string | null;
+  cadence?: CadenceResult | null;
 }
 
 export interface AnalysisResultsResponse {
@@ -134,6 +152,7 @@ export interface AnalysisResultsResponse {
   detected_frames: FrameRecord[];
   model_set?: string;
   training_data_description?: string;
+  cadence?: CadenceResult | null;
 }
 
 export interface VideoDetail {
