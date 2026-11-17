@@ -395,7 +395,7 @@ export function AnalysisPage() {
                   <AlertTriangle className="size-5 text-amber-600 shrink-0 mt-0.5" />
                   <div className="space-y-1">
                     <p className="font-semibold text-sm text-amber-950">
-                      Pattern consistent with periodic frame removal (repeats about every {cadence.period_frames} frames, strength {typeof cadence.comb === "number" ? cadence.comb.toFixed(2) : "N/A"})
+                      Pattern consistent with periodic frame removal (repeating pattern with period {cadence.period_frames} frames (or a multiple of {cadence.period_frames}), strength {typeof cadence.comb === "number" ? cadence.comb.toFixed(2) : "N/A"})
                     </p>
                     <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-amber-800 font-mono pt-1">
                       <span>Period: {cadence.period_frames} frames</span>

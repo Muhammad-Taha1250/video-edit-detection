@@ -647,11 +647,11 @@ def build_summary(root: Path) -> Tuple[str, Dict[str, Any]]:
     if p_benchmark_md.exists():
         try:
             b_text = p_benchmark_md.read_text(encoding="utf-8")
-            m_load = re.search(r"System Load Average\s*\|\s*([0-9.]+)", b_text, re.IGNORECASE)
+            m_load = re.search(r"System Load Average[\*\s]*\|\s*([0-9.]+)", b_text, re.IGNORECASE)
             if m_load:
                 load_avg_str = m_load.group(1).strip()
             else:
-                m_load2 = re.search(r"load\s*average[:\s|]+([0-9.]+)", b_text, re.IGNORECASE)
+                m_load2 = re.search(r"load\s*average[:\s|*]+([0-9.]+)", b_text, re.IGNORECASE)
                 if m_load2:
                     load_avg_str = m_load2.group(1).strip()
         except Exception:
@@ -722,7 +722,7 @@ def build_summary(root: Path) -> Tuple[str, Dict[str, Any]]:
     ]
 
     for item in exact_limitations:
-        P(f"- {item}")
+        md_lines.append(f"- {item}")
 
     numbers_data["limitations"] = exact_limitations
 

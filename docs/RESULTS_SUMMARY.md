@@ -8,20 +8,12 @@
 
 Summary of source datasets, generated training samples, test set composition, and data leakage isolation.
 
-| Dataset / Pipeline Phase | Sources Used | Sources Skipped (with Reason) | Generated Videos | Test Set Composition | Leakage Check Result |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Training: Real Clips (`final_real`)** | **27** real sources | 0 skipped (None) | **540** clips | N/A (Train fold) | **0 / 33** test clips related |
-| **Training: Synthetic Clips (`final_v3`)** | **10** synthetic clips | 0 skipped | **100** clips | N/A (Train fold) | **0 / 10** clean sources related |
-| **Evaluation Test Set (Real Edits)** | **10** source families (`clip1`, `clip3`..`clip11`) | 1 family (`clip2_*`, 3 files) excluded: source not found | N/A | **30** edited clips + **10** clean origin sources | **0 / 33** related (all UNRELATED) |
+| Dataset / Pipeline Phase | Sources Used | Sources Skipped (with Reason) | Generated Videos | Test Set Composition | Leakage Check Result (vs Test Sets) |
+| :--- | :---: | :---: | :---: | :--- | :---: |
+| **Training: Real Clips (`final_real`)** | **27** real sources | 0 skipped (None) | **540** clips | N/A (Train fold) | **0 / 33** edited clips, **0 / 10** clean sources related |
+| **Training: Synthetic Clips (`final_v3`)** | **10** synthetic clips | 0 skipped | **100** clips | N/A (Train fold) | N/A (synthetic) |
+| **Old Partner Test Set** | **10** source families (`clip1`, `clip3`..`clip11`) | clip2 excluded (original unavailable) | N/A | partner clips whose 'deletion' videos contain periodic frame removal (frame count 0.80x the original, period-4 pattern in the frame differences), not single cuts; clip2 excluded (original unavailable) | **0 / 33** edited clips, **0 / 10** clean sources related to real training sources |
 *Sources: `ai-service/models/final_real/model_card.json` (2026-11-15 02:50:20 UTC), `ai-service/models/final_v3/model_card.json` (2026-11-10 04:31:27 UTC), `leakage.csv` (2026-11-14 17:03:26 UTC), `inventory_real_edits_test.csv` (2026-11-13 01:29:20 UTC)*
-
-**Key Findings on Data Integrity:**
-
-- **Leakage Isolation**: Perceptual hash matching forward and time-reversed verified that `0 / 33` test clips in `real_edits_test` and `0 / 10` test clean sources match the training sources (`leakage.csv` confirmed 10/10 verdicts as `UNRELATED`, median similarity 0.57).
-
-- **Training Generation**: `final_real` trained on 27 real source clips expanded into 540 video instances across 5 operations (`unedited`, `deletion`, `insertion`, `duplication`, `frame_drop`).
-
-- **Excluded Videos**: `clip2_deletion.mp4`, `clip2_dimmed.mp4`, and `clip2_reversed.mp4` were excluded from accuracy metrics due to absent ground-truth origin source material.
 
 
 ## 2. Real Leave-One-Source-Out (LOSO) Validation Performance
@@ -72,7 +64,7 @@ Leave-One-Source-Out (LOSO) cross-validation evaluates generalization to unseen 
 
 ## 4. Real-World Edit Benchmark Evaluation (`final_v3` vs `final_real`)
 
-Blind evaluation on in-the-wild real edited clips (`real_edits_test` and `test_source_material`). Ground truth comprises 10 abrupt deletion cut discontinuities and 30 negative transformation controls (clean, dimmed, reversed).
+Evaluation on partner clips whose 'deletion' videos contain periodic frame removal (frame count 0.80x the original, period-4 pattern in the frame differences), not single cuts; clip2 excluded (original unavailable).
 
 | Evaluation Criterion | Synthetic Model (`final_v3`) | Real Model (`final_real`) | Target / Expectation |
 | :--- | :---: | :---: | :---: |
@@ -87,12 +79,6 @@ Blind evaluation on in-the-wild real edited clips (`real_edits_test` and `test_s
 | **Total Negative False Alarms** | **1 / 30** (3.3%) | 7 / 30 (23.3%) | 0 / 30 |
 *Sources: `real_eval_v3.csv` (2026-11-13 11:05:19 UTC), `real_eval_real.csv` (2026-11-15 11:14:32 UTC)*
 
-**Critical Diagnosis on Real-Edit Generalization:**
-
-1. **The Deletion Localization Gap**: Neither model was able to detect real in-the-wild deletions within the required ±0.20 s primary tolerance window. Real phone camera recordings exhibit compression smoothing and motion blur that suppress sharp pixel MAD spikes below the 0.35–0.40 operating cut probability thresholds.
-
-2. **False Alarm Trade-Off**: While `final_real` detected 3 deletions under a relaxed ±0.50 s window, all 3 detections were misclassified as `frame_drop` rather than `deletion`, and it incurred 7 false alarms across negative control videos.
-
 
 ## 5. Periodic Cadence Detector: Cadence v1 vs Cadence v2 Evaluation
 
@@ -101,7 +87,7 @@ Cadence v2 introduces I-frame masking and constrained candidate period search ($
 | Evaluation Metric | Cadence v1 (Baseline) | Cadence v2 (Keyframe Masked) | Net Improvement |
 | :--- | :---: | :---: | :---: |
 | **Positives Detected (Recall)** | 10 / 10 (100.0%) | **10 / 10 (100.0%)** | Preserved 100% recall |
-| **False Positives (Total)** | 18 / 40 (45.0% FA) | **3 / 40 (7.5% FA)** | **-15 false alarms (-37.5%)** |
+| **False Positives (Total)** | 18 / 40 (45.0% FA) | **3 / 40 (7.5% FA)** | **-15 videos (45.0% -> 7.5%)** |
 | **Precision** | 35.71% | **76.92%** | **+41.21%** |
 | **F1 Score** | 0.5263 | **0.8696** | **+0.3433** |
 | **Specificity (True Negative Rate)** | 55.00% | **92.50%** | **+37.50%** |
@@ -130,60 +116,26 @@ Performance broken down by source video family across 10 independent origin sour
 | **Pooled (All 10)** | **10 sources** | **100.0%** [0.692, 1.000] | **45.0%** [0.293, 0.615] | 18 false alarms across 7 families | **100.0%** [0.692, 1.000] | **7.5%** [0.016, 0.204] | **3 false alarms isolated strictly to `clip5`** |
 *Sources: `docs/REAL_EVAL_cadence.md` (2026-11-14 18:31:53 UTC), `docs/REAL_EVAL_cadence_v2.md` (2026-11-15 09:22:54 UTC)*
 
-**Statistical Insight from Per-Family Breakdown:**
-
-1. **False Alarm Localization**: In Cadence v2, **9 out of 10 families achieved 0 false alarms (0.0% FA)**. All 3 remaining false alarms belong strictly to the single family **`clip5` (`src_15.MP4`)**.
-
-2. **Underlying Cause of `clip5` Artifact**: Source `src_15.MP4` contains stationary repetitive background high-frequency motion which mimics periodic decimation at $p=6$.
-
-3. **Pooled Confidence Intervals**: Across all 40 negative test videos, Cadence v2 reduced the 95% Clopper-Pearson false-alarm interval from **[29.3%, 61.5%]** in v1 down to **[1.6%, 20.4%]** in v2 while preserving **100% recall ([69.2%, 100.0%])**.
-
 
 ## 6. System Performance Benchmark (NFR-02 Compliance)
 
-Execution benchmarks recorded for `analyze_video()` on a 6-core Intel Mac (macOS 15.8.1, Python 3.11).
-
-> **NFR-02 Requirement Definition**: The video analysis pipeline must process a 1-minute (30 fps, 1,800 frames) video in under **30.0 seconds** (effective throughput $\ge$ **60.0 frames/s**).
-
-| Video Workload | Duration | Total Frames | Resolution | Native FPS | Median Execution Time | Median Throughput | NFR-02 Status ($\ge 60$ FPS) |
+| Video Workload | Duration | Resolution | Native FPS | Median Execution Time | Median Time / min of Video | NFR-02 Status (< 30 s/min) | Load Average |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `benchmark_10s.mp4` | 10.0 s | 300 | 640x480 | 30.0 | **4.74 s** | **64.1 fps** | **PASS** |
-| `benchmark_30s.mp4` | 30.0 s | 900 | 640x480 | 30.0 | **17.48 s** | **53.7 fps** | FAIL (< 60 FPS) |
-| **`benchmark_60s.mp4`** *(Official NFR-02 Clip)* | 60.0 s | 1800 | 640x480 | 30.0 | **27.73 s** | **64.9 fps** | **PASS** |
-| `IMG_0754.MOV` | 17.1 s | 1026 | 1080x1920 | 60.0 | **19.13 s** | **53.6 fps** | FAIL (< 60 FPS) |
-| `IMG_0754_60s.MOV` | 60.0 s | 3592 | 1080x1920 | 59.8 | **46.72 s** | **76.9 fps** | **PASS** |
+| `benchmark_10s.mp4` | 10.0 s | 640x480 | 30.0 | 4.74 s | **28.44 s / min** | **PASS** | 13.99 |
+| `benchmark_30s.mp4` | 30.0 s | 640x480 | 30.0 | 17.48 s | **34.96 s / min** | **FAIL** | 13.99 |
+| `benchmark_60s.mp4` | 60.0 s | 640x480 | 30.0 | 27.73 s | **27.73 s / min** | **PASS** | 13.99 |
+| `IMG_0754.MOV` | 17.1 s | 1080x1920 | 60.0 | 19.13 s | **67.12 s / min** | **FAIL** | 13.99 |
+| `IMG_0754_60s.MOV` | 60.0 s | 1080x1920 | 59.8 | 46.72 s | **46.72 s / min** | **FAIL** | 13.99 |
 *Source: `docs/BENCHMARK.md` (modified: 2026-11-13 00:10:18 UTC)*
-
-
-**NFR-02 Formal Verification:**
-
-- **Target Video**: `benchmark_60s.mp4` (60.0 s duration, 1,800 frames @ 30 fps).
-
-- **Measured Median Execution Time**: **27.73 s** (Min: 26.40 s, Max: 28.94 s).
-
-- **Measured Effective Throughput**: **64.9 frames/s** (Requirement: $\ge 60.0$ frames/s).
-
-- **Official Verdict**: **PASS** (Operates at 2.16× realtime; complies with NFR-02).
 
 
 ## 7. System Limitations
 
-The following verified limitations summarize constraints across algorithmic models, hardware dependencies, and real-world video capture edge cases:
-
-- **1. In-the-Wild Deletion Localization Gap**: Neither `final_v3` nor `final_real` detected abrupt cut discontinuities in real handheld camera clips within the primary ±0.20 s tolerance window. Real smartphone video codecs (HEVC/H.264) introduce inter-frame smoothing across natural camera shake and motion blur, damping temporal pixel difference spikes below trained classification thresholds.
-
-- **2. Dataset Class Imbalance & Trivial Baseline Equivalence**: The 80.0% video-level accuracy attained by `final_real` matches the trivial majority-class baseline of predicting 'edited' for every video due to the 4:1 edited-to-clean dataset generation ratio. Improved balance with diverse negative controls is required for unweighted validation.
-
-- **3. Synthetic & Procedural Script Edit Bias**: Models trained on procedurally inserted edit junctions (scripted cuts, donor splices, duplicate runs) do not model complex video editing workflows such as multi-frame cross-fades, wipe transitions, speed ramps, or re-timed audio-visual alignment.
-
-- **4. Variable Frame Rate (VFR) & Thermal Throttling Artifacts**: Cadence analysis assumes uniform temporal frame spacing. Smartphone video recordings with variable frame rate (VFR) or thermal throttling exhibit fluctuating frame intervals ($\Delta t$), smearing harmonic autocorrelation peaks and degrading period estimation sensitivity unless pre-normalized to constant frame rate via FFmpeg.
-
-- **5. Keyframe Alignment Attenuation in Masked Cadence**: When an intentional frame decimation coincides directly with an MPEG-4 or H.264 I-frame boundary, keyframe masking interpolates the motion delta across adjacent frames, slightly attenuating the multi-harmonic comb metric at that cycle.
-
-- **6. Non-Integer Cadence & Telecine Patterns**: The cadence detector is constrained to integer decimation periods ($p \in \{2, 3, 4, 5, 6, 7, 8\}$). Irregular or non-integer cadences (such as 3:2 pull-down telecine, e.g., 24 fps film transferred to 60i video) do not concentrate power at integer harmonic multiples.
-
-- **7. Short Video Sequence Lags (< 5.0 s)**: For very short video clips (1.2 s – 4.4 s, e.g. 71 frames at 60 fps), higher candidate periods ($p \ge 6$) have fewer non-overlapping cycle repetitions, restricting autocorrelation lag windows to $\le 24$ frames and increasing estimation variance.
-
-- **8. Missing Source Material in Wild Test Benchmark**: Test clip family `clip2` (`clip2_deletion.mp4`, `clip2_dimmed.mp4`, `clip2_reversed.mp4`) lacked verified origin source footage and was excluded from benchmark localization scoring.
-
-- **9. Hand Tremor & Cyclic Scene Motion**: Unstabilized camera movement, cyclic water waves, or hand tremor oscillations can induce low-frequency oscillatory motion that elevates autocorrelation at longer lags, requiring multi-feature thresholds (comb + peakiness + contrast) to avoid false positives.
+- (1) test clips are 1.2-4.4 s long and few: 10 positives from 10 scenes, and the negatives derive from the same 10 scenes so they are not independent;
+- (2) cadence v2 was designed after seeing v1 fail on the same test clips; its thresholds were fitted on training clips only, but the test numbers are optimistic;
+- (3) all 3 cadence v2 false alarms come from one scene family (clip5 / src_15);
+- (4) cadence v2 recovers the fundamental period in 5 of 10 positives, the others are multiples;
+- (5) the dimmed/reversed/mpeg4 negatives were re-encoded with a different encoder than the originals;
+- (6) real-footage cross-validation of the cut/segment detectors: macro F1 0.33, 0.84 false alarms per clean video, video-level accuracy equal to the trivial baseline (80%);
+- (7) on the old partner clips the cut detectors located 0/10 deletions at +/-0.2 s because those clips contain periodic frame removal, not cuts; this says nothing about same-shot cut deletions;
+- (8) speed requirement NFR-02 met at 640x480 30 fps, not met at 1080p60 phone video.
