@@ -196,17 +196,27 @@ export interface UploadResponse {
 
 export function uploadVideo(
   file: File,
+  metadata?: { requested_by?: string; case_ref?: string } | ((percent: number) => void),
   onProgress?: (percent: number) => void
 ): Promise<UploadResponse> {
   return new Promise((resolve, reject) => {
+    let meta: { requested_by?: string; case_ref?: string } = {};
+    let progressCb = onProgress;
+
+    if (typeof metadata === "function") {
+      progressCb = metadata;
+    } else if (metadata) {
+      meta = metadata;
+    }
+
     const xhr = new XMLHttpRequest();
     xhr.open("POST", `${API_BASE}/videos/upload`);
 
-    if (xhr.upload && onProgress) {
+    if (xhr.upload && progressCb) {
       xhr.upload.onprogress = (e) => {
         if (e.lengthComputable) {
           const pct = Math.round((e.loaded / e.total) * 100);
-          onProgress(pct);
+          progressCb!(pct);
         }
       };
     }
@@ -235,6 +245,12 @@ export function uploadVideo(
 
     const formData = new FormData();
     formData.append("video", file);
+    if (meta.requested_by) {
+      formData.append("requested_by", meta.requested_by);
+    }
+    if (meta.case_ref) {
+      formData.append("case_ref", meta.case_ref);
+    }
     xhr.send(formData);
   });
 }

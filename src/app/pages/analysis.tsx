@@ -1,103 +1,423 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, lazy, Suspense, memo } from "react";
 import { useParams, Link } from "react-router";
 import { Button } from "../components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../components/ui/card";
 import { Badge } from "../components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../components/ui/tabs";
-import { ScrollArea } from "../components/ui/scroll-area";
 import { Separator } from "../components/ui/separator";
 import {
-  Download,
-  AlertTriangle,
-  CheckCircle,
-  FileVideo,
-  Film,
-  Activity,
-  ArrowLeft,
-  Loader2,
-  Clock,
-  Layers,
-  Sparkles,
-  Info,
+  Download, AlertTriangle, CheckCircle, FileVideo, Film, Activity, ArrowLeft,
+  Loader2, Clock, Layers, Sparkles, Info, Scissors, RefreshCw, FileText,
+  Maximize2, SplitSquareHorizontal,
 } from "lucide-react";
+import { toast } from "sonner";
 import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer,
-  ReferenceLine,
+  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip,
+  Legend, ResponsiveContainer, ReferenceLine,
 } from "recharts";
-import { getResults, getFrameUrl, AnalysisResultsResponse, EditEvent } from "../lib/api";
+import { getResults, getFrameUrl, API_BASE, type AnalysisResultsResponse, type EditEvent } from "../lib/api";
+import { useInView, useCountUp } from "../hooks/useAnimations";
+import { FrameLightbox, type LightboxFrame } from "../components/FrameLightbox";
+import { CompareSlider } from "../components/CompareSlider";
 
-function FrameImage({
-  src,
-  alt,
-  className = "w-full h-full object-contain",
-}: {
-  src: string;
-  alt: string;
-  className?: string;
-}) {
-  const [hasError, setHasError] = useState(false);
-
-  useEffect(() => {
-    setHasError(false);
-  }, [src]);
-
-  if (hasError || !src) {
-    return (
-      <div className="w-full h-full min-h-[140px] flex flex-col items-center justify-center p-3 text-center bg-slate-900 border border-slate-800 text-slate-300">
-        <AlertTriangle className="size-5 text-amber-500 mb-1.5 shrink-0" />
-        <span className="text-xs font-semibold text-slate-200">Frame unavailable</span>
-        <span
-          className="text-[10px] text-slate-400 font-mono mt-1 break-all px-2 select-all line-clamp-3"
-          title={src}
-        >
-          {src || "No URL provided"}
-        </span>
-      </div>
-    );
-  }
-
+// ── Skeleton component ─────────────────────────────────────────────────────
+function Skeleton({ className = "" }: { className?: string }) {
   return (
-    <img
-      src={src}
-      alt={alt}
-      className={className}
-      loading="lazy"
-      onError={() => setHasError(true)}
-    />
+    <div className={`rounded-lg skeleton-shimmer ${className}`} aria-hidden="true" />
   );
 }
 
+function CardSkeleton() {
+  return (
+    <Card className="border-border/50">
+      <CardHeader className="pb-2">
+        <Skeleton className="h-3 w-24" />
+      </CardHeader>
+      <CardContent>
+        <Skeleton className="h-7 w-16" />
+      </CardContent>
+    </Card>
+  );
+}
+
+// ── Count-up number ──────────────────────────────────────────────────────────
+function CountUpNum({ value, suffix = "", className = "" }: {
+  value: number; suffix?: string; className?: string;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref);
+  const count = useCountUp(value, 800, inView);
+  return <span ref={ref} className={className}>{count}{suffix}</span>;
+}
+
+// ── Frame image with lazy load & fallback ────────────────────────────────────
+const FrameImage = memo(function FrameImage({
+  src, alt, className = "w-full h-full object-contain",
+}: { src: string; alt: string; className?: string }) {
+  const [err, setErr] = useState(false);
+  useEffect(() => { setErr(false); }, [src]);
+
+  if (err || !src) {
+    return (
+      <div className="w-full h-full min-h-[140px] flex flex-col items-center justify-center
+                      p-3 text-center bg-slate-900 border border-slate-800 text-slate-300">
+        <AlertTriangle className="size-5 text-amber-500 mb-1.5 shrink-0" />
+        <span className="text-xs font-semibold text-slate-200">Frame unavailable</span>
+        <span className="text-[10px] text-slate-400 font-mono mt-1 break-all px-2 select-all line-clamp-3"
+          title={src}>{src || "No URL provided"}</span>
+      </div>
+    );
+  }
+  return (
+    <img src={src} alt={alt} className={className}
+      loading="lazy" onError={() => setErr(true)} />
+  );
+});
+
+// ── Timeline bar ─────────────────────────────────────────────────────────────
+const TYPE_COLORS: Record<string, string> = {
+  deletion:     "#ef4444",
+  scene_cut:    "#6366f1",
+  insertion:    "#3b82f6",
+  duplication:  "#8b5cf6",
+  frame_drop:   "#f59e0b",
+};
+
+function VideoTimeline({ duration, events }: { duration: number; events: EditEvent[] }) {
+  // Hook must be unconditional — declare before any early return
+  const [tooltip, setTooltip] = useState<{ ev: EditEvent; x: number } | null>(null);
+  // After all hooks, guard is safe
+  if (!duration || duration <= 0) return null;
+
+  return (
+    <div className="space-y-2">
+      <p className="text-xs text-muted-foreground font-medium">Video Timeline</p>
+      <div className="relative h-8 bg-muted/60 rounded-lg overflow-visible group">
+        {/* Background bar */}
+        <div className="absolute inset-0 rounded-lg bg-gradient-to-r from-muted/80 to-muted/40" />
+
+        {/* Event markers */}
+        {events.map((ev, i) => {
+          const left  = (ev.start_time / duration) * 100;
+          const width = Math.max(((ev.end_time - ev.start_time) / duration) * 100, 0.5);
+          const col   = TYPE_COLORS[ev.edit_type?.toLowerCase()] ?? "#94a3b8";
+
+          return (
+            <div
+              key={i}
+              className="absolute top-1 bottom-1 rounded cursor-pointer opacity-80 hover:opacity-100
+                         transition-all duration-150 hover:scale-y-110"
+              style={{
+                left: `${left}%`, width: `${width}%`,
+                background: col,
+                minWidth: 4,
+                animation: `slide-up-fade 300ms ease-out ${i * 60}ms both`,
+              }}
+              onMouseEnter={e => setTooltip({ ev, x: e.clientX })}
+              onMouseLeave={() => setTooltip(null)}
+              role="presentation"
+            />
+          );
+        })}
+
+        {/* Tooltip */}
+        {tooltip && (
+          <div
+            className="fixed z-50 bottom-full mb-2 px-3 py-2 bg-popover border border-border
+                       rounded-lg shadow-lg text-xs whitespace-nowrap pointer-events-none"
+            style={{ left: `${tooltip.x}px`, transform: "translateX(-50%)" }}
+          >
+            <div className="font-semibold capitalize">{tooltip.ev.edit_type?.replace("_", " ")}</div>
+            <div className="text-muted-foreground">
+              {tooltip.ev.start_time.toFixed(2)}s – {tooltip.ev.end_time.toFixed(2)}s
+            </div>
+          </div>
+        )}
+      </div>
+      {/* Time labels */}
+      <div className="flex justify-between text-[10px] text-muted-foreground">
+        <span>0s</span>
+        <span>{(duration / 2).toFixed(1)}s</span>
+        <span>{duration}s</span>
+      </div>
+    </div>
+  );
+}
+
+// ── Helper functions ──────────────────────────────────────────────────────────
+function isEventLowConfidence(ev?: { confidence?: number; evidence_z?: number | null } | number, zScore?: number | null): boolean {
+  if (ev === undefined || ev === null) return false;
+  let conf: number; let z: number | null = null;
+  if (typeof ev === "object") {
+    conf = typeof ev.confidence === "number" ? ev.confidence : 1.0;
+    z = ev.evidence_z !== undefined && ev.evidence_z !== null ? Number(ev.evidence_z) : null;
+  } else {
+    conf = typeof ev === "number" ? ev : 1.0;
+    z = zScore !== undefined && zScore !== null ? Number(zScore) : null;
+  }
+  if (conf > 1.0) conf = conf / 100.0;
+  if (z !== null && z >= 15) return false;
+  if (z !== null) return z < 15 && conf < 0.5;
+  return false;
+}
+
+function getFriendlyName(type?: string): string {
+  if (!type) return "Edit";
+  switch (type.toLowerCase()) {
+    case "scene_cut":   return "Scene cut / splice";
+    case "deletion":    return "Deletion (same-scene cut)";
+    case "insertion":   return "Segment insertion";
+    case "duplication": return "Frame duplication";
+    case "frame_drop":
+    case "framedrop":   return "Dropped frames";
+    default:            return type;
+  }
+}
+
+function formatRoleLabel(role: string): string {
+  const map: Record<string, string> = {
+    before:       "Before Cut (Pre-edit)",
+    junction:     "Junction Frame (First Post-cut)",
+    after:        "After Cut (Post-edit)",
+    before_start: "Before Start (Pre-edit)",
+    start:        "Start Junction",
+    after_start:  "After Start (Interior)",
+    before_end:   "Before End (Interior)",
+    end:          "End Junction",
+    after_end:    "After End (Resumed)",
+  };
+  return map[role] ?? role;
+}
+
+function EditBadge({ type, ev }: { type: string; ev?: { confidence?: number; evidence_z?: number | null } }) {
+  const isLow = isEventLowConfidence(ev);
+  const friendly = getFriendlyName(type);
+
+  if (isLow) {
+    return (
+      <Badge variant="outline" className="bg-muted text-muted-foreground border-muted-foreground/30 font-normal">
+        Possible {friendly} (low confidence)
+      </Badge>
+    );
+  }
+
+  const colorMap: Record<string, string> = {
+    deletion:    "bg-red-600 hover:bg-red-700 text-white",
+    scene_cut:   "bg-indigo-600 hover:bg-indigo-700 text-white",
+    insertion:   "bg-blue-600 hover:bg-blue-700 text-white",
+    duplication: "bg-purple-600 hover:bg-purple-700 text-white",
+    frame_drop:  "bg-amber-600 hover:bg-amber-700 text-white",
+    framedrop:   "bg-amber-600 hover:bg-amber-700 text-white",
+  };
+  const cls = colorMap[type.toLowerCase()] ?? "bg-secondary text-secondary-foreground";
+  return <Badge className={cls}>{friendly}</Badge>;
+}
+
+// ── Verdict badge ──────────────────────────────────────────────────────────
+function VerdictBadge({ isClean, editsDetected }: { isClean: boolean; editsDetected: number }) {
+  if (isClean) {
+    return (
+      <Badge className="bg-green-600 hover:bg-green-700 text-white text-xs font-semibold px-3 py-1">
+        <CheckCircle className="size-3 mr-1" />
+        No edits detected
+      </Badge>
+    );
+  }
+  return (
+    <Badge
+      className="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-3 py-1 pulse-ring"
+    >
+      <AlertTriangle className="size-3 mr-1" />
+      {editsDetected} {editsDetected === 1 ? "edit" : "edits"} detected
+    </Badge>
+  );
+}
+
+// ── Summary card ──────────────────────────────────────────────────────────
+function SummaryCard({ label, icon: Icon, iconClass = "text-primary", children }: {
+  label: string; icon: React.ComponentType<{ className?: string }>;
+  iconClass?: string; children: React.ReactNode;
+}) {
+  return (
+    <Card className="border-border/50 bg-card/80 backdrop-blur-sm card-elevated">
+      <CardHeader className="pb-2">
+        <CardTitle className="text-xs font-medium text-muted-foreground">{label}</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <div className="flex items-center gap-2">
+          <Icon className={`size-4 flex-shrink-0 ${iconClass}`} />
+          {children}
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+// ── Events table row ──────────────────────────────────────────────────────
+const EventRow = memo(function EventRow({ ev, idx, fps }: {
+  ev: EditEvent; idx: number; fps: number;
+}) {
+  const ref = useRef<HTMLTableRowElement>(null);
+  const inView = useInView(ref);
+  const isLow = isEventLowConfidence(ev);
+  const frameCount = ev.extracted_frames ? Object.keys(ev.extracted_frames).length : 0;
+
+  return (
+    <tr
+      ref={ref}
+      style={inView ? { animation: `slide-up-fade 300ms ease-out ${idx * 40}ms both` } : {}}
+      className={`hover:bg-muted/40 transition-colors duration-100 ${isLow ? "bg-amber-50/40 dark:bg-amber-950/20" : ""}`}
+    >
+      <td className="py-3 px-4 font-mono font-medium text-muted-foreground">{idx + 1}</td>
+      <td className="py-3 px-4"><EditBadge type={ev.edit_type} ev={ev} /></td>
+      <td className="py-3 px-4 font-mono text-sm">
+        {ev.start_frame === ev.end_frame ? `Frame ${ev.start_frame}` : `${ev.start_frame} → ${ev.end_frame}`}
+      </td>
+      <td className="py-3 px-4 text-sm text-muted-foreground">
+        {ev.start_time === ev.end_time ? `${ev.start_time.toFixed(3)}s` : `${ev.start_time.toFixed(3)}s – ${ev.end_time.toFixed(3)}s`}
+      </td>
+      <td className="py-3 px-4 text-sm">
+        <span className={isLow ? "text-amber-700 dark:text-amber-400" : "font-medium"}>
+          {(ev.confidence * 100).toFixed(1)}%
+        </span>
+        <span className="block text-[11px] text-muted-foreground">
+          Change vs normal: {(ev.edit_type === "frame_drop" || ev.type === "frame_drop" || ev.evidence_z == null) ? "n/a" : `${Number(ev.evidence_z).toFixed(1)}x`}
+        </span>
+        {isLow && <span className="block text-[11px] text-amber-600 dark:text-amber-400">Manual review needed</span>}
+      </td>
+      <td className="py-3 px-4">
+        {frameCount > 0 ? (
+          <span className="text-xs bg-muted text-muted-foreground px-2 py-0.5 rounded font-mono">
+            {frameCount} frames
+          </span>
+        ) : (
+          <span className="text-xs text-muted-foreground">None</span>
+        )}
+      </td>
+    </tr>
+  );
+});
+
+// ── Cadence check card ────────────────────────────────────────────────────
+function CadenceCard({ cadence }: { cadence: NonNullable<AnalysisResultsResponse["cadence"]> }) {
+  return (
+    <Card className="border-border/60 shadow-sm bg-card/80 backdrop-blur-sm">
+      <CardHeader className="pb-3 pt-4 px-5">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className={`size-8 rounded-lg flex items-center justify-center transition-all
+              ${cadence.detected ? "bg-amber-100 dark:bg-amber-950/50" : "bg-green-100 dark:bg-green-950/50"}`}>
+              <Layers className={`size-4 ${cadence.detected ? "text-amber-600" : "text-green-600"}`} />
+            </div>
+            <CardTitle className="text-base font-semibold">Periodic frame removal check</CardTitle>
+          </div>
+          {cadence.checked ? (
+            cadence.detected ? (
+              <Badge className="bg-amber-500 hover:bg-amber-600 text-white">Detected</Badge>
+            ) : (
+              <Badge className="bg-emerald-600 hover:bg-emerald-700 text-white">Not detected</Badge>
+            )
+          ) : (
+            <Badge variant="outline" className="text-muted-foreground">Not checked</Badge>
+          )}
+        </div>
+      </CardHeader>
+      <CardContent className="px-5 pb-4 space-y-3">
+        {cadence.checked ? (
+          cadence.detected ? (
+            <div className="p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 rounded-xl text-amber-900 dark:text-amber-200">
+              <div className="flex items-start gap-2.5">
+                <AlertTriangle className="size-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                <div className="space-y-1">
+                  <p className="font-semibold text-sm">
+                    Pattern consistent with periodic frame removal (period {cadence.period_frames} frames, strength {typeof cadence.comb === "number" ? cadence.comb.toFixed(2) : "N/A"})
+                  </p>
+                  <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-mono pt-1 text-amber-800 dark:text-amber-300">
+                    <span>Period: {cadence.period_frames} frames</span>
+                    <span>Harmonic Comb: {typeof cadence.comb === "number" ? cadence.comb.toFixed(3) : "—"}</span>
+                    <span>Peakiness: {typeof cadence.peakiness === "number" ? cadence.peakiness.toFixed(3) : "—"}</span>
+                    <span>Phase Contrast: {typeof cadence.phase_contrast === "number" ? cadence.phase_contrast.toFixed(3) : "—"}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="p-3 bg-slate-50 dark:bg-slate-900/50 border border-border rounded-xl">
+              <div className="flex items-start gap-2.5">
+                <CheckCircle className="size-5 text-emerald-600 shrink-0 mt-0.5" />
+                <div className="space-y-1">
+                  <p className="font-semibold text-sm">No periodic frame-removal pattern found</p>
+                  <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-mono pt-1 text-muted-foreground">
+                    <span>Best period candidate: {cadence.period_frames ?? "—"} frames</span>
+                    <span>Comb: {typeof cadence.comb === "number" ? cadence.comb.toFixed(3) : "—"}</span>
+                    <span>Peakiness: {typeof cadence.peakiness === "number" ? cadence.peakiness.toFixed(3) : "—"}</span>
+                    <span>Phase Contrast: {typeof cadence.phase_contrast === "number" ? cadence.phase_contrast.toFixed(3) : "—"}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )
+        ) : (
+          <div className="p-3 bg-muted/50 border border-border rounded-xl">
+            <div className="flex items-start gap-2.5">
+              <Info className="size-5 text-muted-foreground shrink-0 mt-0.5" />
+              <div>
+                <p className="font-medium text-sm">Not checked</p>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  {cadence.note || "Video has fewer than 40 frame pairs or cadence check was skipped."}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+        <p className="text-xs text-muted-foreground flex items-center gap-1.5 pt-0.5">
+          <Info className="size-3.5 text-muted-foreground shrink-0" />
+          <span>Experimental check, tested on 50 short clips (10 positives); can flag videos with natural periodic motion.</span>
+        </p>
+      </CardContent>
+    </Card>
+  );
+}
+
+// ── Main page ──────────────────────────────────────────────────────────────
 export function AnalysisPage() {
   const { id } = useParams();
   const [data, setData] = useState<AnalysisResultsResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  // ⚠ Must be declared BEFORE any early return (Rules of Hooks)
+  const [pdfDownloading, setPdfDownloading] = useState(false);
+  // Lightbox state
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxFrames, setLightboxFrames] = useState<LightboxFrame[]>([]);
+  const [lightboxIdx, setLightboxIdx] = useState(0);
+  // Compare slider state (tracks which event is being compared)
+  const [compareEventIdx, setCompareEventIdx] = useState<number | null>(null);
 
   useEffect(() => {
     if (!id) return;
-    setLoading(true);
-    setError(null);
+    setLoading(true); setError(null);
     getResults(id)
       .then(setData)
-      .catch((err) => {
-        console.error(err);
-        setError(err.message || "Failed to load video analysis");
-      })
+      .catch(err => setError(err.message || "Failed to load video analysis"))
       .finally(() => setLoading(false));
   }, [id]);
 
+  // ── Loading skeleton ─────────────────────────────────────────────────
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center py-28 space-y-4">
-        <Loader2 className="size-10 animate-spin text-blue-600" />
-        <p className="text-muted-foreground font-medium">Loading analysis results...</p>
+      <div className="space-y-6" aria-busy="true" aria-label="Loading analysis results">
+        <div className="flex items-center gap-3">
+          <Skeleton className="h-9 w-32" />
+          <div className="flex-1" />
+          <Skeleton className="h-9 w-40" />
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-6 gap-4">
+          {Array.from({ length: 6 }).map((_, i) => <CardSkeleton key={i} />)}
+        </div>
+        <Skeleton className="h-24 w-full" />
+        <Skeleton className="h-12 w-full" />
+        <Skeleton className="h-64 w-full" />
       </div>
     );
   }
@@ -105,21 +425,19 @@ export function AnalysisPage() {
   if (error || !data || !data.summary) {
     return (
       <div className="text-center py-16 space-y-4 max-w-md mx-auto">
-        <div className="mx-auto w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
-          <AlertTriangle className="size-6 text-red-600" />
+        <div className="mx-auto size-16 bg-red-100 dark:bg-red-950/40 rounded-full flex items-center justify-center">
+          <AlertTriangle className="size-8 text-red-600 dark:text-red-400" />
         </div>
         <h2 className="text-xl font-bold">Analysis Not Found or Server Error</h2>
         <p className="text-sm text-muted-foreground">
           {error || "Could not retrieve analysis for this video. Make sure backend servers are running."}
         </p>
-        <div className="pt-2">
-          <Button asChild>
-            <Link to="/history">
-              <ArrowLeft className="size-4 mr-2" />
-              Back to History
-            </Link>
-          </Button>
-        </div>
+        <Button asChild className="bg-gradient-brand text-white hover:opacity-90 active:scale-95 transition-all">
+          <Link to="/history">
+            <ArrowLeft className="size-4 mr-2" />
+            Back to History
+          </Link>
+        </Button>
       </div>
     );
   }
@@ -128,59 +446,8 @@ export function AnalysisPage() {
   const cadence = data.cadence || summary.cadence;
   const editsDetected = summary.edits_detected || events.length || 0;
   const isClean = editsDetected === 0;
-
-  const isEventLowConfidence = (
-    ev?: { confidence?: number; evidence_z?: number | null } | number,
-    zScore?: number | null
-  ) => {
-    if (ev === undefined || ev === null) return false;
-    let conf: number;
-    let z: number | null = null;
-    if (typeof ev === "object") {
-      conf = typeof ev.confidence === "number" ? ev.confidence : 1.0;
-      z = ev.evidence_z !== undefined && ev.evidence_z !== null ? Number(ev.evidence_z) : null;
-    } else {
-      conf = typeof ev === "number" ? ev : 1.0;
-      z = zScore !== undefined && zScore !== null ? Number(zScore) : null;
-    }
-
-    if (conf > 1.0) conf = conf / 100.0;
-
-    // Events with evidence_z >= 15 are high confidence
-    if (z !== null && z >= 15) {
-      return false;
-    }
-
-    // Call an event "low confidence" only if evidence_z < 15 AND confidence < 0.5
-    if (z !== null) {
-      return z < 15 && conf < 0.5;
-    }
-
-    // Old videos without evidence_z must not be flagged low confidence just because the value is missing
-    return false;
-  };
-
-  const getFriendlyName = (type?: string): string => {
-    if (!type) return "Edit";
-    switch (type.toLowerCase()) {
-      case "scene_cut":
-        return "Scene cut / splice";
-      case "deletion":
-        return "Deletion (same-scene cut)";
-      case "insertion":
-        return "Segment insertion";
-      case "duplication":
-        return "Frame duplication";
-      case "frame_drop":
-      case "framedrop":
-        return "Dropped frames";
-      default:
-        return type;
-    }
-  };
-
-  const lowConfidenceEvents = events.filter((ev) => isEventLowConfidence(ev));
-  const hasLowConfidence = lowConfidenceEvents.length > 0;
+  const lowConfEvents = events.filter(ev => isEventLowConfidence(ev));
+  const hasLowConf = lowConfEvents.length > 0;
 
   const downloadReport = () => {
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
@@ -192,63 +459,30 @@ export function AnalysisPage() {
     URL.revokeObjectURL(url);
   };
 
-  const formatEditBadge = (
-    type: string,
-    evOrConf?: { confidence?: number; evidence_z?: number } | number,
-    zScore?: number
-  ) => {
-    const isLow = isEventLowConfidence(evOrConf, zScore);
-    const friendly = getFriendlyName(type);
-    if (isLow) {
-      return (
-        <Badge
-          variant="outline"
-          className="bg-slate-100 text-slate-600 border-slate-300 font-normal hover:bg-slate-200"
-        >
-          Possible {friendly} (low confidence)
-        </Badge>
-      );
-    }
-
-    switch (type.toLowerCase()) {
-      case "deletion":
-        return <Badge variant="destructive">{friendly}</Badge>;
-      case "insertion":
-        return <Badge className="bg-blue-600 hover:bg-blue-700">{friendly}</Badge>;
-      case "duplication":
-        return <Badge className="bg-purple-600 hover:bg-purple-700">{friendly}</Badge>;
-      case "frame_drop":
-      case "framedrop":
-        return <Badge className="bg-amber-600 hover:bg-amber-700">{friendly}</Badge>;
-      case "scene_cut":
-        return <Badge className="bg-indigo-600 hover:bg-indigo-700">{friendly}</Badge>;
-      default:
-        return <Badge variant="secondary">{friendly}</Badge>;
-    }
-  };
-
-  const formatRoleLabel = (role: string) => {
-    switch (role) {
-      case "before":
-        return "Before Cut (Pre-edit)";
-      case "junction":
-        return "Junction Frame (First Post-cut)";
-      case "after":
-        return "After Cut (Post-edit)";
-      case "before_start":
-        return "Before Start (Pre-edit)";
-      case "start":
-        return "Start Junction";
-      case "after_start":
-        return "After Start (Interior)";
-      case "before_end":
-        return "Before End (Interior)";
-      case "end":
-        return "End Junction";
-      case "after_end":
-        return "After End (Resumed)";
-      default:
-        return role;
+  const downloadPdfReport = async () => {
+    if (!summary || !summary.video_id) return;
+    try {
+      setPdfDownloading(true);
+      const res = await fetch(`${API_BASE}/api/videos/${summary.video_id}/report.pdf`);
+      if (!res.ok) {
+        throw new Error(`Failed to download report (HTTP ${res.status})`);
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      const safeName = (summary.filename || "video").replace(/[^a-zA-Z0-9._-]/g, "_");
+      a.download = `VideoGuard_Report_${summary.video_id}_${safeName}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast.success("PDF report downloaded successfully");
+    } catch (err: any) {
+      console.error("PDF download error:", err);
+      toast.error(err.message || "Failed to download PDF report");
+    } finally {
+      setPdfDownloading(false);
     }
   };
 
@@ -257,368 +491,235 @@ export function AnalysisPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
         <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <Button asChild variant="ghost" size="sm">
-              <Link to="/history">
-                <ArrowLeft className="size-4 mr-2" />
-                Back to History
-              </Link>
-            </Button>
-          </div>
-          <h1 className="text-3xl font-bold">Analysis Results</h1>
+          <Button asChild variant="ghost" size="sm"
+            className="text-muted-foreground hover:text-foreground -ml-2 transition-colors">
+            <Link to="/history">
+              <ArrowLeft className="size-4 mr-1.5" />
+              Back to History
+            </Link>
+          </Button>
+          <h1 className="text-3xl font-black tracking-tight">Analysis Results</h1>
           <p className="text-muted-foreground font-mono text-sm">{summary.filename}</p>
         </div>
-        <div className="flex items-center gap-2">
-          <Button onClick={downloadReport} variant="outline">
+        <div className="flex items-center gap-2 flex-wrap">
+          <Button
+            onClick={downloadPdfReport}
+            disabled={pdfDownloading}
+            variant="outline"
+            className="border-border/60 hover:border-primary/40 hover:text-primary
+                       hover:bg-primary/5 transition-all duration-150 active:scale-95 flex-shrink-0"
+          >
+            {pdfDownloading ? (
+              <Loader2 className="size-4 mr-2 animate-spin" />
+            ) : (
+              <FileText className="size-4 mr-2" />
+            )}
+            Download PDF report
+          </Button>
+          <Button
+            onClick={downloadReport}
+            variant="outline"
+            className="border-border/60 hover:border-primary/40 hover:text-primary
+                       hover:bg-primary/5 transition-all duration-150 active:scale-95 flex-shrink-0"
+          >
             <Download className="size-4 mr-2" />
             Download JSON Report
           </Button>
         </div>
       </div>
 
-      {/* Summary Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-6 gap-4">
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-xs font-medium text-muted-foreground">Duration</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-center gap-2">
-              <Clock className="size-4 text-blue-600" />
-              <span className="text-xl font-bold">{summary.duration}s</span>
-            </div>
-          </CardContent>
-        </Card>
+      {/* Summary cards */}
+      <div className="grid grid-cols-2 md:grid-cols-6 gap-3">
+        <SummaryCard label="Duration" icon={Clock} iconClass="text-primary">
+          <span className="text-xl font-bold">
+            <CountUpNum value={summary.duration} suffix="s" />
+          </span>
+        </SummaryCard>
 
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-xs font-medium text-muted-foreground">Frame Rate</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-center gap-2">
-              <Activity className="size-4 text-indigo-600" />
-              <span className="text-xl font-bold">{summary.fps} fps</span>
-            </div>
-          </CardContent>
-        </Card>
+        <SummaryCard label="Frame Rate" icon={Activity} iconClass="text-indigo-500">
+          <span className="text-xl font-bold">{summary.fps} fps</span>
+        </SummaryCard>
 
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-xs font-medium text-muted-foreground">Total Frames</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-center gap-2">
-              <Film className="size-4 text-blue-600" />
-              <span className="text-xl font-bold">{summary.total_frames}</span>
-            </div>
-          </CardContent>
-        </Card>
+        <SummaryCard label="Total Frames" icon={Film} iconClass="text-primary">
+          <span className="text-xl font-bold">
+            <CountUpNum value={summary.total_frames} />
+          </span>
+        </SummaryCard>
 
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-xs font-medium text-muted-foreground">Edits Detected</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-1">
-            <div className="flex items-center gap-2">
-              <AlertTriangle className={`size-4 ${isClean ? "text-green-600" : "text-red-600"}`} />
-              <span className={`text-xl font-bold ${isClean ? "text-green-600" : "text-red-600"}`}>
-                {editsDetected}
-              </span>
-            </div>
-            {hasLowConfidence && (
-              <p className="text-[11px] text-amber-600 font-medium leading-tight">
-                Low-confidence events need manual review
-              </p>
-            )}
-          </CardContent>
-        </Card>
+        <SummaryCard
+          label="Edits Detected"
+          icon={AlertTriangle}
+          iconClass={isClean ? "text-green-600" : "text-red-600"}
+        >
+          <span className={`text-xl font-bold ${isClean ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"}`}>
+            <CountUpNum value={editsDetected} />
+          </span>
+        </SummaryCard>
 
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-xs font-medium text-muted-foreground">Detection score</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-1">
-            <div className="flex items-center gap-2">
-              <Sparkles className="size-4 text-purple-600" />
-              <span className="text-xl font-bold">{(summary.confidence_score || 0).toFixed(1)}%</span>
-            </div>
-            {hasLowConfidence && (
-              <p className="text-[11px] text-amber-600 font-medium leading-tight">
-                Low-confidence events need manual review
-              </p>
-            )}
-          </CardContent>
-        </Card>
+        <SummaryCard label="Detection Score" icon={Sparkles} iconClass="text-purple-500">
+          <span className="text-xl font-bold">
+            <CountUpNum value={Math.round(summary.confidence_score || 0)} suffix="%" />
+          </span>
+        </SummaryCard>
 
-        <Card>
+        <Card className="border-border/50 bg-card/80 backdrop-blur-sm card-elevated col-span-1">
           <CardHeader className="pb-2">
             <CardTitle className="text-xs font-medium text-muted-foreground">Verdict</CardTitle>
           </CardHeader>
           <CardContent>
-            <Badge variant={isClean ? "secondary" : "destructive"} className="text-xs">
-              {isClean ? "No edits detected" : "Edited / Modified"}
-            </Badge>
+            <VerdictBadge isClean={isClean} editsDetected={editsDetected} />
           </CardContent>
         </Card>
       </div>
 
-      {/* Periodic Frame Removal Check Card */}
-      <Card className="border border-slate-200 shadow-sm">
-        <CardHeader className="pb-3 pt-4 px-5">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Layers className="size-5 text-indigo-600" />
-              <CardTitle className="text-base font-semibold">Periodic frame removal check</CardTitle>
-            </div>
-            {cadence?.checked ? (
-              cadence.detected ? (
-                <Badge className="bg-amber-500 hover:bg-amber-600 text-white font-medium">
-                  Detected
-                </Badge>
-              ) : (
-                <Badge className="bg-emerald-600 hover:bg-emerald-700 text-white font-medium">
-                  Not detected
-                </Badge>
-              )
-            ) : (
-              <Badge variant="outline" className="bg-slate-100 text-slate-500 border-slate-300">
-                Not checked
-              </Badge>
-            )}
-          </div>
-        </CardHeader>
-        <CardContent className="px-5 pb-4 space-y-3">
-          {cadence?.checked ? (
-            cadence.detected ? (
-              <div className="p-3 bg-amber-50 border border-amber-200 rounded-md text-amber-900">
-                <div className="flex items-start gap-2.5">
-                  <AlertTriangle className="size-5 text-amber-600 shrink-0 mt-0.5" />
-                  <div className="space-y-1">
-                    <p className="font-semibold text-sm text-amber-950">
-                      Pattern consistent with periodic frame removal (repeating pattern with period {cadence.period_frames} frames (or a multiple of {cadence.period_frames}), strength {typeof cadence.comb === "number" ? cadence.comb.toFixed(2) : "N/A"})
-                    </p>
-                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-amber-800 font-mono pt-1">
-                      <span>Period: {cadence.period_frames} frames</span>
-                      <span>Harmonic Comb: {typeof cadence.comb === "number" ? cadence.comb.toFixed(3) : "—"}</span>
-                      <span>Peakiness: {typeof cadence.peakiness === "number" ? cadence.peakiness.toFixed(3) : "—"}</span>
-                      <span>Phase Contrast: {typeof cadence.phase_contrast === "number" ? cadence.phase_contrast.toFixed(3) : "—"}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ) : (
-              <div className="p-3 bg-slate-50 border border-slate-200 rounded-md text-slate-800">
-                <div className="flex items-start gap-2.5">
-                  <CheckCircle className="size-5 text-emerald-600 shrink-0 mt-0.5" />
-                  <div className="space-y-1">
-                    <p className="font-semibold text-sm text-slate-900">
-                      No periodic frame-removal pattern found
-                    </p>
-                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600 font-mono pt-1">
-                      <span>Best candidate period: {cadence.period_frames ?? "—"} frames</span>
-                      <span>Harmonic Comb: {typeof cadence.comb === "number" ? cadence.comb.toFixed(3) : "—"}</span>
-                      <span>Peakiness: {typeof cadence.peakiness === "number" ? cadence.peakiness.toFixed(3) : "—"}</span>
-                      <span>Phase Contrast: {typeof cadence.phase_contrast === "number" ? cadence.phase_contrast.toFixed(3) : "—"}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )
-          ) : (
-            <div className="p-3 bg-slate-100 border border-slate-200 rounded-md text-slate-600">
-              <div className="flex items-start gap-2.5">
-                <Info className="size-5 text-slate-400 shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-medium text-sm text-slate-700">Not checked</p>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    {cadence?.note || "Video has fewer than 40 frame pairs or cadence check was skipped."}
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
+      {/* Timeline */}
+      {events.length > 0 && (
+        <Card className="border-border/50 shadow-sm bg-card/80 backdrop-blur-sm">
+          <CardContent className="p-4">
+            <VideoTimeline duration={summary.duration} events={events} />
+          </CardContent>
+        </Card>
+      )}
 
-          <p className="text-xs text-muted-foreground flex items-center gap-1.5 pt-0.5">
-            <Info className="size-3.5 text-slate-400 shrink-0" />
-            <span>Experimental check, tested on 50 short clips (10 positives); can flag videos with natural periodic motion.</span>
-          </p>
-        </CardContent>
-      </Card>
+      {/* Cadence card */}
+      {cadence && <CadenceCard cadence={cadence} />}
 
-      {/* Note under summary cards */}
+      {/* Warning notes */}
       <div className="space-y-2">
-        {hasLowConfidence && (
-          <div className="flex items-center gap-2 text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-md p-2.5">
-            <AlertTriangle className="size-4 text-amber-600 flex-shrink-0" />
+        {hasLowConf && (
+          <div className="flex items-center gap-2 text-xs text-amber-800 dark:text-amber-200
+                          bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50
+                          rounded-xl p-3" role="alert">
+            <AlertTriangle className="size-4 text-amber-600 dark:text-amber-400 flex-shrink-0" />
             <span className="font-medium">
               Note: One or more detected events have a low detection score (evidence &lt; 15x and score &lt; 50%). Low-confidence events need manual review.
             </span>
           </div>
         )}
-        <div className="flex items-center gap-2 text-xs text-muted-foreground bg-slate-50 border border-slate-200 rounded-md p-2.5">
-          <Info className="size-4 text-slate-500 flex-shrink-0" />
+        <div className="flex items-center gap-2 text-xs text-muted-foreground
+                        bg-muted/40 border border-border/50 rounded-xl p-3">
+          <Info className="size-4 flex-shrink-0" />
           <span>
-            Detection covers cuts, insertions, duplicated frames and dropped frames. Not detecting an edit does not guarantee the video is authentic.
+            Detection covers cuts, insertions, duplicated frames and dropped frames.
+            Not detecting an edit does not guarantee the video is authentic.
           </span>
         </div>
       </div>
 
       {/* Tabs */}
       <Tabs defaultValue="events" className="space-y-4">
-        <TabsList>
-          <TabsTrigger value="events">Detected Edits ({events.length})</TabsTrigger>
-          <TabsTrigger value="chart">Cut Probability Curve</TabsTrigger>
-          <TabsTrigger value="frames">Junction Frames</TabsTrigger>
-          <TabsTrigger value="details">Technical Details</TabsTrigger>
+        <TabsList className="bg-muted/60 p-1 rounded-xl border border-border/50 h-auto gap-1">
+          {[
+            { value: "events",  label: `Detected Edits (${events.length})` },
+            { value: "chart",   label: "Probability Curve" },
+            { value: "frames",  label: "Junction Frames" },
+            { value: "details", label: "Technical Details" },
+          ].map(tab => (
+            <TabsTrigger
+              key={tab.value}
+              value={tab.value}
+              className="rounded-lg text-sm font-medium transition-all duration-150
+                         data-[state=active]:bg-background data-[state=active]:shadow-sm
+                         data-[state=active]:text-primary"
+            >
+              {tab.label}
+            </TabsTrigger>
+          ))}
         </TabsList>
 
-        {/* Events Tab */}
+        {/* Events tab */}
         <TabsContent value="events" className="space-y-4">
           {events.length === 0 ? (
-            <Card className="border-green-200 bg-green-50/50">
+            <Card className="border-green-200 dark:border-green-800/50 bg-green-50/50 dark:bg-green-950/20">
               <CardContent className="py-12 text-center space-y-3">
-                <div className="mx-auto w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
-                  <CheckCircle className="size-6 text-green-600" />
+                <div className="mx-auto size-16 bg-green-100 dark:bg-green-950/40 rounded-full flex items-center justify-center">
+                  <CheckCircle className="size-8 text-green-600 dark:text-green-400" />
                 </div>
-                <h3 className="text-lg font-semibold text-green-900">No Edits Detected</h3>
-                <p className="text-sm text-green-700 max-w-md mx-auto">
+                <h3 className="text-lg font-semibold text-green-900 dark:text-green-200">No Edits Detected</h3>
+                <p className="text-sm text-green-700 dark:text-green-300 max-w-md mx-auto">
                   The model did not find any deletion cuts, inserted segments, duplicated frames, or rate-change drops in this clip.
                 </p>
               </CardContent>
             </Card>
           ) : (
-            <div className="space-y-4">
-              <Card>
+            <div className="space-y-6">
+              {/* Events table */}
+              <Card className="border-border/50 bg-card/80 backdrop-blur-sm shadow-sm">
                 <CardHeader>
-                  <CardTitle>Edit Event Timeline</CardTitle>
-                  <CardDescription>
-                    Temporal boundaries and classifications identified by the two-stage model
-                  </CardDescription>
+                  <CardTitle className="text-base font-semibold flex items-center gap-2">
+                    <Scissors className="size-4 text-primary" />
+                    Edit Event Timeline
+                  </CardTitle>
+                  <CardDescription>Temporal boundaries and classifications identified by the two-stage model</CardDescription>
                 </CardHeader>
                 <CardContent className="p-0">
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">
-                      <thead className="bg-slate-50 border-b text-muted-foreground">
+                      <thead className="bg-muted/50 border-b border-border/50 text-muted-foreground">
                         <tr>
-                          <th className="py-3 px-4 text-left">#</th>
-                          <th className="py-3 px-4 text-left">Edit Type</th>
-                          <th className="py-3 px-4 text-left">Frame Range</th>
-                          <th className="py-3 px-4 text-left">Timestamp (sec)</th>
-                          <th className="py-3 px-4 text-left">Detection score</th>
-                          <th className="py-3 px-4 text-left">Frames Captured</th>
+                          <th className="py-3 px-4 text-left font-medium">#</th>
+                          <th className="py-3 px-4 text-left font-medium">Edit Type</th>
+                          <th className="py-3 px-4 text-left font-medium">Frame Range</th>
+                          <th className="py-3 px-4 text-left font-medium">Timestamp (sec)</th>
+                          <th className="py-3 px-4 text-left font-medium">Detection score</th>
+                          <th className="py-3 px-4 text-left font-medium">Frames Captured</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y">
-                        {events.map((ev, idx) => {
-                          const frameCount = ev.extracted_frames ? Object.keys(ev.extracted_frames).length : 0;
-                          const isLow = isEventLowConfidence(ev);
-                          return (
-                            <tr
-                              key={ev.segment_id || idx}
-                              className={`hover:bg-slate-50/60 ${isLow ? "bg-amber-50/30" : ""}`}
-                            >
-                              <td className="py-3 px-4 font-mono font-medium">{idx + 1}</td>
-                              <td className="py-3 px-4">{formatEditBadge(ev.edit_type, ev)}</td>
-                              <td className="py-3 px-4 font-mono">
-                                {ev.start_frame === ev.end_frame
-                                  ? `Frame ${ev.start_frame}`
-                                  : `Frames ${ev.start_frame} → ${ev.end_frame}`}
-                              </td>
-                              <td className="py-3 px-4 text-muted-foreground">
-                                {ev.start_time === ev.end_time
-                                  ? `${ev.start_time.toFixed(3)}s`
-                                  : `${ev.start_time.toFixed(3)}s – ${ev.end_time.toFixed(3)}s`}
-                              </td>
-                              <td className="py-3 px-4 font-medium">
-                                <span className={isLow ? "text-amber-700" : ""}>
-                                  {(ev.confidence * 100).toFixed(1)}%
-                                </span>
-                                <span className="block text-[11px] text-muted-foreground font-normal">
-                                  Change vs normal: {ev.evidence_z != null ? `${Number(ev.evidence_z).toFixed(1)}x` : "n/a"}
-                                </span>
-                                {isLow && (
-                                  <span className="block text-[11px] text-amber-600 font-normal">
-                                    Manual review needed
-                                  </span>
-                                )}
-                              </td>
-                              <td className="py-3 px-4 text-muted-foreground">
-                                {frameCount > 0 ? (
-                                  <span className="text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-mono">
-                                    {frameCount} frames
-                                  </span>
-                                ) : (
-                                  <span className="text-xs text-muted-foreground">None</span>
-                                )}
-                              </td>
-                            </tr>
-                          );
-                        })}
+                      <tbody className="divide-y divide-border/30">
+                        {events.map((ev, idx) => (
+                          <EventRow key={ev.segment_id ?? idx} ev={ev} idx={idx} fps={summary.fps} />
+                        ))}
                       </tbody>
                     </table>
                   </div>
                 </CardContent>
               </Card>
 
-              {/* In-line Frame Preview for Events */}
-              <div className="space-y-6 pt-2">
+              {/* Evidence frames */}
+              <div className="space-y-6">
                 <h3 className="text-lg font-bold flex items-center gap-2">
-                  <Layers className="size-5 text-blue-600" />
+                  <Layers className="size-5 text-primary" />
                   Captured Junction Frame Evidence
                 </h3>
                 {events.map((ev, idx) => {
                   const frameKeys = ev.extracted_frames ? Object.keys(ev.extracted_frames) : [];
                   if (frameKeys.length === 0) return null;
-
                   return (
-                    <Card key={idx} className="border-slate-200 shadow-sm">
-                      <CardHeader className="bg-slate-50/70 border-b py-3 px-4">
+                    <Card key={idx} className="border-border/50 shadow-sm bg-card/80 backdrop-blur-sm
+                                               card-elevated">
+                      <CardHeader className="bg-muted/40 border-b border-border/50 py-3 px-4">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-2 flex-wrap">
                             <span className="font-semibold text-sm">Event {idx + 1}:</span>
-                            {formatEditBadge(ev.edit_type, ev)}
+                            <EditBadge type={ev.edit_type} ev={ev} />
                             <span className="text-xs text-muted-foreground font-mono">
                               (Frames {ev.start_frame} → {ev.end_frame} | {ev.start_time.toFixed(3)}s – {ev.end_time.toFixed(3)}s)
                             </span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <Badge variant="outline" className="text-xs border-slate-300 text-slate-700 bg-slate-50">
-                              Change vs normal: {ev.evidence_z != null ? `${Number(ev.evidence_z).toFixed(1)}x` : "n/a"}
+                            <Badge variant="outline" className="text-xs">
+                              z={(ev.edit_type === "frame_drop" || ev.type === "frame_drop" || ev.evidence_z == null) ? "n/a" : `${Number(ev.evidence_z).toFixed(1)}x`}
                             </Badge>
-                            <Badge
-                              variant="outline"
-                              className={`text-xs ${
-                                isEventLowConfidence(ev)
-                                  ? "border-amber-300 text-amber-700 bg-amber-50"
-                                  : ""
-                              }`}
-                            >
-                              Detection score: {(ev.confidence * 100).toFixed(1)}%
+                            <Badge variant="outline" className={`text-xs ${isEventLowConfidence(ev) ? "border-amber-300 text-amber-700 bg-amber-50 dark:bg-amber-950/30 dark:text-amber-300" : ""}`}>
+                              {(ev.confidence * 100).toFixed(1)}%
                             </Badge>
                           </div>
                         </div>
                       </CardHeader>
                       <CardContent className="p-4">
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-                          {frameKeys.map((role) => {
+                          {frameKeys.map(role => {
                             const fInfo = ev.extracted_frames![role];
                             return (
-                              <div
-                                key={role}
-                                className="border rounded-lg overflow-hidden bg-slate-900 flex flex-col"
-                              >
-                                <div className="p-2 bg-slate-800 text-slate-200 text-xs flex justify-between items-center border-b border-slate-700">
+                              <div key={role} className="border border-slate-700 rounded-xl overflow-hidden
+                                                          bg-slate-900 flex flex-col shadow-sm
+                                                          hover:shadow-md transition-shadow duration-150">
+                                <div className="p-2 bg-slate-800 text-slate-200 text-xs flex justify-between border-b border-slate-700">
                                   <span className="font-medium">{formatRoleLabel(role)}</span>
-                                  <span className="font-mono bg-slate-900 px-1.5 py-0.5 rounded text-[11px]">
-                                    f{fInfo.frame}
-                                  </span>
+                                  <span className="font-mono bg-slate-900 px-1.5 py-0.5 rounded text-[11px]">f{fInfo.frame}</span>
                                 </div>
                                 <div className="aspect-video bg-black flex items-center justify-center overflow-hidden">
-                                  <FrameImage
-                                    src={getFrameUrl(fInfo.url, summary.video_id)}
-                                    alt={`${role} frame ${fInfo.frame}`}
-                                    className="w-full h-full object-contain"
-                                  />
+                                  <FrameImage src={getFrameUrl(fInfo.url, summary.video_id)} alt={`${role} frame ${fInfo.frame}`} />
                                 </div>
                                 <div className="p-1.5 bg-slate-800/80 text-[11px] text-slate-300 flex justify-between">
                                   <span>Time: {(fInfo.frame / summary.fps).toFixed(3)}s</span>
@@ -637,11 +738,11 @@ export function AnalysisPage() {
           )}
         </TabsContent>
 
-        {/* Cut Probability Chart Tab */}
+        {/* Chart tab */}
         <TabsContent value="chart" className="space-y-4">
-          <Card>
+          <Card className="border-border/50 shadow-sm bg-card/80 backdrop-blur-sm">
             <CardHeader>
-              <CardTitle>Cut Probability Across Frame Pairs</CardTitle>
+              <CardTitle className="text-base font-semibold">Cut Probability Across Frame Pairs</CardTitle>
               <CardDescription>
                 Downsampled prediction series from the Stage 1 Cut Detector with detected event boundaries
               </CardDescription>
@@ -656,50 +757,32 @@ export function AnalysisPage() {
                   <div className="h-[360px] w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={series} margin={{ top: 15, right: 25, left: 0, bottom: 20 }}>
-                        <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                        <XAxis
-                          dataKey="frame"
-                          label={{ value: "Frame Index", position: "insideBottom", offset: -10 }}
-                        />
-                        <YAxis
-                          domain={[0, 1]}
-                          label={{ value: "Cut Probability", angle: -90, position: "insideLeft" }}
-                        />
-                        <Tooltip
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
+                        <XAxis dataKey="frame" label={{ value: "Frame Index", position: "insideBottom", offset: -10 }}
+                          tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} />
+                        <YAxis domain={[0, 1]} label={{ value: "Cut Probability", angle: -90, position: "insideLeft" }}
+                          tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} />
+                        <RechartsTooltip
                           formatter={(value: any) => [`${(Number(value) * 100).toFixed(2)}%`, "Cut Probability"]}
-                          labelFormatter={(label) => `Frame #${label}`}
+                          labelFormatter={label => `Frame #${label}`}
+                          contentStyle={{ background: "var(--popover)", border: "1px solid var(--border)", borderRadius: "8px" }}
                         />
                         <Legend verticalAlign="top" height={36} />
-                        <Line
-                          type="monotone"
-                          dataKey="prob"
-                          name="Cut Probability"
-                          stroke="#2563eb"
-                          strokeWidth={2}
-                          dot={false}
-                        />
+                        <Line type="monotone" dataKey="prob" name="Cut Probability"
+                          stroke="var(--chart-1)" strokeWidth={2} dot={false}
+                          isAnimationActive={true} animationDuration={800} />
                         {events.map((ev, i) => (
-                          <ReferenceLine
-                            key={`ref-s-${i}`}
-                            x={ev.start_frame}
-                            stroke="#ef4444"
+                          <ReferenceLine key={`ref-s-${i}`} x={ev.start_frame} stroke="#ef4444"
                             strokeDasharray="4 4"
-                            label={{
-                              value: `${getFriendlyName(ev.edit_type)} (f${ev.start_frame})`,
-                              fill: "#dc2626",
-                              fontSize: 11,
-                              position: "top",
-                            }}
+                            label={{ value: `${getFriendlyName(ev.edit_type)} (f${ev.start_frame})`, fill: "#dc2626", fontSize: 11, position: "top" }}
                           />
                         ))}
                       </LineChart>
                     </ResponsiveContainer>
                   </div>
-                  <div className="text-xs text-muted-foreground bg-slate-50 p-3 rounded-md flex items-center gap-2">
-                    <Info className="size-4 text-blue-600 flex-shrink-0" />
-                    <span>
-                      Dashed red lines mark the exact frames where junction cuts or edit transitions were identified by the model.
-                    </span>
+                  <div className="text-xs text-muted-foreground bg-muted/40 p-3 rounded-xl flex items-center gap-2">
+                    <Info className="size-4 text-primary flex-shrink-0" />
+                    <span>Dashed red lines mark the exact frames where junction cuts or edit transitions were identified by the model.</span>
                   </div>
                 </div>
               )}
@@ -707,13 +790,13 @@ export function AnalysisPage() {
           </Card>
         </TabsContent>
 
-        {/* Frames Tab */}
+        {/* Frames tab */}
         <TabsContent value="frames" className="space-y-4">
-          <Card>
+          <Card className="border-border/50 shadow-sm bg-card/80 backdrop-blur-sm">
             <CardHeader>
-              <CardTitle>Saved Frame Evidence</CardTitle>
+              <CardTitle className="text-base font-semibold">Saved Frame Evidence</CardTitle>
               <CardDescription>
-                All extracted junction frames served through the API proxy
+                All extracted junction frames — click any frame to enlarge. Use Compare to view before/after side-by-side.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -722,32 +805,92 @@ export function AnalysisPage() {
                   No edit junctions were detected in this video, so no anomaly frames were saved.
                 </p>
               ) : (
-                <div className="space-y-6">
-                  {events.map((ev, evIdx) => (
-                    <div key={evIdx} className="space-y-3">
-                      <div className="flex items-center gap-2">
-                        <span className="font-semibold text-sm">Event {evIdx + 1}:</span>
-                        {formatEditBadge(ev.edit_type, ev)}
-                        <span className="text-xs text-muted-foreground font-mono">
-                          Frames {ev.start_frame} → {ev.end_frame}
-                        </span>
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-                        {ev.extracted_frames &&
-                          Object.entries(ev.extracted_frames).map(([role, fInfo]) => (
-                            <Card key={role} className="overflow-hidden border-slate-200 shadow-sm">
-                              <div className="p-2.5 bg-slate-50 border-b flex justify-between items-center text-xs">
-                                <span className="font-semibold text-slate-700">{formatRoleLabel(role)}</span>
-                                <Badge variant="outline" className="font-mono text-[11px]">
-                                  Frame {fInfo.frame}
-                                </Badge>
+                <div className="space-y-8">
+                  {events.map((ev, evIdx) => {
+                    const frameEntries = ev.extracted_frames
+                      ? Object.entries(ev.extracted_frames)
+                      : [];
+                    if (frameEntries.length === 0) return null;
+
+                    // Build frames array for lightbox
+                    const lbFrames: LightboxFrame[] = frameEntries.map(([role, fInfo]) => ({
+                      url: getFrameUrl(fInfo.url, summary.video_id),
+                      label: `${formatRoleLabel(role)} (Event ${evIdx + 1})`,
+                      frame: fInfo.frame,
+                    }));
+
+                    // Check if we can compare (need before + junction or similar pair)
+                    const beforeEntry = frameEntries.find(([r]) => r === "before" || r === "before_start");
+                    const afterEntry  = frameEntries.find(([r]) => r === "junction" || r === "after" || r === "start");
+                    const canCompare  = !!(beforeEntry && afterEntry);
+                    const isComparing = compareEventIdx === evIdx;
+
+                    return (
+                      <div key={evIdx} className="space-y-3">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="font-semibold text-sm">Event {evIdx + 1}:</span>
+                          <EditBadge type={ev.edit_type} ev={ev} />
+                          <span className="text-xs text-muted-foreground font-mono">
+                            Frames {ev.start_frame} → {ev.end_frame}
+                          </span>
+                          {canCompare && (
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="ml-auto text-xs border-border/60 hover:border-primary/40 hover:text-primary
+                                         hover:bg-primary/5 active:scale-95 transition-all h-7 px-2"
+                              onClick={() => setCompareEventIdx(isComparing ? null : evIdx)}
+                            >
+                              <SplitSquareHorizontal className="size-3 mr-1" />
+                              {isComparing ? "Hide Compare" : "Compare"}
+                            </Button>
+                          )}
+                        </div>
+
+                        {/* Before/After compare slider */}
+                        {isComparing && canCompare && beforeEntry && afterEntry && (
+                          <CompareSlider
+                            beforeUrl={getFrameUrl(beforeEntry[1].url, summary.video_id)}
+                            afterUrl={getFrameUrl(afterEntry[1].url, summary.video_id)}
+                            beforeLabel={formatRoleLabel(beforeEntry[0])}
+                            afterLabel={formatRoleLabel(afterEntry[0])}
+                            className="max-h-[400px]"
+                          />
+                        )}
+
+                        {/* Frame grid */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                          {frameEntries.map(([role, fInfo], frameIdx) => (
+                            <Card
+                              key={role}
+                              className="overflow-hidden border-border/50 shadow-sm bg-card/80 card-elevated
+                                         cursor-pointer group hover:ring-2 hover:ring-primary/40 transition-all"
+                              onClick={() => {
+                                setLightboxFrames(lbFrames);
+                                setLightboxIdx(frameIdx);
+                                setLightboxOpen(true);
+                              }}
+                              role="button"
+                              tabIndex={0}
+                              onKeyDown={e => {
+                                if (e.key === "Enter" || e.key === " ") {
+                                  e.preventDefault();
+                                  setLightboxFrames(lbFrames);
+                                  setLightboxIdx(frameIdx);
+                                  setLightboxOpen(true);
+                                }
+                              }}
+                              aria-label={`Enlarge ${formatRoleLabel(role)}`}
+                            >
+                              <div className="p-2.5 bg-muted/50 border-b border-border/50 flex justify-between items-center text-xs">
+                                <span className="font-semibold text-muted-foreground">{formatRoleLabel(role)}</span>
+                                <div className="flex items-center gap-1">
+                                  <Maximize2 className="size-3 text-muted-foreground/60 group-hover:text-primary transition-colors" />
+                                  <Badge variant="outline" className="font-mono text-[11px]">Frame {fInfo.frame}</Badge>
+                                </div>
                               </div>
                               <div className="aspect-video bg-black flex items-center justify-center overflow-hidden">
-                                <FrameImage
-                                  src={getFrameUrl(fInfo.url, summary.video_id)}
-                                  alt={fInfo.filename}
-                                  className="w-full h-full object-contain"
-                                />
+                                <FrameImage src={getFrameUrl(fInfo.url, summary.video_id)} alt={fInfo.filename} />
                               </div>
                               <div className="p-2 text-xs text-muted-foreground flex justify-between">
                                 <span>{(fInfo.frame / summary.fps).toFixed(3)}s</span>
@@ -755,113 +898,58 @@ export function AnalysisPage() {
                               </div>
                             </Card>
                           ))}
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </CardContent>
           </Card>
         </TabsContent>
 
-        {/* Technical Details Tab */}
+        {/* Technical details tab */}
         <TabsContent value="details" className="space-y-4">
-          <Card>
+          <Card className="border-border/50 shadow-sm bg-card/80 backdrop-blur-sm">
             <CardHeader>
-              <CardTitle>Technical Parameters & Model Card</CardTitle>
-              <CardDescription>
-                Metadata from the active AI detection engine and database record
-              </CardDescription>
+              <CardTitle className="text-base font-semibold">Technical Parameters &amp; Model Card</CardTitle>
+              <CardDescription>Metadata from the active AI detection engine and database record</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div>
-                <h3 className="font-medium mb-3">Model Specifications</h3>
+                <h3 className="font-semibold text-sm mb-3">Model Specifications</h3>
                 <div className="grid md:grid-cols-2 gap-4 text-sm">
-                  <div className="space-y-2">
-                    <div className="flex justify-between border-b pb-1">
-                      <span className="text-muted-foreground">Detection Model:</span>
-                      <span className="font-semibold">{summary.model_name || "VideoEditDetect v3"}</span>
+                  {[
+                    ["Detection Model", summary.model_name || "VideoEditDetect v3"],
+                    ["Model Version",   summary.model_version || "3.0.0"],
+                    ["Architecture",    "Two-Stage (RF Cut + Decision Cascade + FD)"],
+                    ["Training Data",   summary.training_data_description || data.training_data_description || "synthetic smoke-test clips"],
+                    ["Feature Dimensions", "837 (27 features × 31 temporal window)"],
+                    ["Frame Rate",         `${summary.fps} FPS`],
+                    ["Total Analyzed",     `${summary.total_frames} frames`],
+                    ["Cut Threshold",      "0.35"],
+                    ["FD Threshold",       "0.20"],
+                    ["Cadence Comb",       cadence?.thresholds?.comb !== undefined ? String(cadence.thresholds.comb) : "0.15"],
+                    ["Cadence Peakiness",  cadence?.thresholds?.peakiness !== undefined ? String(cadence.thresholds.peakiness) : "0.05"],
+                    ["Cadence Contrast",   cadence?.thresholds?.phase_contrast !== undefined ? String(cadence.thresholds.phase_contrast) : "0.05"],
+                  ].map(([k, v]) => (
+                    <div key={k} className="flex justify-between border-b border-border/40 pb-1.5">
+                      <span className="text-muted-foreground">{k}:</span>
+                      <span className="font-medium text-right max-w-[200px] truncate" title={v}>{v}</span>
                     </div>
-                    <div className="flex justify-between border-b pb-1">
-                      <span className="text-muted-foreground">Model Version:</span>
-                      <span className="font-mono font-medium">{summary.model_version || "3.0.0"}</span>
-                    </div>
-                    <div className="flex justify-between border-b pb-1">
-                      <span className="text-muted-foreground">Architecture:</span>
-                      <span className="font-medium">Two-Stage (RF Cut + Decision Cascade + FD)</span>
-                    </div>
-                    <div className="flex justify-between border-b pb-1">
-                      <span className="text-muted-foreground">Training Data:</span>
-                      <span className="font-medium text-right max-w-[260px] truncate" title={summary.training_data_description || data.training_data_description || "synthetic smoke-test clips"}>
-                        {summary.training_data_description || data.training_data_description || "synthetic smoke-test clips"}
-                      </span>
-                    </div>
-                    <div className="flex justify-between border-b pb-1">
-                      <span className="text-muted-foreground">Feature Dimensions:</span>
-                      <span className="font-medium">837 (27 features × 31 temporal window)</span>
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                    <div className="flex justify-between border-b pb-1">
-                      <span className="text-muted-foreground">Frame Rate:</span>
-                      <span className="font-medium">{summary.fps} FPS</span>
-                    </div>
-                    <div className="flex justify-between border-b pb-1">
-                      <span className="text-muted-foreground">Total Analyzed:</span>
-                      <span className="font-medium">{summary.total_frames} frames</span>
-                    </div>
-                    <div className="flex justify-between border-b pb-1">
-                      <span className="text-muted-foreground">Operating Cut Threshold:</span>
-                      <span className="font-mono">0.35</span>
-                    </div>
-                    <div className="flex justify-between border-b pb-1">
-                      <span className="text-muted-foreground">Operating FD Threshold:</span>
-                      <span className="font-mono">0.20</span>
-                    </div>
-                    <div className="flex justify-between border-b pb-1">
-                      <span className="text-muted-foreground">Cadence Comb Threshold:</span>
-                      <span className="font-mono">
-                        {cadence?.thresholds?.comb !== undefined ? cadence.thresholds.comb : "0.15"}
-                      </span>
-                    </div>
-                    <div className="flex justify-between border-b pb-1">
-                      <span className="text-muted-foreground">Cadence Peakiness Threshold:</span>
-                      <span className="font-mono">
-                        {cadence?.thresholds?.peakiness !== undefined ? cadence.thresholds.peakiness : "0.05"}
-                      </span>
-                    </div>
-                    <div className="flex justify-between border-b pb-1">
-                      <span className="text-muted-foreground">Cadence Contrast Threshold:</span>
-                      <span className="font-mono">
-                        {cadence?.thresholds?.phase_contrast !== undefined ? cadence.thresholds.phase_contrast : "0.05"}
-                      </span>
-                    </div>
-                  </div>
+                  ))}
                 </div>
 
                 {(() => {
-                  const trainingDesc =
-                    summary.training_data_description ||
-                    data.training_data_description ||
-                    "synthetic test clips";
+                  const trainingDesc = summary.training_data_description || data.training_data_description || "synthetic test clips";
                   const isReal = trainingDesc.toLowerCase().includes("real");
                   return (
-                    <div
-                      className={`mt-3 p-2.5 rounded-md text-xs flex items-center gap-2 ${
-                        isReal
-                          ? "bg-emerald-50 border border-emerald-200 text-emerald-800"
-                          : "bg-amber-50 border border-amber-200 text-amber-800"
-                      }`}
-                    >
-                      <Info
-                        className={`size-4 flex-shrink-0 ${
-                          isReal ? "text-emerald-600" : "text-amber-600"
-                        }`}
-                      />
+                    <div className={`mt-4 p-3 rounded-xl text-xs flex items-center gap-2 ${
+                      isReal ? "bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 text-emerald-800 dark:text-emerald-200"
+                             : "bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 text-amber-800 dark:text-amber-200"}`}>
+                      <Info className={`size-4 flex-shrink-0 ${isReal ? "text-emerald-600" : "text-amber-600"}`} />
                       <span>
-                        {trainingDesc.toLowerCase().startsWith("model trained on")
-                          ? trainingDesc
-                          : `Model trained on ${trainingDesc}`}
+                        {trainingDesc.toLowerCase().startsWith("model trained on") ? trainingDesc : `Model trained on ${trainingDesc}`}
                       </span>
                     </div>
                   );
@@ -871,8 +959,8 @@ export function AnalysisPage() {
               <Separator />
 
               <div>
-                <h3 className="font-medium mb-3">Pipeline Features Extracted</h3>
-                <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs">
+                <h3 className="font-semibold text-sm mb-3">Pipeline Features Extracted</h3>
+                <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-2 text-xs">
                   {[
                     "HSV Histogram Distance",
                     "Structural Similarity (SSIM)",
@@ -887,10 +975,10 @@ export function AnalysisPage() {
                     "Junction Peak Snapping (±2 pairs)",
                     "Temporal Rule-Based Cascade",
                     "Periodic Cadence & Drop Comb (v2)",
-                  ].map((feat) => (
-                    <div key={feat} className="flex items-center gap-2 bg-slate-50 border p-2 rounded">
-                      <CheckCircle className="size-3.5 text-blue-600 flex-shrink-0" />
-                      <span className="font-medium text-slate-800">{feat}</span>
+                  ].map(feat => (
+                    <div key={feat} className="flex items-center gap-2 bg-muted/50 border border-border/40 p-2 rounded-lg">
+                      <CheckCircle className="size-3.5 text-primary flex-shrink-0" />
+                      <span className="font-medium text-foreground/80">{feat}</span>
                     </div>
                   ))}
                 </div>
@@ -899,6 +987,14 @@ export function AnalysisPage() {
           </Card>
         </TabsContent>
       </Tabs>
+
+      {/* Evidence frame lightbox */}
+      <FrameLightbox
+        frames={lightboxFrames}
+        initialIndex={lightboxIdx}
+        open={lightboxOpen}
+        onClose={() => setLightboxOpen(false)}
+      />
     </div>
   );
 }
