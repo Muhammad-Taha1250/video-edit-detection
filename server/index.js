@@ -8,9 +8,22 @@ import multer from "multer";
 import axios from "axios";
 import path from "path";
 import fs from "fs";
+import crypto from "crypto";
+import cp from "child_process";
+import { Writable } from "stream";
 import dotenv from "dotenv";
+import { generatePdfReport } from "./pdfReport.js";
 
 dotenv.config();
+
+const SERVER_STARTED_AT = new Date().toISOString();
+
+process.on("uncaughtException", (err) => console.error("Uncaught exception:", err));
+process.on("unhandledRejection", (err) => console.error("Unhandled rejection:", err));
+process.on("exit", (code) => console.log("Express process exiting with code:", code));
+process.on("SIGTERM", () => console.log("Express received SIGTERM"));
+process.on("SIGHUP", () => console.log("Express received SIGHUP"));
+process.on("SIGINT", () => console.log("Express received SIGINT"));
 
 const app = express();
 app.use(cors());
@@ -72,6 +85,37 @@ const pool = mysql.createPool({
     }
   } catch (err) {
     console.warn("[Migration 004] Notice checking/adding cadence column:", err.message);
+  }
+})();
+
+// Auto-run Migration 005: ensure nullable requested_by, case_ref, file_sha256 columns exist in videos
+(async function ensureReportFieldsColumns() {
+  try {
+    const [cols] = await pool.query(`
+      SELECT COLUMN_NAME 
+      FROM INFORMATION_SCHEMA.COLUMNS 
+      WHERE TABLE_SCHEMA = DATABASE() 
+        AND TABLE_NAME = 'videos' 
+        AND COLUMN_NAME IN ('requested_by', 'case_ref', 'file_sha256')
+    `);
+    const existing = new Set(cols.map((c) => c.COLUMN_NAME));
+    if (!existing.has("requested_by")) {
+      console.log("[Migration 005] Adding requested_by column to videos...");
+      await pool.query("ALTER TABLE videos ADD COLUMN requested_by VARCHAR(255) NULL DEFAULT NULL");
+      console.log("[Migration 005] Column requested_by added successfully.");
+    }
+    if (!existing.has("case_ref")) {
+      console.log("[Migration 005] Adding case_ref column to videos...");
+      await pool.query("ALTER TABLE videos ADD COLUMN case_ref VARCHAR(255) NULL DEFAULT NULL");
+      console.log("[Migration 005] Column case_ref added successfully.");
+    }
+    if (!existing.has("file_sha256")) {
+      console.log("[Migration 005] Adding file_sha256 column to videos...");
+      await pool.query("ALTER TABLE videos ADD COLUMN file_sha256 VARCHAR(64) NULL DEFAULT NULL");
+      console.log("[Migration 005] Column file_sha256 added successfully.");
+    }
+  } catch (err) {
+    console.warn("[Migration 005] Notice checking/adding report fields columns:", err.message);
   }
 })();
 
@@ -326,7 +370,13 @@ async function saveCompletedJobResults(videoId, result) {
 
 // ---------- Health check ----------
 app.get("/api/health", (req, res) => {
-  res.json({ status: "ok", message: "API is running", service: "express-gateway" });
+  res.json({
+    status: "ok",
+    message: "API is running",
+    service: "express-gateway",
+    features: ["results", "report_pdf"],
+    started_at: SERVER_STARTED_AT,
+  });
 });
 
 // ---------- POST: upload video file & start analysis ----------
@@ -404,150 +454,255 @@ app.get("/api/videos/:id/status", async (req, res) => {
   }
 });
 
+// Helper: fetch full analysis results data (used by /results and /report.pdf)
+async function fetchFullResultsData(id) {
+  const [[video]] = await pool.query("SELECT * FROM videos WHERE video_id = ?", [id]);
+  if (!video) return null;
+
+  const [[result]] = await pool.query(
+    "SELECT * FROM analysis_results WHERE video_id = ?",
+    [id]
+  );
+
+  const [segments] = await pool.query(
+    "SELECT * FROM edit_segments WHERE video_id = ? ORDER BY start_frame ASC",
+    [id]
+  );
+
+  const [detectedFrames] = result
+    ? await pool.query(
+        "SELECT * FROM detected_frames WHERE result_id = ? ORDER BY frame_number ASC",
+        [result.result_id]
+      )
+    : [[]];
+
+  const events = segments.map((s) => ({
+    ...s,
+    evidence_z: s.evidence_z !== null && s.evidence_z !== undefined ? Number(s.evidence_z) : null,
+    extracted_frames:
+      typeof s.extracted_frames === "string" ? JSON.parse(s.extracted_frames) : s.extracted_frames,
+  }));
+
+  let series = [];
+  if (video.cut_probabilities) {
+    series =
+      typeof video.cut_probabilities === "string"
+        ? JSON.parse(video.cut_probabilities)
+        : video.cut_probabilities;
+  } else if (result?.cut_probabilities) {
+    series =
+      typeof result.cut_probabilities === "string"
+        ? JSON.parse(result.cut_probabilities)
+        : result.cut_probabilities;
+  }
+
+  const frames = [];
+  events.forEach((ev) => {
+    if (ev.extracted_frames) {
+      Object.entries(ev.extracted_frames).forEach(([role, fInfo]) => {
+        frames.push({
+          event_id: ev.segment_id,
+          edit_type: ev.edit_type,
+          role,
+          frame: fInfo.frame,
+          url: `/api/videos/${id}/frames/${id}/${fInfo.filename}`,
+          flask_url: fInfo.url,
+          relative_path: fInfo.relative_path,
+        });
+      });
+    }
+  });
+
+  // Retrieve model metadata from job cache, Flask /health, or active model card
+  let meta = jobModelMeta.get(String(id));
+  if (!meta || !meta.training_data_description) {
+    try {
+      const healthResp = await axios.get(`${FLASK_URL}/health`, { timeout: 1000 });
+      if (healthResp.data) {
+        meta = {
+          model_set: healthResp.data.model_set,
+          training_data_description: healthResp.data.training_data_description,
+        };
+        jobModelMeta.set(String(id), meta);
+      }
+    } catch (e) {}
+  }
+
+  if (!meta || !meta.training_data_description) {
+    try {
+      const candidates = [
+        path.resolve("ai-service/models/final_real/model_card.json"),
+        path.resolve("../ai-service/models/final_real/model_card.json"),
+        path.resolve("ai-service/models/final_v3/model_card.json"),
+        path.resolve("../ai-service/models/final_v3/model_card.json"),
+      ];
+      for (const p of candidates) {
+        if (fs.existsSync(p)) {
+          const card = JSON.parse(fs.readFileSync(p, "utf8"));
+          meta = {
+            model_set: p.includes("final_real") ? "final_real" : "final_v3",
+            training_data_description: card.training_data_description || card.training_data,
+          };
+          break;
+        }
+      }
+    } catch (e) {}
+  }
+
+  const modelSet = meta?.model_set || "final_v3";
+  const trainingDataDesc = meta?.training_data_description || "synthetic smoke-test clips";
+
+  let cadence = null;
+  if (result?.cadence) {
+    try {
+      cadence = typeof result.cadence === "string" ? JSON.parse(result.cadence) : result.cadence;
+    } catch (e) {
+      cadence = null;
+    }
+  }
+
+  // Probe resolution from file if present
+  let resolution = "Not recorded";
+  if (video.file_path && fs.existsSync(video.file_path)) {
+    try {
+      const probeOut = cp.execSync(
+        `ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x "${video.file_path}"`,
+        { encoding: "utf8", timeout: 2000 }
+      ).trim();
+      if (probeOut && probeOut.includes("x")) resolution = probeOut;
+    } catch {}
+  }
+
+  const summary = {
+    video_id: video.video_id,
+    filename: video.filename,
+    file_size: video.file_size,
+    status: video.status,
+    duration: video.duration,
+    fps: video.fps,
+    total_frames: video.total_frames,
+    resolution,
+    requested_by: video.requested_by || null,
+    case_ref: video.case_ref || null,
+    file_sha256: video.file_sha256 || null,
+    edits_detected: result?.edits_detected ?? events.length,
+    confidence_score: result?.confidence_score ?? 0,
+    model_name: result?.model_name || "VideoEditDetect v3",
+    model_version: result?.model_version || "3.0.0",
+    model_set: modelSet,
+    training_data_description: trainingDataDesc,
+    analysis_date: result?.analysis_date || video.upload_date,
+    upload_date: video.upload_date,
+    error: video.error_message,
+    cadence,
+  };
+
+  return {
+    video,
+    result,
+    segments,
+    events,
+    frames,
+    series,
+    detectedFrames,
+    summary,
+    modelSet,
+    trainingDataDesc,
+    cadence,
+  };
+}
+
 // ---------- GET: fetch full analysis results (events, frames, series, summary) ----------
 app.get("/api/videos/:id/results", async (req, res) => {
   try {
     const { id } = req.params;
+    const fullData = await fetchFullResultsData(id);
+    if (!fullData) {
+      return res.status(404).json({ error: `Video with ID ${id} not found` });
+    }
+
+    res.json({
+      video_id: Number(id),
+      status: fullData.video.status,
+      summary: fullData.summary,
+      events: fullData.events,
+      frames: fullData.frames,
+      series: fullData.series,
+      detected_frames: fullData.detectedFrames,
+      model_set: fullData.modelSet,
+      training_data_description: fullData.trainingDataDesc,
+      cadence: fullData.cadence,
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Failed to fetch video results" });
+  }
+});
+
+// ---------- GET: stream downloadable PDF forensic report ----------
+app.get("/api/videos/:id/report.pdf", async (req, res) => {
+  const { id } = req.params;
+  try {
     const [[video]] = await pool.query("SELECT * FROM videos WHERE video_id = ?", [id]);
     if (!video) {
-      return res.status(404).json({ error: `Video with ID ${id} not found` });
+      const err = new Error(`Video with ID ${id} not found`);
+      console.error(err.stack);
+      return res.status(404).json({ error: "Video not found", reason: err.message });
+    }
+
+    if (video.status !== "completed") {
+      const err = new Error(`Analysis for video ${id} is not completed (current status: ${video.status})`);
+      console.error(err.stack);
+      return res.status(400).json({ error: "Analysis not completed", reason: err.message });
     }
 
     const [[result]] = await pool.query(
       "SELECT * FROM analysis_results WHERE video_id = ?",
       [id]
     );
-
-    const [segments] = await pool.query(
-      "SELECT * FROM edit_segments WHERE video_id = ? ORDER BY start_frame ASC",
-      [id]
-    );
-
-    const [detectedFrames] = result
-      ? await pool.query(
-          "SELECT * FROM detected_frames WHERE result_id = ? ORDER BY frame_number ASC",
-          [result.result_id]
-        )
-      : [[]];
-
-    const events = segments.map((s) => ({
-      ...s,
-      evidence_z: s.evidence_z !== null && s.evidence_z !== undefined ? Number(s.evidence_z) : null,
-      extracted_frames:
-        typeof s.extracted_frames === "string" ? JSON.parse(s.extracted_frames) : s.extracted_frames,
-    }));
-
-    let series = [];
-    if (video.cut_probabilities) {
-      series =
-        typeof video.cut_probabilities === "string"
-          ? JSON.parse(video.cut_probabilities)
-          : video.cut_probabilities;
-    } else if (result?.cut_probabilities) {
-      series =
-        typeof result.cut_probabilities === "string"
-          ? JSON.parse(result.cut_probabilities)
-          : result.cut_probabilities;
+    if (!result) {
+      const err = new Error(`No analysis_results row found for video ${id}`);
+      console.error(err.stack);
+      return res.status(404).json({ error: "No results row", reason: err.message });
     }
 
-    const frames = [];
-    events.forEach((ev) => {
-      if (ev.extracted_frames) {
-        Object.entries(ev.extracted_frames).forEach(([role, fInfo]) => {
-          frames.push({
-            event_id: ev.segment_id,
-            edit_type: ev.edit_type,
-            role,
-            frame: fInfo.frame,
-            url: `/api/videos/${id}/frames/${id}/${fInfo.filename}`,
-            flask_url: fInfo.url,
-            relative_path: fInfo.relative_path,
-          });
-        });
-      }
+    const fullData = await fetchFullResultsData(id);
+
+    // Buffer PDF output so that any PDFKit errors return JSON before headers are sent
+    const chunks = [];
+    const bufferStream = new Writable({
+      write(chunk, encoding, callback) {
+        chunks.push(chunk);
+        callback();
+      },
     });
 
-    // Retrieve model metadata from job cache, Flask /health, or active model card
-    let meta = jobModelMeta.get(String(id));
-    if (!meta || !meta.training_data_description) {
-      try {
-        const healthResp = await axios.get(`${FLASK_URL}/health`, { timeout: 1000 });
-        if (healthResp.data) {
-          meta = {
-            model_set: healthResp.data.model_set,
-            training_data_description: healthResp.data.training_data_description,
-          };
-          jobModelMeta.set(String(id), meta);
-        }
-      } catch (e) {}
+    try {
+      await generatePdfReport(fullData, bufferStream);
+    } catch (pdfErr) {
+      console.error(`PDFKit generation error for video ${id}:`, pdfErr?.stack || pdfErr);
+      return res.status(500).json({
+        error: "PDF generation failed",
+        reason: pdfErr?.message || "pdfkit error",
+      });
     }
 
-    if (!meta || !meta.training_data_description) {
-      try {
-        const candidates = [
-          path.resolve("ai-service/models/final_real/model_card.json"),
-          path.resolve("../ai-service/models/final_real/model_card.json"),
-          path.resolve("ai-service/models/final_v3/model_card.json"),
-          path.resolve("../ai-service/models/final_v3/model_card.json"),
-        ];
-        for (const p of candidates) {
-          if (fs.existsSync(p)) {
-            const card = JSON.parse(fs.readFileSync(p, "utf8"));
-            meta = {
-              model_set: p.includes("final_real") ? "final_real" : "final_v3",
-              training_data_description: card.training_data_description || card.training_data,
-            };
-            break;
-          }
-        }
-      } catch (e) {}
-    }
+    const pdfBuffer = Buffer.concat(chunks);
+    const safeName = (video.filename || "video").replace(/[^a-zA-Z0-9._-]/g, "_");
+    const pdfFilename = `VideoGuard_Report_${id}_${safeName}.pdf`;
 
-    const modelSet = meta?.model_set || "final_v3";
-    const trainingDataDesc = meta?.training_data_description || "synthetic smoke-test clips";
-
-    let cadence = null;
-    if (result?.cadence) {
-      try {
-        cadence = typeof result.cadence === "string" ? JSON.parse(result.cadence) : result.cadence;
-      } catch (e) {
-        cadence = null;
-      }
-    }
-
-    const summary = {
-      video_id: video.video_id,
-      filename: video.filename,
-      status: video.status,
-      duration: video.duration,
-      fps: video.fps,
-      total_frames: video.total_frames,
-      edits_detected: result?.edits_detected ?? events.length,
-      confidence_score: result?.confidence_score ?? 0,
-      model_name: result?.model_name || "VideoEditDetect v3",
-      model_version: result?.model_version || "3.0.0",
-      model_set: modelSet,
-      training_data_description: trainingDataDesc,
-      analysis_date: result?.analysis_date || video.upload_date,
-      error: video.error_message,
-      cadence,
-    };
-
-    res.json({
-      video_id: Number(id),
-      status: video.status,
-      summary,
-      events,
-      frames,
-      series,
-      detected_frames: detectedFrames,
-      model_set: modelSet,
-      training_data_description: trainingDataDesc,
-      cadence,
-    });
+    res.setHeader("Content-Type", "application/pdf");
+    res.setHeader("Content-Disposition", `attachment; filename="${pdfFilename}"`);
+    res.setHeader("Content-Length", pdfBuffer.length);
+    res.send(pdfBuffer);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: "Failed to fetch video results" });
+    console.error(`Unexpected error generating PDF report for video ${id}:`, err?.stack || err);
+    if (!res.headersSent) {
+      res.status(500).json({
+        error: "Failed to generate PDF report",
+        reason: err?.message || "Internal server error",
+      });
+    }
   }
 });
 
@@ -726,6 +881,14 @@ app.post("/api/videos", async (req, res) => {
   } finally {
     conn.release();
   }
+});
+
+// ---------- Catch-all for unknown routes under /api ----------
+app.all(["/api", "/api/*"], (req, res) => {
+  res.status(404).json({
+    error: "Unknown route",
+    path: req.originalUrl || req.path,
+  });
 });
 
 app.listen(PORT, () => {

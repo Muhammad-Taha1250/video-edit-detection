@@ -1,0 +1,338 @@
+{
+  "job_id": "3cce8d437971",
+  "video_path": "/Users/tahasmacbook/Downloads/frontend 4/server/uploads/src_12.MP4",
+  "fps": 59.801,
+  "original_fps": 59.801,
+  "analysis_fps": 30.0,
+  "total_frames": 120,
+  "duration": 2.007,
+  "events": [],
+  "cut_probabilities": [
+    {
+      "frame": 0,
+      "time": 0.0,
+      "prob": 0.0017
+    },
+    {
+      "frame": 1,
+      "time": 0.033,
+      "prob": 0.0018
+    },
+    {
+      "frame": 2,
+      "time": 0.067,
+      "prob": 0.0024
+    },
+    {
+      "frame": 3,
+      "time": 0.1,
+      "prob": 0.0018
+    },
+    {
+      "frame": 4,
+      "time": 0.133,
+      "prob": 0.0018
+    },
+    {
+      "frame": 5,
+      "time": 0.167,
+      "prob": 0.0018
+    },
+    {
+      "frame": 6,
+      "time": 0.2,
+      "prob": 0.0019
+    },
+    {
+      "frame": 7,
+      "time": 0.233,
+      "prob": 0.0018
+    },
+    {
+      "frame": 8,
+      "time": 0.267,
+      "prob": 0.002
+    },
+    {
+      "frame": 9,
+      "time": 0.3,
+      "prob": 0.002
+    },
+    {
+      "frame": 10,
+      "time": 0.333,
+      "prob": 0.0019
+    },
+    {
+      "frame": 11,
+      "time": 0.367,
+      "prob": 0.0022
+    },
+    {
+      "frame": 12,
+      "time": 0.4,
+      "prob": 0.0015
+    },
+    {
+      "frame": 13,
+      "time": 0.433,
+      "prob": 0.0023
+    },
+    {
+      "frame": 14,
+      "time": 0.467,
+      "prob": 0.0016
+    },
+    {
+      "frame": 15,
+      "time": 0.5,
+      "prob": 0.0016
+    },
+    {
+      "frame": 16,
+      "time": 0.533,
+      "prob": 0.0015
+    },
+    {
+      "frame": 17,
+      "time": 0.567,
+      "prob": 0.0016
+    },
+    {
+      "frame": 18,
+      "time": 0.6,
+      "prob": 0.0011
+    },
+    {
+      "frame": 19,
+      "time": 0.633,
+      "prob": 0.0108
+    },
+    {
+      "frame": 20,
+      "time": 0.667,
+      "prob": 0.001
+    },
+    {
+      "frame": 21,
+      "time": 0.7,
+      "prob": 0.0016
+    },
+    {
+      "frame": 22,
+      "time": 0.733,
+      "prob": 0.0009
+    },
+    {
+      "frame": 23,
+      "time": 0.767,
+      "prob": 0.0007
+    },
+    {
+      "frame": 24,
+      "time": 0.8,
+      "prob": 0.0007
+    },
+    {
+      "frame": 25,
+      "time": 0.833,
+      "prob": 0.0007
+    },
+    {
+      "frame": 26,
+      "time": 0.867,
+      "prob": 0.0006
+    },
+    {
+      "frame": 27,
+      "time": 0.9,
+      "prob": 0.0002
+    },
+    {
+      "frame": 28,
+      "time": 0.933,
+      "prob": 0.0297
+    },
+    {
+      "frame": 29,
+      "time": 0.967,
+      "prob": 0.0292
+    },
+    {
+      "frame": 30,
+      "time": 1.0,
+      "prob": 0.0495
+    },
+    {
+      "frame": 31,
+      "time": 1.033,
+      "prob": 0.0002
+    },
+    {
+      "frame": 32,
+      "time": 1.067,
+      "prob": 0.03
+    },
+    {
+      "frame": 33,
+      "time": 1.1,
+      "prob": 0.0003
+    },
+    {
+      "frame": 34,
+      "time": 1.133,
+      "prob": 0.0004
+    },
+    {
+      "frame": 35,
+      "time": 1.167,
+      "prob": 0.0005
+    },
+    {
+      "frame": 36,
+      "time": 1.2,
+      "prob": 0.0005
+    },
+    {
+      "frame": 37,
+      "time": 1.233,
+      "prob": 0.0007
+    },
+    {
+      "frame": 38,
+      "time": 1.267,
+      "prob": 0.0007
+    },
+    {
+      "frame": 39,
+      "time": 1.3,
+      "prob": 0.0015
+    },
+    {
+      "frame": 40,
+      "time": 1.333,
+      "prob": 0.0014
+    },
+    {
+      "frame": 41,
+      "time": 1.367,
+      "prob": 0.002
+    },
+    {
+      "frame": 42,
+      "time": 1.4,
+      "prob": 0.0016
+    },
+    {
+      "frame": 43,
+      "time": 1.433,
+      "prob": 0.0098
+    },
+    {
+      "frame": 44,
+      "time": 1.467,
+      "prob": 0.0007
+    },
+    {
+      "frame": 45,
+      "time": 1.5,
+      "prob": 0.0007
+    },
+    {
+      "frame": 46,
+      "time": 1.533,
+      "prob": 0.0007
+    },
+    {
+      "frame": 47,
+      "time": 1.567,
+      "prob": 0.0007
+    },
+    {
+      "frame": 48,
+      "time": 1.6,
+      "prob": 0.0006
+    },
+    {
+      "frame": 49,
+      "time": 1.633,
+      "prob": 0.0007
+    },
+    {
+      "frame": 50,
+      "time": 1.667,
+      "prob": 0.0008
+    },
+    {
+      "frame": 51,
+      "time": 1.7,
+      "prob": 0.0008
+    },
+    {
+      "frame": 52,
+      "time": 1.733,
+      "prob": 0.0009
+    },
+    {
+      "frame": 53,
+      "time": 1.767,
+      "prob": 0.0015
+    },
+    {
+      "frame": 54,
+      "time": 1.8,
+      "prob": 0.001
+    },
+    {
+      "frame": 55,
+      "time": 1.833,
+      "prob": 0.0011
+    },
+    {
+      "frame": 56,
+      "time": 1.867,
+      "prob": 0.021
+    },
+    {
+      "frame": 57,
+      "time": 1.9,
+      "prob": 0.0114
+    },
+    {
+      "frame": 58,
+      "time": 1.933,
+      "prob": 0.0305
+    }
+  ],
+  "stage_timings": {
+    "decode_s": 0.743,
+    "features_s": 2.582,
+    "models_s": 4.922,
+    "saving_s": 0.001,
+    "cadence_s": 0.593,
+    "total_s": 8.841
+  },
+  "cadence": {
+    "checked": true,
+    "detected": false,
+    "period_frames": 2,
+    "comb": 0.1027,
+    "peakiness": -0.2058,
+    "phase_contrast": 0.0115,
+    "thresholds": {
+      "comb": 0.15,
+      "peakiness": 0.05,
+      "phase_contrast": 0.05
+    },
+    "note": "Experimental check, tested on 50 short clips (10 positives); can flag videos with natural periodic motion."
+  },
+  "model_set": "final_real",
+  "training_data_description": "edits were generated by script on real clips",
+  "model_name": "Video Edit Detection System (Two-Stage v3 - Real Clips)",
+  "model_version": "3.1.0",
+  "sha256": "9694001f3a66a0926e10f90c6ca4db07b6e66f69938babc53bb69f8ac5faea16",
+  "file_size": 443790,
+  "requested_by": "Forensic Analyst Jane Doe",
+  "case_ref": "CASE-2026-SRC12",
+  "dst_file": "/Users/tahasmacbook/Downloads/frontend 4/server/uploads/src_12.MP4"
+}
