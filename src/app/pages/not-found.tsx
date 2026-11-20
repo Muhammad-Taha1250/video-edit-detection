@@ -7,7 +7,7 @@ export function NotFound() {
     <div className="flex flex-col items-center justify-center min-h-[60vh] text-center space-y-6">
       <div
         className="animate-slide-up-fade"
-        style={{ animationDuration: "350ms" }}
+        style={{ animationDuration: "180ms" }}
       >
         <div className="text-8xl font-black text-gradient-brand mb-4 select-none">404</div>
         <div className="space-y-2">

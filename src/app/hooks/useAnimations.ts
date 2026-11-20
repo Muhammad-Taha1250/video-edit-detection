@@ -40,10 +40,12 @@ export function useInView(
   return inView;
 }
 
-/** Counts up from 0 to target when triggered */
+/** Counts up from 0 to target when triggered.
+ *  Duration capped at 600ms (ease-out). Snaps to final value immediately
+ *  if the tab was hidden during the animation. */
 export function useCountUp(
   target: number,
-  duration = 1200,
+  duration = 600,
   triggered = true
 ): number {
   const [value, setValue] = useState(0);
@@ -51,24 +53,40 @@ export function useCountUp(
 
   useEffect(() => {
     if (!triggered) return;
-    // Respect reduced-motion
+    // Respect reduced-motion → snap immediately
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) { setValue(target); return; }
 
+    // Clamp duration to max 600ms
+    const dur = Math.min(duration, 600);
     const start = performance.now();
+
     const animate = (now: number) => {
       const elapsed = now - start;
-      const progress = Math.min(elapsed / duration, 1);
-      // ease-out
+      const progress = Math.min(elapsed / dur, 1);
+      // ease-out cubic
       const eased = 1 - Math.pow(1 - progress, 3);
       setValue(Math.round(eased * target));
       if (progress < 1) {
         rafRef.current = requestAnimationFrame(animate);
+      } else {
+        setValue(target); // guarantee exact final value
       }
     };
     rafRef.current = requestAnimationFrame(animate);
+
+    // Snap to final value when tab returns from hidden
+    const onVisibility = () => {
+      if (!document.hidden) {
+        if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+        setValue(target);
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
     return () => {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [target, duration, triggered]);
 

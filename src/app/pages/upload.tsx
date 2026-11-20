@@ -117,7 +117,7 @@ function FileCard({
     <div
       className="flex items-center gap-4 p-4 rounded-xl border border-border bg-muted/40
                  animate-slide-up-fade"
-      style={{ animationDuration: "300ms" }}
+      style={{ animationDuration: "180ms" }}
     >
       <div
         className={`size-12 rounded-lg flex items-center justify-center flex-shrink-0
@@ -428,7 +428,7 @@ export function UploadPage() {
           {(isBusy || status === "completed") && (
             <div
               className="animate-slide-up-fade"
-              style={{ animationDuration: "300ms" }}
+              style={{ animationDuration: "180ms" }}
             >
               <StepIndicator status={status} />
             </div>
@@ -438,7 +438,7 @@ export function UploadPage() {
           {isBusy && (
             <div
               className="flex flex-col items-center gap-3 py-2 animate-slide-up-fade"
-              style={{ animationDuration: "300ms" }}
+              style={{ animationDuration: "180ms" }}
             >
               <div className="relative">
                 <ProgressRing value={curProgress} size={80} strokeWidth={7} />
@@ -461,7 +461,7 @@ export function UploadPage() {
             <div
               className="p-4 rounded-xl bg-destructive/8 border border-destructive/30
                          text-destructive space-y-2 animate-slide-up-fade"
-              style={{ animationDuration: "250ms" }}
+              style={{ animationDuration: "180ms" }}
               role="alert"
             >
               <div className="flex items-center gap-2 font-semibold text-sm">
@@ -532,7 +532,7 @@ export function UploadPage() {
             key={card.title}
             className="border-border/50 bg-card/70 backdrop-blur-sm
                        card-elevated transition-all duration-250"
-            style={{ animationDelay: `${i * 80}ms` }}
+            style={{ animationDelay: `${Math.min(i * 40, 400)}ms` }}
           >
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-semibold">{card.title}</CardTitle>

@@ -40,6 +40,10 @@ export function getFrameUrl(urlOrPath: string, videoId?: number | string): strin
   return `${SERVER_URL}${clean}`;
 }
 
+export function getReportPdfUrl(id: string | number): string {
+  return `${API_BASE}/videos/${id}/report.pdf`;
+}
+
 export interface VideoRecord {
   video_id: number;
   filename: string;
@@ -301,5 +305,19 @@ export async function fetchVideoDetail(id: string | number): Promise<VideoDetail
 export async function fetchStats(): Promise<Stats> {
   const res = await fetch(`${API_BASE}/stats`);
   if (!res.ok) throw new Error("Failed to fetch stats");
+  return res.json();
+}
+
+export interface HealthResponse {
+  status: string;
+  message?: string;
+  service?: string;
+  features?: string[];
+  started_at?: string;
+}
+
+export async function getHealth(): Promise<HealthResponse> {
+  const res = await fetch(`${API_BASE}/health`);
+  if (!res.ok) throw new Error(`Failed to check health (HTTP ${res.status})`);
   return res.json();
 }

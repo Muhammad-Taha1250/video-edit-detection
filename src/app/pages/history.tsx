@@ -27,7 +27,7 @@ function StatCard({ value, label, icon: Icon, iconClass = "text-primary" }: {
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref);
-  const count = useCountUp(value, 800, inView);
+  const count = useCountUp(value, 600, inView);
 
   return (
     <Card ref={ref} className="border-border/50 bg-card/80 backdrop-blur-sm card-elevated">
@@ -104,8 +104,8 @@ const HistoryItem = memo(function HistoryItem({
       style={
         inView
           ? {
-              animation: `slide-up-fade 350ms cubic-bezier(0.16,1,0.3,1) ${Math.min(
-                idx * 50,
+              animation: `slide-up-fade 250ms cubic-bezier(0.16,1,0.3,1) ${Math.min(
+                idx * 30,
                 300
               )}ms both`,
             }

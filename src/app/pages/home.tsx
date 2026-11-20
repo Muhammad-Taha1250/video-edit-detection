@@ -8,38 +8,47 @@ import {
 } from "lucide-react";
 import { useInView, useCountUp, usePrefersReducedMotion } from "../hooks/useAnimations";
 
-// ── Floating background shapes ──────────────────────────────────────────────
+// ── Static background glows (no blur-3xl, no float animation on mobile-first) ──
+// Using radial-gradient layers with position:absolute — contained within the
+// hero section. Max 3 layers, transform-only animation, 20-30s loops.
 function MeshBackground() {
   const reduced = usePrefersReducedMotion();
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-      {/* Gradient blobs */}
+    <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
       <div
-        className={`absolute -top-32 -left-32 w-96 h-96 rounded-full
-          bg-gradient-to-br from-brand-400/20 to-violet-500/15 blur-3xl
-          ${reduced ? "" : "animate-float-slow"}`}
-        style={{ animationDelay: "0s" }}
+        className={reduced ? "" : "animate-float-slow"}
+        style={{
+          position: "absolute", top: "-8rem", left: "-8rem",
+          width: "36rem", height: "36rem", borderRadius: "50%",
+          background: "radial-gradient(circle, rgba(99,102,241,0.18) 0%, transparent 70%)",
+          animationDelay: "0s",
+        }}
       />
       <div
-        className={`absolute top-1/4 -right-24 w-72 h-72 rounded-full
-          bg-gradient-to-bl from-violet-400/15 to-brand-500/20 blur-3xl
-          ${reduced ? "" : "animate-float-medium"}`}
-        style={{ animationDelay: "2s" }}
+        className={reduced ? "" : "animate-float-medium"}
+        style={{
+          position: "absolute", top: "25%", right: "-6rem",
+          width: "28rem", height: "28rem", borderRadius: "50%",
+          background: "radial-gradient(circle, rgba(139,92,246,0.14) 0%, transparent 70%)",
+          animationDelay: "5s",
+        }}
       />
       <div
-        className={`absolute bottom-0 left-1/3 w-80 h-80 rounded-full
-          bg-gradient-to-tr from-brand-300/10 to-violet-300/15 blur-3xl
-          ${reduced ? "" : "animate-float-slow"}`}
-        style={{ animationDelay: "4s" }}
+        className={reduced ? "" : "animate-float-slow"}
+        style={{
+          position: "absolute", bottom: 0, left: "33%",
+          width: "32rem", height: "32rem", borderRadius: "50%",
+          background: "radial-gradient(circle, rgba(79,70,229,0.10) 0%, transparent 70%)",
+          animationDelay: "12s",
+        }}
       />
     </div>
   );
 }
 
 // ── Staggered word reveal ───────────────────────────────────────────────────
-// Uses CSS keyframes so text is always in the DOM. animation-fill-mode: both
-// ensures words stay visible. prefers-reduced-motion suppression is handled
-// by theme.css (animation-duration: 0.01ms).
+// 40ms stagger, 400ms per word, max total ~700ms. animation-fill-mode: both
+// keeps words visible. prefers-reduced-motion → 0.01ms (theme.css).
 function WordReveal({ text, className = "" }: { text: string; className?: string }) {
   const words = text.split(" ");
   return (
@@ -49,7 +58,7 @@ function WordReveal({ text, className = "" }: { text: string; className?: string
           key={i}
           className={`inline-block mr-[0.3em] ${className}`}
           style={{
-            animation: `word-reveal 400ms cubic-bezier(0.16,1,0.3,1) ${i * 60}ms both`,
+            animation: `word-reveal 400ms cubic-bezier(0.16,1,0.3,1) ${Math.min(i * 40, 400)}ms both`,
           }}
         >
           {word}
@@ -59,17 +68,16 @@ function WordReveal({ text, className = "" }: { text: string; className?: string
   );
 }
 
-// ── Count-up stat ───────────────────────────────────────────────────────────
+// ── Count-up stat — above-fold, starts on mount (triggered=true always) ─────
 function StatCard({ value, label, suffix = "" }: { value: number; label: string; suffix?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref);
-  const count = useCountUp(value, 1200, inView);
+  const count = useCountUp(value, 600, true); // above-fold: start immediately
   return (
-    <div ref={ref} className="text-center">
-      <div className="text-4xl font-bold text-gradient-brand tabular-nums">
+    <div ref={ref} className="text-center min-w-0">
+      <div className="text-4xl font-bold text-gradient-brand tabular-nums break-words">
         {count}{suffix}
       </div>
-      <div className="text-sm text-muted-foreground mt-1">{label}</div>
+      <div className="text-sm text-muted-foreground mt-1 break-words">{label}</div>
     </div>
   );
 }
@@ -98,7 +106,7 @@ function FeatureCard({
           ? {}
           : inView
           ? {
-              animation: `slide-up-fade 400ms cubic-bezier(0.16,1,0.3,1) ${delay}ms both`,
+              animation: `slide-up-fade 400ms cubic-bezier(0.16,1,0.3,1) ${Math.min(delay, 400)}ms both`,
             }
           : {}
       }
@@ -144,7 +152,7 @@ function StepCard({
           ? {}
           : inView
           ? {
-              animation: `slide-up-fade 400ms cubic-bezier(0.16,1,0.3,1) ${delay}ms both`,
+              animation: `slide-up-fade 400ms cubic-bezier(0.16,1,0.3,1) ${Math.min(delay, 400)}ms both`,
             }
           : {}
       }
@@ -195,7 +203,7 @@ export function HomePage() {
   return (
     <div className="space-y-20">
       {/* ── Hero ────────────────────────────────────────────────── */}
-      <section className="relative text-center space-y-8 py-16 px-4 overflow-hidden">
+      <section className="relative text-center space-y-8 py-16 px-4">
         <MeshBackground />
 
         <div className="relative z-10 space-y-6" ref={heroRef}>
@@ -279,15 +287,15 @@ export function HomePage() {
           <StatCard value={2}   label="Detection stages"         suffix="" />
           <StatCard value={5}   label="Edit checks (cuts, insertions, duplications, dropped frames, periodic frame removal)" suffix="" />
           {/* Qualitative research prototype status card */}
-          <div className="text-center">
-            <div className="text-3xl font-bold text-gradient-brand">Experimental</div>
-            <div className="text-sm text-muted-foreground mt-1">Research prototype</div>
+          <div className="text-center min-w-0">
+            <div className="text-2xl font-bold text-gradient-brand break-words">Experimental</div>
+            <div className="text-sm text-muted-foreground mt-1 break-words">Research prototype</div>
           </div>
         </div>
       </section>
 
       {/* ── Features Grid ───────────────────────────────────────── */}
-      <section className="space-y-8">
+      <section className="space-y-8 content-visibility-auto">
         <div className="text-center space-y-2">
           <h2 className="text-3xl font-bold">Key Capabilities</h2>
           <p className="text-muted-foreground">Everything you need to detect video edits and inspect junction frames</p>
@@ -295,13 +303,13 @@ export function HomePage() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {features.map((feature, i) => (
-            <FeatureCard key={feature.title} {...feature} delay={i * 60} />
+            <FeatureCard key={feature.title} {...feature} delay={Math.min(i * 40, 400)} />
           ))}
         </div>
       </section>
 
       {/* ── Benefits banner ─────────────────────────────────────── */}
-      <section className="relative overflow-hidden rounded-2xl">
+      <section className="relative overflow-hidden rounded-2xl content-visibility-auto">
         {/* Gradient background */}
         <div className="absolute inset-0 bg-gradient-brand opacity-95" aria-hidden="true" />
         {/* Mesh over gradient */}
@@ -343,7 +351,7 @@ export function HomePage() {
       </section>
 
       {/* ── How It Works ────────────────────────────────────────── */}
-      <section className="space-y-8">
+      <section className="space-y-8 content-visibility-auto">
         <div className="text-center space-y-2">
           <h2 className="text-3xl font-bold">How It Works</h2>
           <p className="text-muted-foreground">Three simple steps to detect video tampering</p>
@@ -351,13 +359,13 @@ export function HomePage() {
 
         <div className="grid md:grid-cols-3 gap-6">
           {steps.map((s, i) => (
-            <StepCard key={s.step} {...s} delay={i * 80} />
+            <StepCard key={s.step} {...s} delay={Math.min(i * 40, 400)} />
           ))}
         </div>
       </section>
 
       {/* ── Disclaimer ──────────────────────────────────────────── */}
-      <section>
+      <section className="content-visibility-auto">
         <div
           className="flex items-start gap-3 bg-amber-50 dark:bg-amber-950/30
                      border border-amber-200 dark:border-amber-800/50 rounded-xl p-4 text-sm

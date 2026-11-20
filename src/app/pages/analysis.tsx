@@ -15,7 +15,15 @@ import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip,
   Legend, ResponsiveContainer, ReferenceLine,
 } from "recharts";
-import { getResults, getFrameUrl, API_BASE, type AnalysisResultsResponse, type EditEvent } from "../lib/api";
+import {
+  getResults,
+  getFrameUrl,
+  getReportPdfUrl,
+  getHealth,
+  API_BASE,
+  type AnalysisResultsResponse,
+  type EditEvent,
+} from "../lib/api";
 import { useInView, useCountUp } from "../hooks/useAnimations";
 import { FrameLightbox, type LightboxFrame } from "../components/FrameLightbox";
 import { CompareSlider } from "../components/CompareSlider";
@@ -46,7 +54,7 @@ function CountUpNum({ value, suffix = "", className = "" }: {
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref);
-  const count = useCountUp(value, 800, inView);
+  const count = useCountUp(value, 600, inView);
   return <span ref={ref} className={className}>{count}{suffix}</span>;
 }
 
@@ -74,15 +82,43 @@ const FrameImage = memo(function FrameImage({
   );
 });
 
-// ── Timeline bar ─────────────────────────────────────────────────────────────
-const TYPE_COLORS: Record<string, string> = {
-  deletion:     "#ef4444",
-  scene_cut:    "#6366f1",
-  insertion:    "#3b82f6",
-  duplication:  "#8b5cf6",
-  frame_drop:   "#f59e0b",
-};
+// ── Helper functions ──────────────────────────────────────────────────────────
+function isEventLowConfidence(ev?: { confidence?: number; evidence_z?: number | null } | number, zScore?: number | null): boolean {
+  if (ev === undefined || ev === null) return false;
+  let conf: number; let z: number | null = null;
+  if (typeof ev === "object") {
+    conf = typeof ev.confidence === "number" ? ev.confidence : 1.0;
+    z = ev.evidence_z !== undefined && ev.evidence_z !== null ? Number(ev.evidence_z) : null;
+  } else {
+    conf = typeof ev === "number" ? ev : 1.0;
+    z = zScore !== undefined && zScore !== null ? Number(zScore) : null;
+  }
+  if (conf > 1.0) conf = conf / 100.0;
+  if (z !== null && z >= 15) return false;
+  if (z !== null) return z < 15 && conf < 0.5;
+  return false;
+}
 
+function isEventHighConfidence(ev?: EditEvent): boolean {
+  if (!ev) return false;
+  if (ev.evidence_z !== undefined && ev.evidence_z !== null) {
+    return Number(ev.evidence_z) >= 15;
+  }
+  return !isEventLowConfidence(ev) && (ev.confidence ?? 0) >= 0.5;
+}
+
+function getTimelineColor(ev: EditEvent): string {
+  const type = ev.edit_type?.toLowerCase();
+  if (type === "insertion" || type === "duplication") {
+    return "#3b82f6"; // blue: longer segment
+  }
+  if (isEventHighConfidence(ev)) {
+    return "#ef4444"; // red: high confidence
+  }
+  return "#f59e0b"; // amber: manual review
+}
+
+// ── Timeline bar ─────────────────────────────────────────────────────────────
 function VideoTimeline({ duration, events }: { duration: number; events: EditEvent[] }) {
   // Hook must be unconditional — declare before any early return
   const [tooltip, setTooltip] = useState<{ ev: EditEvent; x: number } | null>(null);
@@ -100,7 +136,7 @@ function VideoTimeline({ duration, events }: { duration: number; events: EditEve
         {events.map((ev, i) => {
           const left  = (ev.start_time / duration) * 100;
           const width = Math.max(((ev.end_time - ev.start_time) / duration) * 100, 0.5);
-          const col   = TYPE_COLORS[ev.edit_type?.toLowerCase()] ?? "#94a3b8";
+          const col   = getTimelineColor(ev);
 
           return (
             <div
@@ -111,7 +147,7 @@ function VideoTimeline({ duration, events }: { duration: number; events: EditEve
                 left: `${left}%`, width: `${width}%`,
                 background: col,
                 minWidth: 4,
-                animation: `slide-up-fade 300ms ease-out ${i * 60}ms both`,
+                animation: `slide-up-fade 180ms ease-out ${Math.min(i * 30, 300)}ms both`,
               }}
               onMouseEnter={e => setTooltip({ ev, x: e.clientX })}
               onMouseLeave={() => setTooltip(null)}
@@ -140,25 +176,24 @@ function VideoTimeline({ duration, events }: { duration: number; events: EditEve
         <span>{(duration / 2).toFixed(1)}s</span>
         <span>{duration}s</span>
       </div>
+      {/* Legend */}
+      <div className="flex flex-wrap items-center gap-4 pt-2 text-xs text-muted-foreground border-t border-border/40 mt-3">
+        <span className="font-medium text-foreground text-[11px]">Legend:</span>
+        <div className="flex items-center gap-1.5">
+          <span className="size-2.5 rounded-sm bg-red-500 inline-block shrink-0" />
+          <span>High confidence (z ≥ 15)</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <span className="size-2.5 rounded-sm bg-amber-500 inline-block shrink-0" />
+          <span>Manual review</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <span className="size-2.5 rounded-sm bg-blue-500 inline-block shrink-0" />
+          <span>Longer segment (insertion / duplication)</span>
+        </div>
+      </div>
     </div>
   );
-}
-
-// ── Helper functions ──────────────────────────────────────────────────────────
-function isEventLowConfidence(ev?: { confidence?: number; evidence_z?: number | null } | number, zScore?: number | null): boolean {
-  if (ev === undefined || ev === null) return false;
-  let conf: number; let z: number | null = null;
-  if (typeof ev === "object") {
-    conf = typeof ev.confidence === "number" ? ev.confidence : 1.0;
-    z = ev.evidence_z !== undefined && ev.evidence_z !== null ? Number(ev.evidence_z) : null;
-  } else {
-    conf = typeof ev === "number" ? ev : 1.0;
-    z = zScore !== undefined && zScore !== null ? Number(zScore) : null;
-  }
-  if (conf > 1.0) conf = conf / 100.0;
-  if (z !== null && z >= 15) return false;
-  if (z !== null) return z < 15 && conf < 0.5;
-  return false;
 }
 
 function getFriendlyName(type?: string): string {
@@ -214,8 +249,25 @@ function EditBadge({ type, ev }: { type: string; ev?: { confidence?: number; evi
 }
 
 // ── Verdict badge ──────────────────────────────────────────────────────────
-function VerdictBadge({ isClean, editsDetected }: { isClean: boolean; editsDetected: number }) {
-  if (isClean) {
+function VerdictBadge({
+  events,
+  cadenceDetected,
+}: {
+  events: EditEvent[];
+  cadenceDetected?: boolean;
+}) {
+  const highCount = events.filter(isEventHighConfidence).length;
+  const possibleCount = events.length - highCount;
+
+  if (events.length === 0) {
+    if (cadenceDetected) {
+      return (
+        <Badge className="bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold px-3 py-1 text-center whitespace-normal leading-tight">
+          <AlertTriangle className="size-3 mr-1 shrink-0" />
+          Possible edits - manual review needed
+        </Badge>
+      );
+    }
     return (
       <Badge className="bg-green-600 hover:bg-green-700 text-white text-xs font-semibold px-3 py-1">
         <CheckCircle className="size-3 mr-1" />
@@ -223,12 +275,29 @@ function VerdictBadge({ isClean, editsDetected }: { isClean: boolean; editsDetec
       </Badge>
     );
   }
+
+  if (highCount > 0 && possibleCount > 0) {
+    return (
+      <Badge className="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-3 py-1 pulse-ring text-center whitespace-normal leading-tight">
+        <AlertTriangle className="size-3 mr-1 shrink-0" />
+        {highCount} {highCount === 1 ? "edit" : "edits"} detected, {possibleCount} possible
+      </Badge>
+    );
+  }
+
+  if (highCount > 0) {
+    return (
+      <Badge className="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-3 py-1 pulse-ring">
+        <AlertTriangle className="size-3 mr-1" />
+        {highCount} {highCount === 1 ? "edit" : "edits"} detected
+      </Badge>
+    );
+  }
+
   return (
-    <Badge
-      className="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-3 py-1 pulse-ring"
-    >
-      <AlertTriangle className="size-3 mr-1" />
-      {editsDetected} {editsDetected === 1 ? "edit" : "edits"} detected
+    <Badge className="bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold px-3 py-1 text-center whitespace-normal leading-tight">
+      <AlertTriangle className="size-3 mr-1 shrink-0" />
+      {possibleCount} possible {possibleCount === 1 ? "edit" : "edits"} - manual review
     </Badge>
   );
 }
@@ -265,7 +334,7 @@ const EventRow = memo(function EventRow({ ev, idx, fps }: {
   return (
     <tr
       ref={ref}
-      style={inView ? { animation: `slide-up-fade 300ms ease-out ${idx * 40}ms both` } : {}}
+      style={inView ? { animation: `slide-up-fade 180ms ease-out ${Math.min(idx * 30, 400)}ms both` } : {}}
       className={`hover:bg-muted/40 transition-colors duration-100 ${isLow ? "bg-amber-50/40 dark:bg-amber-950/20" : ""}`}
     >
       <td className="py-3 px-4 font-mono font-medium text-muted-foreground">{idx + 1}</td>
@@ -393,6 +462,18 @@ export function AnalysisPage() {
   const [lightboxIdx, setLightboxIdx] = useState(0);
   // Compare slider state (tracks which event is being compared)
   const [compareEventIdx, setCompareEventIdx] = useState<number | null>(null);
+  // Backend health & PDF support check
+  const [pdfSupported, setPdfSupported] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    getHealth()
+      .then((h) => {
+        setPdfSupported(Array.isArray(h.features) && h.features.includes("report_pdf"));
+      })
+      .catch(() => {
+        setPdfSupported(false);
+      });
+  }, []);
 
   useEffect(() => {
     if (!id) return;
@@ -444,8 +525,11 @@ export function AnalysisPage() {
 
   const { summary, events, series } = data;
   const cadence = data.cadence || summary.cadence;
+  const cadenceDetected = Boolean(cadence && cadence.detected);
+  const highCount = events.filter(isEventHighConfidence).length;
+  const possibleCount = events.length - highCount;
   const editsDetected = summary.edits_detected || events.length || 0;
-  const isClean = editsDetected === 0;
+  const isClean = editsDetected === 0 && !cadenceDetected;
   const lowConfEvents = events.filter(ev => isEventLowConfidence(ev));
   const hasLowConf = lowConfEvents.length > 0;
 
@@ -463,9 +547,19 @@ export function AnalysisPage() {
     if (!summary || !summary.video_id) return;
     try {
       setPdfDownloading(true);
-      const res = await fetch(`${API_BASE}/api/videos/${summary.video_id}/report.pdf`);
+      const pdfUrl = getReportPdfUrl(summary.video_id);
+      const res = await fetch(pdfUrl);
       if (!res.ok) {
-        throw new Error(`Failed to download report (HTTP ${res.status})`);
+        let serverMessage = `HTTP ${res.status}`;
+        try {
+          const body = await res.json();
+          if (body && (body.error || body.reason || body.message)) {
+            serverMessage = body.error || body.reason || body.message;
+          }
+        } catch {
+          serverMessage = res.statusText || `HTTP ${res.status}`;
+        }
+        throw new Error(`Could not create the PDF: ${serverMessage} (HTTP ${res.status})`);
       }
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
@@ -504,17 +598,20 @@ export function AnalysisPage() {
         <div className="flex items-center gap-2 flex-wrap">
           <Button
             onClick={downloadPdfReport}
-            disabled={pdfDownloading}
+            disabled={pdfDownloading || pdfSupported === false}
             variant="outline"
             className="border-border/60 hover:border-primary/40 hover:text-primary
                        hover:bg-primary/5 transition-all duration-150 active:scale-95 flex-shrink-0"
+            title={pdfSupported === false ? "Backend is outdated - restart the server" : undefined}
           >
             {pdfDownloading ? (
               <Loader2 className="size-4 mr-2 animate-spin" />
             ) : (
               <FileText className="size-4 mr-2" />
             )}
-            Download PDF report
+            {pdfSupported === false
+              ? "Backend is outdated - restart the server"
+              : "Download PDF report"}
           </Button>
           <Button
             onClick={downloadReport}
@@ -549,9 +646,9 @@ export function AnalysisPage() {
         <SummaryCard
           label="Edits Detected"
           icon={AlertTriangle}
-          iconClass={isClean ? "text-green-600" : "text-red-600"}
+          iconClass={highCount > 0 ? "text-red-600" : (possibleCount > 0 || cadenceDetected) ? "text-amber-600" : "text-green-600"}
         >
-          <span className={`text-xl font-bold ${isClean ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"}`}>
+          <span className={`text-xl font-bold ${highCount > 0 ? "text-red-600 dark:text-red-400" : (possibleCount > 0 || cadenceDetected) ? "text-amber-600 dark:text-amber-400" : "text-green-600 dark:text-green-400"}`}>
             <CountUpNum value={editsDetected} />
           </span>
         </SummaryCard>
@@ -566,8 +663,8 @@ export function AnalysisPage() {
           <CardHeader className="pb-2">
             <CardTitle className="text-xs font-medium text-muted-foreground">Verdict</CardTitle>
           </CardHeader>
-          <CardContent>
-            <VerdictBadge isClean={isClean} editsDetected={editsDetected} />
+          <CardContent className="flex items-center justify-center p-3 pt-0">
+            <VerdictBadge events={events} cadenceDetected={cadenceDetected} />
           </CardContent>
         </Card>
       </div>

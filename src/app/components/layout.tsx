@@ -4,6 +4,24 @@ import { Video, Upload, History, Home, Database } from "lucide-react";
 import { ThemeToggle } from "./ui/theme-toggle";
 import { Button } from "./ui/button";
 
+/*
+ * LAYOUT STRUCTURE
+ * ─────────────────────────────────────────────────────────────────
+ * html / body   — no overflow restrictions (Safari-safe)
+ * #fixed-bg     — position:fixed, inset:0, z-index:-1
+ *                 Static radial-gradient background; never affects layout flow.
+ * #scroll-root  — min-height:100dvh (100vh fallback), flex column
+ *                 overflow-x:clip (NOT overflow-x:hidden — that breaks Safari
+ *                 position:sticky inside a scroll container).
+ * header        — sticky top:0 z-index:50
+ * main          — flex:1, container
+ * footer        — mt-auto
+ *
+ * When the browser tab is hidden, a `.tab-hidden` class is toggled on <html>
+ * which pauses all CSS animations via animation-play-state:paused (see theme.css).
+ * ─────────────────────────────────────────────────────────────────
+ */
+
 const navItems = [
   { path: "/",         label: "Home",     icon: Home },
   { path: "/upload",   label: "Upload",   icon: Upload },
@@ -24,6 +42,15 @@ export function Layout() {
     const onScroll = () => setScrolled(window.scrollY > 12);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Pause CSS animations when tab is hidden (save GPU)
+  useEffect(() => {
+    const onVisibility = () => {
+      document.documentElement.classList.toggle("tab-hidden", document.hidden);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
   }, []);
 
   // Route transition: bump animKey on path change
@@ -51,7 +78,25 @@ export function Layout() {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen bg-background bg-mesh flex flex-col overflow-x-hidden">
+    <>
+      {/* Fixed background layer — position:fixed so it never contributes to layout height */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "fixed",
+          inset: 0,
+          zIndex: -1,
+          pointerEvents: "none",
+          backgroundImage: "var(--gradient-mesh-1), var(--gradient-mesh-2), var(--gradient-mesh-3)",
+          backgroundColor: "var(--background)",
+        }}
+      />
+
+      {/* Scroll root — overflow-x:clip is Safari-safe; overflow-x:hidden breaks sticky */}
+      <div
+        style={{ minHeight: "100dvh", overflowX: "clip" }}
+        className="flex flex-col"
+      >
       {/* ── Sticky glass header ──────────────────────────────────── */}
       <header
         className={`sticky top-0 z-50 w-full transition-all duration-250 ease-out
@@ -133,7 +178,7 @@ export function Layout() {
         <div
           key={animKey}
           className="animate-slide-up-fade"
-          style={{ animationDuration: "300ms" }}
+          style={{ animationDuration: "180ms" }}
         >
           <Outlet />
         </div>
@@ -146,5 +191,6 @@ export function Layout() {
         </div>
       </footer>
     </div>
+    </>
   );
 }

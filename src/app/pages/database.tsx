@@ -105,7 +105,7 @@ function TableCard({ table, idx }: { table: TableDef; idx: number }) {
       style={
         inView
           ? {
-              animation: `slide-up-fade 400ms cubic-bezier(0.16,1,0.3,1) ${(idx % 2) * 80}ms both`,
+              animation: `slide-up-fade 250ms cubic-bezier(0.16,1,0.3,1) ${Math.min((idx % 4) * 40, 400)}ms both`,
             }
           : {}
       }
@@ -173,7 +173,7 @@ export function DatabasePage() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="space-y-3 animate-slide-up-fade" style={{ animationDuration: "350ms" }}>
+      <div className="space-y-3 animate-slide-up-fade" style={{ animationDuration: "180ms" }}>
         <div className="flex flex-wrap items-center gap-3">
           <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-3 py-1">
             <Database className="size-3.5 text-primary" />
@@ -207,7 +207,7 @@ export function DatabasePage() {
           return (
             <Card key={s.label}
               className="border-border/50 bg-card/80 backdrop-blur-sm card-elevated"
-              style={{ animation: `slide-up-fade 350ms ease-out ${i * 60}ms both` }}>
+              style={{ animation: `slide-up-fade 180ms ease-out ${Math.min(i * 40, 400)}ms both` }}>
               <CardContent className="p-4 flex items-center justify-between">
                 <div>
                   <p className="text-xs text-muted-foreground">{s.label}</p>
@@ -225,7 +225,7 @@ export function DatabasePage() {
 
       {/* Relationships */}
       <Card className="border-border/50 bg-card/80 backdrop-blur-sm shadow-sm animate-slide-up-fade"
-        style={{ animationDuration: "350ms", animationDelay: "200ms" }}>
+        style={{ animationDuration: "180ms", animationDelay: "80ms" }}>
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-sm font-semibold">
             <Link2 className="size-4 text-primary" />

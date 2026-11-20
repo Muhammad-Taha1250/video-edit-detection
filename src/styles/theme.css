@@ -211,6 +211,8 @@
   html {
     font-size: var(--font-size);
     scroll-behavior: smooth;
+    min-height: 100%;
+    height: auto;
   }
 
   body {
@@ -218,6 +220,13 @@
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    min-height: 100%;
+    height: auto;
+  }
+
+  #root {
+    min-height: 100%;
+    height: auto;
   }
 
   h1 { font-size: var(--text-2xl); font-weight: var(--font-weight-bold); line-height: 1.25; }
@@ -299,21 +308,26 @@
     animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
   }
 
-  /* Floating shapes */
+  /* Floating shapes — 20–30s loops for a subtle, premium feel */
   @keyframes float-slow {
     0%, 100% { transform: translateY(0) rotate(0deg); }
     33% { transform: translateY(-24px) rotate(3deg); }
     66% { transform: translateY(-12px) rotate(-2deg); }
   }
   .animate-float-slow {
-    animation: float-slow 12s ease-in-out infinite;
+    animation: float-slow 30s ease-in-out infinite;
   }
   @keyframes float-medium {
     0%, 100% { transform: translateY(0) rotate(0deg); }
     50% { transform: translateY(-18px) rotate(-4deg); }
   }
   .animate-float-medium {
-    animation: float-medium 8s ease-in-out infinite;
+    animation: float-medium 20s ease-in-out infinite;
+  }
+
+  /* Pause animations when the browser tab is hidden — toggled by layout.tsx */
+  .tab-hidden * {
+    animation-play-state: paused !important;
   }
 
   /* Count-up shimmer */
@@ -394,9 +408,9 @@
     to   { opacity: 1; transform: translateX(0); }
   }
 
-  /* Modal scale */
-  @keyframes modal-in {
-    from { opacity: 0; transform: scale(0.95); }
-    to   { opacity: 1; transform: scale(1); }
+  /* Content visibility for below-fold performance */
+  .content-visibility-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 500px;
   }
 }
