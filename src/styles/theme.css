@@ -298,6 +298,133 @@
     transform: translateY(-2px);
   }
 
+  /* ── Premium Spotlight & Interactive Card Effect ─────────── */
+  .card-spotlight {
+    position: relative;
+    isolation: isolate;
+    border-radius: var(--radius-xl);
+    transition: transform var(--dur-base) var(--ease-spring);
+    will-change: transform;
+  }
+
+  /* 1px Gradient border (indigo to violet) with glass background for key facts */
+  .card-fact-glass {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.72)) padding-box,
+      linear-gradient(135deg, rgba(99, 102, 241, 0.65), rgba(139, 92, 246, 0.65)) border-box;
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+  }
+
+  .dark .card-fact-glass {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(rgba(22, 22, 31, 0.75), rgba(22, 22, 31, 0.75)) padding-box,
+      linear-gradient(135deg, rgba(129, 140, 248, 0.55), rgba(167, 139, 250, 0.55)) border-box;
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+  }
+
+  /* Soft spotlight radial gradient (260px) following cursor */
+  .card-spotlight-overlay {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    overflow: hidden;
+    transition: opacity var(--dur-base) var(--ease-out);
+    background: radial-gradient(
+      260px circle at var(--mx, -9999px) var(--my, -9999px),
+      rgba(99, 102, 241, 0.16),
+      transparent 80%
+    );
+  }
+
+  .dark .card-spotlight-overlay {
+    background: radial-gradient(
+      260px circle at var(--mx, -9999px) var(--my, -9999px),
+      rgba(129, 140, 248, 0.20),
+      transparent 80%
+    );
+  }
+
+  /* Glow pseudo-element for border & outer glow — animates ONLY opacity */
+  .card-spotlight::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    box-shadow: 0 0 24px rgba(99, 102, 241, 0.45), 0 12px 32px rgba(79, 70, 229, 0.18);
+    transition: opacity var(--dur-base) var(--ease-out);
+  }
+
+  .dark .card-spotlight::after {
+    box-shadow: 0 0 24px rgba(129, 140, 248, 0.45), 0 12px 32px rgba(99, 102, 241, 0.25);
+  }
+
+  /* Icon scale transition */
+  .card-spotlight-icon {
+    transition: transform var(--dur-base) var(--ease-spring);
+    will-change: transform;
+  }
+
+  /* Desktop fine-pointer hover and keyboard focus-visible interaction */
+  @media (hover: hover) and (pointer: fine) {
+    .card-spotlight:hover,
+    .card-spotlight:focus-visible,
+    .card-spotlight:focus-within {
+      transform: translateY(-6px) scale(1.03);
+    }
+
+    .card-spotlight:hover::after,
+    .card-spotlight:focus-visible::after,
+    .card-spotlight:focus-within::after {
+      opacity: 1;
+    }
+
+    .card-spotlight:hover .card-spotlight-overlay,
+    .card-spotlight:focus-visible .card-spotlight-overlay,
+    .card-spotlight:focus-within .card-spotlight-overlay {
+      opacity: 1;
+    }
+
+    .card-spotlight:hover .card-spotlight-icon,
+    .card-spotlight:focus-visible .card-spotlight-icon,
+    .card-spotlight:focus-within .card-spotlight-icon {
+      transform: scale(1.10);
+    }
+  }
+
+  /* Accessible keyboard focus visible */
+  .card-spotlight:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /* Prefers-reduced-motion: disable lift, scale, transitions, and spotlight */
+  @media (prefers-reduced-motion: reduce) {
+    .card-spotlight {
+      transform: none !important;
+      transition: none !important;
+    }
+    .card-spotlight::after {
+      display: none !important;
+    }
+    .card-spotlight-overlay {
+      display: none !important;
+    }
+    .card-spotlight-icon {
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+
   /* Pulse ring for detected badge */
   @keyframes pulse-ring {
     0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4); }
@@ -411,6 +538,6 @@
   /* Content visibility for below-fold performance */
   .content-visibility-auto {
     content-visibility: auto;
-    contain-intrinsic-size: auto 500px;
+    contain-intrinsic-block-size: auto 600px;
   }
 }

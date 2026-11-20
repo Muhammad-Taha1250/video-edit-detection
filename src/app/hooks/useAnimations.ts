@@ -110,3 +110,63 @@ export function usePrefersReducedMotion(): boolean {
 
   return reduced;
 }
+
+/**
+ * Attaches cursor tracking to an element and updates --mx and --my CSS variables
+ * via requestAnimationFrame without triggering React component re-renders.
+ * Active exclusively on fine pointer devices (mouse/trackpad), disabled under
+ * prefers-reduced-motion and on coarse pointer (touch).
+ */
+export function useSpotlight<T extends HTMLElement = HTMLDivElement>(
+  ref: RefObject<T | null>
+): void {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof window === "undefined") return;
+
+    // Disabled on touch/coarse pointers and under reduced motion
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!finePointer || reduced) return;
+
+    let rafId: number | null = null;
+    let pendingX = -9999;
+    let pendingY = -9999;
+
+    const updateCssVars = () => {
+      if (el) {
+        el.style.setProperty("--mx", `${pendingX}px`);
+        el.style.setProperty("--my", `${pendingY}px`);
+      }
+      rafId = null;
+    };
+
+    const onMouseMove = (e: MouseEvent) => {
+      const rect = el.getBoundingClientRect();
+      pendingX = e.clientX - rect.left;
+      pendingY = e.clientY - rect.top;
+
+      if (rafId === null) {
+        rafId = requestAnimationFrame(updateCssVars);
+      }
+    };
+
+    const onMouseLeave = () => {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      el.style.setProperty("--mx", "-9999px");
+      el.style.setProperty("--my", "-9999px");
+    };
+
+    el.addEventListener("mousemove", onMouseMove, { passive: true });
+    el.addEventListener("mouseleave", onMouseLeave, { passive: true });
+
+    return () => {
+      el.removeEventListener("mousemove", onMouseMove);
+      el.removeEventListener("mouseleave", onMouseLeave);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
+  }, [ref]);
+}

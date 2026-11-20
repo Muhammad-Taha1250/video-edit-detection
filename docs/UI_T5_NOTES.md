@@ -38,6 +38,31 @@ This branch implements the T5 modern animated redesign and addresses all reporte
     - Timeline markers colored to match the legend.
   - **Visual Polish**: Enforced consistent 8px grid, dark navy background (`#0d0d14`) with subtle indigo/violet glows, strict semantic status colors (red = high confidence edit, amber = possible / manual review, green = nothing found), clean light theme.
 
+- **Pass 3 (Home Alignment, Key Facts & Spotlight Hover Interaction)**:
+  - **Key Facts "At a glance" Section**:
+    - Replaced the old stats row with an "At a glance" section featuring a 4-card grid: 2 columns on mobile, 4 columns from 1024px (`lg:grid-cols-4`), 16px gap, centered within the unified `1152px` container.
+    - Each card features a 1px indigo-to-violet gradient border with glass morphism, an icon in a 48px circle (`Layers` for features, `GitMerge` for stages, `ListChecks` for edit checks, `FlaskConical` for experimental), a fixed 64px row where all 4 values share one baseline (56px desktop, 40px phone, extra bold, gradient text, tabular numbers), and a fixed 2-line label area (`min-height: 2.75rem`, centered, `text-balance`).
+    - "Experimental" rendered with `clamp(1.1rem, 2.4vw, 2.15rem)` so it never truncates or wraps.
+    - The long list of monitored edits moved to a dedicated row of 5 small chips under the grid: Cuts, Insertions, Duplications, Dropped frames, Periodic frame removal.
+  - **Premium Spotlight & Spring Interaction**:
+    - Implemented `useSpotlight(ref)` hook in `src/app/hooks/useAnimations.ts` that writes `--mx` and `--my` CSS custom properties on mousemove inside `requestAnimationFrame` with zero React re-renders.
+    - Active only on desktop fine-pointer devices (`@media (hover: hover) and (pointer: fine)`); disabled under `prefers-reduced-motion` and on touch/coarse pointers.
+    - Card lifts 6px (`translateY(-6px)`) and scales to 1.03 with spring-like cubic-bezier `cubic-bezier(0.34, 1.56, 0.64, 1)` over 250ms.
+    - Border glows via `::after` pseudo-element opacity transition (animating strictly `transform` and `opacity` for 60fps GPU rasterization).
+    - Icon scales to 1.10; soft 260px radial-gradient spotlight follows cursor.
+    - Applied consistently across Key Fact cards, Feature cards, and Step cards.
+    - Full keyboard accessibility with `:focus-visible` styling matching the hover state.
+  - **Clipped Text Fix**:
+    - Root cause: Card descriptions were placed inside `CardHeader` which had `pt-6 px-6` but zero bottom padding (`pb-0`).
+    - Resolved by refactoring cards to use direct `p-6` padding (at least 24px bottom clearance) and flexible column flow (`flex flex-col flex-1 pb-1`) so cards size naturally to content.
+    - Updated `.content-visibility-auto` in `theme.css` to use `contain-intrinsic-block-size: auto 600px` exclusively on section wrappers, never on cards.
+  - **Unified Alignment & Vertical Rhythm**:
+    - Applied one consistent container width (`max-w-[1152px]` / `max-w-6xl` centered) and horizontal padding (`px-4 sm:px-6 lg:px-8`) across all sections on Home.
+    - Established strict vertical rhythm: 80px between sections on desktop and 56px on phone (`space-y-14 lg:space-y-20`).
+    - Balanced hero block vertically, eliminating the empty gap. Both hero buttons share identical dimensions and sizing rules (`h-12 w-full sm:w-48 text-base font-semibold`).
+  - **Layout Verification Tool**:
+    - Created `scripts/check_layout.mjs` verifying responsive geometry across 375px, 768px, 1280px, and 1920px breakpoints, production bundle tokens, and limitations.
+
 ---
 
 ## Animated Element Count Per Page
