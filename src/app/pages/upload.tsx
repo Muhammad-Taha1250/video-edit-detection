@@ -163,14 +163,17 @@ export function UploadPage() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [requestedBy, setRequestedBy] = useState("");
   const [caseRef, setCaseRef] = useState("");
-  const [requestedByError, setRequestedByError] = useState<string | null>(null);
-  const [caseRefError, setCaseRefError] = useState<string | null>(null);
+  const [requestedByTouched, setRequestedByTouched] = useState(false);
+  const [caseRefTouched, setCaseRefTouched] = useState(false);
   const [status, setStatus] = useState<FlowStatus>("idle");
   const [uploadProgress, setUploadProgress] = useState(0);
   const [processingProgress, setProcessingProgress] = useState(0);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [dragActive, setDragActive] = useState(false);
   const pollTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const isBusy = status === "uploading" || status === "processing";
+  const curProgress = status === "uploading" ? uploadProgress : processingProgress;
 
   useEffect(() => {
     return () => { if (pollTimerRef.current) clearInterval(pollTimerRef.current); };
@@ -189,39 +192,38 @@ export function UploadPage() {
     return true;
   };
 
-  const validateRequester = (): boolean => {
-    let isValid = true;
-    const reqTrim = requestedBy.trim();
+  const getRequestedByError = (val: string): string | null => {
+    const reqTrim = val.trim();
     if (!reqTrim) {
-      setRequestedByError("Requested by (full name) is required.");
-      isValid = false;
-    } else if (reqTrim.length < 2 || reqTrim.length > 80) {
-      setRequestedByError("Must be between 2 and 80 characters.");
-      isValid = false;
-    } else if (/<[a-z][\s\S]*>/i.test(reqTrim) || /[<>]/.test(reqTrim)) {
-      setRequestedByError("HTML tags are not allowed.");
-      isValid = false;
-    } else {
-      setRequestedByError(null);
+      return "Requested by (full name) is required.";
     }
-
-    const caseTrim = caseRef.trim();
-    if (caseTrim) {
-      if (caseTrim.length < 2 || caseTrim.length > 80) {
-        setCaseRefError("Must be between 2 and 80 characters.");
-        isValid = false;
-      } else if (/<[a-z][\s\S]*>/i.test(caseTrim) || /[<>]/.test(caseTrim)) {
-        setCaseRefError("HTML tags are not allowed.");
-        isValid = false;
-      } else {
-        setCaseRefError(null);
-      }
-    } else {
-      setCaseRefError(null);
+    if (reqTrim.length < 2 || reqTrim.length > 80) {
+      return "Must be between 2 and 80 characters.";
     }
-
-    return isValid;
+    if (/<[a-z][\s\S]*>/i.test(reqTrim) || /[<>]/.test(reqTrim)) {
+      return "HTML tags are not allowed.";
+    }
+    return null;
   };
+
+  const getCaseRefError = (val: string): string | null => {
+    const caseTrim = val.trim();
+    if (!caseTrim) return null;
+    if (caseTrim.length < 2 || caseTrim.length > 80) {
+      return "Must be between 2 and 80 characters.";
+    }
+    if (/<[a-z][\s\S]*>/i.test(caseTrim) || /[<>]/.test(caseTrim)) {
+      return "HTML tags are not allowed.";
+    }
+    return null;
+  };
+
+  const requestedByError = requestedByTouched || requestedBy.length > 0 ? getRequestedByError(requestedBy) : null;
+  const caseRefError = caseRefTouched || caseRef.length > 0 ? getCaseRefError(caseRef) : null;
+
+  const isRequestedByValid = getRequestedByError(requestedBy) === null;
+  const isCaseRefValid = getCaseRefError(caseRef) === null;
+  const isUploadDisabled = !selectedFile || isBusy || !isRequestedByValid || !isCaseRefValid;
 
   const handleDrag = (e: React.DragEvent) => {
     e.preventDefault(); e.stopPropagation();
@@ -275,7 +277,9 @@ export function UploadPage() {
   };
 
   const handleUpload = async () => {
-    if (!validateRequester()) {
+    setRequestedByTouched(true);
+    setCaseRefTouched(true);
+    if (!isRequestedByValid || !isCaseRefValid) {
       toast.error("Please provide valid requester details before uploading.");
       return;
     }
@@ -296,9 +300,6 @@ export function UploadPage() {
       setErrorMessage(msg); toast.error(msg);
     }
   };
-
-  const isBusy = status === "uploading" || status === "processing";
-  const curProgress = status === "uploading" ? uploadProgress : processingProgress;
 
   return (
     <div className="max-w-2xl mx-auto space-y-8">
@@ -335,8 +336,9 @@ export function UploadPage() {
                   value={requestedBy}
                   onChange={(e) => {
                     setRequestedBy(e.target.value);
-                    if (requestedByError) setRequestedByError(null);
+                    setRequestedByTouched(true);
                   }}
+                  onBlur={() => setRequestedByTouched(true)}
                   disabled={isBusy}
                   className={requestedByError ? "border-destructive focus-visible:ring-destructive" : ""}
                 />
@@ -355,8 +357,9 @@ export function UploadPage() {
                   value={caseRef}
                   onChange={(e) => {
                     setCaseRef(e.target.value);
-                    if (caseRefError) setCaseRefError(null);
+                    setCaseRefTouched(true);
                   }}
+                  onBlur={() => setCaseRefTouched(true)}
                   disabled={isBusy}
                   className={caseRefError ? "border-destructive focus-visible:ring-destructive" : ""}
                 />
@@ -493,7 +496,7 @@ export function UploadPage() {
             ) : (
               <Button
                 onClick={handleUpload}
-                disabled={!selectedFile || isBusy}
+                disabled={isUploadDisabled}
                 size="lg"
                 className="flex-1 bg-gradient-brand text-white hover:opacity-90
                            transition-all duration-150 active:scale-95
