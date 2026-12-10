@@ -1,0 +1,43 @@
+source_id,split1,file1,split2,file2,file1_frames,file2_frames,frame_count_match,fps_match,fps1,fps2,res_match,res1,res2,mean_diff_100,is_identical_binary,is_pixel_identical,is_same_video
+anwar walk 2,train,anwar walk 2 (1).avi,train,anwar walk 2.avi,195,195,True,True,25.0,25.0,True,720x404,720x404,0.0,True,True,True
+anwar walk 2,train,anwar walk 2 (1).avi,train,anwar walk 2.mp4,195,197,False,True,25.0,25.0,True,720x404,720x404,1.5071298611111112,False,False,True
+anwar walk 2,train,anwar walk 2 (1).avi,test,anwar walk 2.avi,195,195,True,True,25.0,25.0,True,720x404,720x404,0.0,False,True,True
+anwar walk 2,train,anwar walk 2.avi,train,anwar walk 2.mp4,195,197,False,True,25.0,25.0,True,720x404,720x404,1.5071298611111112,False,False,True
+anwar walk 2,train,anwar walk 2.avi,test,anwar walk 2.avi,195,195,True,True,25.0,25.0,True,720x404,720x404,0.0,False,True,True
+anwar walk 2,train,anwar walk 2.mp4,test,anwar walk 2.avi,197,195,False,True,25.0,25.0,True,720x404,720x404,1.5071298611111112,False,False,True
+baby 1,train,baby 1 (1).avi,train,baby 1.avi,142,142,True,True,25.0,25.0,True,720x404,720x404,0.0,True,True,True
+baby 1,train,baby 1 (1).avi,train,baby 1.mp4,142,145,False,True,25.0,25.0,True,720x404,720x404,0.5316090277777777,False,False,True
+baby 1,train,baby 1.avi,train,baby 1.mp4,142,145,False,True,25.0,25.0,True,720x404,720x404,0.5316090277777777,False,False,True
+baby 3,train,baby 3.avi,train,baby 3.mp4,126,129,False,True,25.0,25.0,True,720x404,720x404,0.5597659722222222,False,False,True
+baby 3,train,baby 3.avi,test,baby 3.avi,126,126,True,True,25.0,25.0,True,720x404,720x404,0.0,False,True,True
+baby 3,train,baby 3.mp4,test,baby 3.avi,129,126,False,True,25.0,25.0,True,720x404,720x404,0.5597659722222222,False,False,True
+baby ball1,train,baby ball1.avi,train,baby ball1.mp4,377,380,False,True,25.0,25.0,True,720x404,720x404,0.4148875,False,False,True
+baby ball2,train,baby ball2.avi,train,baby ball2.mp4,634,637,False,True,25.0,25.0,True,720x404,720x404,0.3909708333333334,False,False,True
+baby man2,train,baby man2.avi,train,baby man2.mp4,242,245,False,True,25.0,25.0,True,720x404,720x404,3.979430555555555,False,False,True
+baby run2,train,baby run2 (1).avi,train,baby run2.avi,170,170,True,True,25.0,25.0,True,720x404,720x404,0.0,True,True,True
+baby run2,train,baby run2 (1).avi,train,baby run2.mp4,170,173,False,True,25.0,25.0,True,720x404,720x404,0.7938736111111111,False,False,True
+baby run2,train,baby run2.avi,train,baby run2.mp4,170,173,False,True,25.0,25.0,True,720x404,720x404,0.7938736111111111,False,False,True
+badminton1,train,Badminton1.avi,train,Badminton1.mp4,319,321,False,True,25.0,25.0,True,720x404,720x404,7.784840972222222,False,False,True
+badminton2,train,Badminton2.avi,train,Badminton2.mp4,360,362,False,True,25.0,25.0,True,720x404,720x404,3.1924715277777778,False,False,True
+bag with sky,train,bag with sky.avi,train,bag with sky.mp4,82,85,False,True,25.0,25.0,True,720x404,720x404,17.735737635501355,False,False,False
+ball 1,train,ball 1.avi,train,ball 1.mp4,66,69,False,True,25.0,25.0,True,720x404,720x404,0.6142371632996634,False,False,True
+ball on grass1,train,ball on grass1.avi,train,ball on grass1.mp4,737,740,False,True,25.0,25.0,True,720x404,720x404,1.0516881944444443,False,False,True
+ball on grass2,train,ball on grass2.avi,train,ball on grass2.mp4,248,251,False,True,25.0,25.0,True,720x404,720x404,0.772207638888889,False,False,True
+bic 1,train,bic 1.avi,train,bic 1.mp4,35,38,False,True,25.0,25.0,True,720x404,720x404,2.9992162698412703,False,False,True
+bic 2,train,bic 2.avi,train,bic 2.mp4,133,136,False,True,25.0,25.0,True,720x404,720x404,1.1128027777777778,False,False,True
+bic 4,train,bic 4.avi,train,bic 4.mp4,67,70,False,True,25.0,25.0,True,720x404,720x404,10.119906716417912,False,False,True
+bic 5,train,bic 5.avi,train,bic 5.mp4,57,56,False,True,25.0,25.0,True,720x404,720x404,0.45063492063492067,False,False,True
+bic 6,train,bic 6.avi,train,bic 6.mp4,200,203,False,True,25.0,25.0,True,720x404,720x404,1.6751909722222222,False,False,True
+bic 7,train,bic 7.avi,train,bic 7.mp4,88,91,False,True,25.0,25.0,True,720x404,720x404,0.7398950441919193,False,False,True
+car 1,train,car 1.avi,train,car 1.mp4,46,49,False,True,25.0,25.0,True,720x404,720x404,5.5366349637681145,False,False,True
+children run1,train,children run1 (1).mp4,train,children run1.avi,155,153,False,True,25.0,25.0,True,720x404,720x404,3.2097118055555556,False,False,True
+children run1,train,children run1 (1).mp4,train,children run1.mp4,155,155,True,True,25.0,25.0,True,720x404,720x404,0.0,True,True,True
+children run1,train,children run1.avi,train,children run1.mp4,153,155,False,True,25.0,25.0,True,720x404,720x404,3.2097118055555556,False,False,True
+dance 1,train,dance 1.avi,train,dance 1.mp4,352,355,False,True,25.0,25.0,True,720x404,720x404,1.380004861111111,False,False,True
+dance 2,train,dance 2.avi,train,dance 2.mp4,217,220,False,True,25.0,25.0,True,720x404,720x404,2.164140277777778,False,False,True
+dance 3,train,dance 3.avi,train,dance 3.mp4,275,278,False,True,25.0,25.0,True,720x404,720x404,2.2830479166666664,False,False,True
+football1,train,football1.avi,train,football1.mp4,145,148,False,True,25.0,25.0,True,720x404,720x404,1.5386006944444444,False,False,True
+football2,train,football2.avi,train,football2.mp4,338,341,False,True,25.0,25.0,True,720x404,720x404,2.4253180555555556,False,False,True
+football3,train,football3.avi,train,football3.mp4,369,372,False,True,25.0,25.0,True,720x404,720x404,1.162546527777778,False,False,True
+football4,train,football4.avi,train,football4.mp4,124,123,False,True,25.0,25.0,True,720x404,720x404,0.3690340277777777,False,False,True
+haiyong1,train,haiyong1 (1).mp4,train,haiyong1.mp4,148,148,True,True,25.0,25.0,True,720x404,720x404,0.0,True,True,True

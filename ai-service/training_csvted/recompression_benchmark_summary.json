@@ -1,0 +1,11 @@
+{
+  "first_20_count": 20,
+  "measured_frames": 5217,
+  "wall_time_seconds": 100.91,
+  "wall_time_minutes": 1.68,
+  "throughput_fps": 51.7,
+  "total_real_videos": 696,
+  "total_real_frames_estimated": 234725,
+  "projected_time_minutes_real_videos": 75.67,
+  "exceeds_30_minutes": true
+}

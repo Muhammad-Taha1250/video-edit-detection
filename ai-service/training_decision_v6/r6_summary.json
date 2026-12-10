@@ -1,0 +1,107 @@
+{
+ "note": "Development evidence only (NOT held-out); 31 unique in-scope partner clips (20 V4 + 11 real_edits_test).",
+ "v5_balanced": {
+  "deletion": {
+   "n": 17,
+   "flagged": 5,
+   "type_ok": 2,
+   "type_loc_ok": 1
+  },
+  "duplication": {
+   "n": 7,
+   "flagged": 6,
+   "type_ok": 4,
+   "type_loc_ok": 3
+  },
+  "insertion": {
+   "n": 7,
+   "flagged": 7,
+   "type_ok": 1,
+   "type_loc_ok": 1
+  },
+  "total": {
+   "n": 31,
+   "flagged": 18,
+   "type_ok": 7,
+   "type_loc_ok": 5
+  }
+ },
+ "v6_balanced": {
+  "deletion": {
+   "n": 17,
+   "flagged": 5,
+   "type_ok": 2,
+   "type_loc_ok": 1
+  },
+  "duplication": {
+   "n": 7,
+   "flagged": 7,
+   "type_ok": 5,
+   "type_loc_ok": 5
+  },
+  "insertion": {
+   "n": 7,
+   "flagged": 7,
+   "type_ok": 6,
+   "type_loc_ok": 6
+  },
+  "total": {
+   "n": 31,
+   "flagged": 19,
+   "type_ok": 13,
+   "type_loc_ok": 12
+  }
+ },
+ "v5_sensitive": {
+  "deletion": {
+   "n": 17,
+   "flagged": 5,
+   "type_ok": 2,
+   "type_loc_ok": 1
+  },
+  "duplication": {
+   "n": 7,
+   "flagged": 6,
+   "type_ok": 4,
+   "type_loc_ok": 3
+  },
+  "insertion": {
+   "n": 7,
+   "flagged": 7,
+   "type_ok": 1,
+   "type_loc_ok": 1
+  },
+  "total": {
+   "n": 31,
+   "flagged": 18,
+   "type_ok": 7,
+   "type_loc_ok": 5
+  }
+ },
+ "v6_sensitive": {
+  "deletion": {
+   "n": 17,
+   "flagged": 5,
+   "type_ok": 2,
+   "type_loc_ok": 1
+  },
+  "duplication": {
+   "n": 7,
+   "flagged": 7,
+   "type_ok": 5,
+   "type_loc_ok": 5
+  },
+  "insertion": {
+   "n": 7,
+   "flagged": 7,
+   "type_ok": 6,
+   "type_loc_ok": 6
+  },
+  "total": {
+   "n": 31,
+   "flagged": 19,
+   "type_ok": 13,
+   "type_loc_ok": 12
+  }
+ }
+}

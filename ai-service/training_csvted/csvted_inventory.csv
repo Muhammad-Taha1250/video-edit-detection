@@ -1,0 +1,612 @@
+path,set,label,duration,fps,resolution,codec,container,frame_count,scene_id,start,end,label_origin,label_trust
+EOP-Frame-Deletion/EOP_Del_018_185_Water Glass.mp4,EOP-Frame-Deletion,deletion,1.0,25.0,640x480,FMP4,mp4,25,Water Glass,18,185,csv,verified_exact
+EOP-Frame-Deletion/EOP_Del_022_279_Water 02.mp4,EOP-Frame-Deletion,deletion,3.067,30.0,1080x1920,FMP4,mp4,92,Water 02,22,279,csv,verified_exact
+EOP-Frame-Deletion/EOP_Del_040_235_Professor Hands 01.mp4,EOP-Frame-Deletion,deletion,16.8,30.0,1080x1920,FMP4,mp4,504,Professor Hands 01,40,235,csv,verified_exact
+EOP-Frame-Deletion/EOP_Del_046_119_Picture.AVI,EOP-Frame-Deletion,deletion,6.467,30.0,1280x720,FMP4,avi,194,Picture,46,119,csv,verified_exact
+EOP-Frame-Deletion/EOP_Del_047_111_Traffic.MOV,EOP-Frame-Deletion,deletion,4.96,25.0,1920x1080,FMP4,mov,124,Traffic,47,111,csv,verified_exact
+EOP-Frame-Deletion/EOP_Del_057_934_Waterfall 02.mp4,EOP-Frame-Deletion,deletion,17.733,30.0,1920x1080,FMP4,mp4,532,Waterfall 02,57,934,csv,verified_exact
+EOP-Frame-Deletion/EOP_Del_072_190_CCTV Blue Bus.mp4,EOP-Frame-Deletion,deletion,3.033,30.0,1920x1080,FMP4,mp4,91,CCTV Blue Bus,72,190,csv,verified_exact
+EOP-Frame-Deletion/EOP_Del_085_395_Laces_knot.mp4,EOP-Frame-Deletion,deletion,8.633,30.0,1920x1080,FMP4,mp4,259,Laces_knot,85,395,csv,verified_exact
+EOP-Frame-Deletion/EOP_Del_091_249_CCTV Delivery boy.mp4,EOP-Frame-Deletion,deletion,22.7,30.0,1920x1080,FMP4,mp4,681,CCTV Delivery boy,91,249,csv,verified_exact
+EOP-Frame-Deletion/EOP_Del_092_505_Turn 01.mp4,EOP-Frame-Deletion,deletion,12.0,30.0,1920x1080,FMP4,mp4,360,Turn 01,92,505,csv,verified_exact
+EOP-Frame-Deletion/EOP_Del_094_498_Aquarium01.mp4,EOP-Frame-Deletion,deletion,6.5,30.0,1920x1080,FMP4,mp4,195,Aquarium01,94,498,csv,verified_exact
+EOP-Frame-Deletion/EOP_Del_098_395_Man_Crossing.mp4,EOP-Frame-Deletion,deletion,12.1,30.0,1920x1080,FMP4,mp4,363,Man_Crossing,98,395,csv,verified_exact
+EOP-Frame-Deletion/EOP_Del_104_322_Waterfall 03.mp4,EOP-Frame-Deletion,deletion,22.7,30.0,1920x1080,FMP4,mp4,681,Waterfall 03,104,322,csv,verified_exact
+EOP-Frame-Deletion/EOP_Del_112_379_RedBuilding 01.mp4,EOP-Frame-Deletion,deletion,17.067,30.0,1920x1080,FMP4,mp4,512,RedBuilding 01,112,379,csv,verified_exact
+EOP-Frame-Deletion/EOP_Del_117_459_Bicycle 02.mp4,EOP-Frame-Deletion,deletion,8.6,30.0,1920x1080,FMP4,mp4,258,Bicycle 02,117,459,csv,verified_exact
+EOP-Frame-Deletion/EOP_Del_141_253_UTurn 03.mp4,EOP-Frame-Deletion,deletion,11.533,30.0,1920x1080,FMP4,mp4,346,UTurn 03,141,253,csv,verified_exact
+EOP-Frame-Deletion/EOP_Del_142_268_Professor Hands 02.mp4,EOP-Frame-Deletion,deletion,12.2,30.0,1080x1920,FMP4,mp4,366,Professor Hands 02,142,268,csv,verified_exact
+EOP-Frame-Deletion/EOP_Del_155_500_Train Track 01.mp4,EOP-Frame-Deletion,deletion,8.467,30.0,1920x1080,FMP4,mp4,254,Train Track 01,155,500,csv,verified_exact
+EOP-Frame-Deletion/EOP_Del_276_711_CCTV Moving Bikes.mp4,EOP-Frame-Deletion,deletion,11.833,30.0,1920x1080,FMP4,mp4,355,CCTV Moving Bikes,276,711,csv,verified_exact
+EOP-Frame-Deletion/EOP_Del_311_376_Road Crossing 03.mp4,EOP-Frame-Deletion,deletion,22.8,30.0,1080x1920,FMP4,mp4,684,Road Crossing 03,311,376,csv,verified_exact
+EOP-Frame-Duplication/EOP_Dup_004_226_Professor Hands 01.mp4,EOP-Frame-Duplication,duplication,30.767,30.0,1080x1920,FMP4,mp4,923,Professor Hands 01,4,226,csv,verified_exact
+EOP-Frame-Duplication/EOP_Dup_010_319_RedBuilding 01.mp4,EOP-Frame-Duplication,duplication,36.333,30.0,1920x1080,FMP4,mp4,1090,RedBuilding 01,10,319,csv,verified_exact
+EOP-Frame-Duplication/EOP_Dup_029_313_Train Track 02.mp4,EOP-Frame-Duplication,duplication,43.5,30.0,1920x1080,FMP4,mp4,1305,Train Track 02,29,313,csv,verified_exact
+EOP-Frame-Duplication/EOP_Dup_032_372_Laces_knot.mp4,EOP-Frame-Duplication,duplication,30.333,30.0,1920x1080,FMP4,mp4,910,Laces_knot,32,372,csv,verified_exact
+EOP-Frame-Duplication/EOP_Dup_045_109_Traffic.MOV,EOP-Frame-Duplication,duplication,10.16,25.0,1920x1080,FMP4,mov,254,Traffic,45,109,csv,verified_exact
+EOP-Frame-Duplication/EOP_Dup_072_493_Aquarium01.mp4,EOP-Frame-Duplication,duplication,32.033,30.0,1920x1080,FMP4,mp4,961,Aquarium01,72,493,csv,verified_exact
+EOP-Frame-Duplication/EOP_Dup_077_138_010_071_original.avi,EOP-Frame-Duplication,duplication,10.033,30.0,240x320,FMP4,avi,301,original,77,138,csv,verified_exact
+EOP-Frame-Duplication/EOP_Dup_1144_1999_Waterfall 02.mp4,EOP-Frame-Duplication,duplication,75.533,30.0,1920x1080,FMP4,mp4,2266,Waterfall 02,1144,1999,csv,verified_exact
+EOP-Frame-Duplication/EOP_Dup_122_319_Waterfall 03.mp4,EOP-Frame-Duplication,duplication,36.6,30.0,1920x1080,FMP4,mp4,1098,Waterfall 03,122,319,csv,verified_exact
+EOP-Frame-Duplication/EOP_Dup_135_238_Real Varifocal Bullet.avi,EOP-Frame-Duplication,duplication,18.567,30.0,640x360,FMP4,avi,557,Real Varifocal Bullet,135,238,csv,verified_exact
+EOP-Frame-Duplication/EOP_Dup_139_267_Professor Hands 02.mp4,EOP-Frame-Duplication,duplication,21.133,30.0,1080x1920,FMP4,mp4,634,Professor Hands 02,139,267,csv,verified_exact
+EOP-Frame-Duplication/EOP_Dup_162_365_RedBuilding 02.mp4,EOP-Frame-Duplication,duplication,20.8,30.0,1920x1080,FMP4,mp4,624,RedBuilding 02,162,365,csv,verified_exact
+EOP-Frame-Duplication/EOP_Dup_181_331_Water Glass.mp4,EOP-Frame-Duplication,duplication,13.76,25.0,640x480,FMP4,mp4,344,Water Glass,181,331,csv,verified_exact
+EOP-Frame-Duplication/EOP_Dup_212_271_Picture.AVI,EOP-Frame-Duplication,duplication,10.9,30.0,1280x720,FMP4,avi,327,Picture,212,271,csv,verified_exact
+EOP-Frame-Duplication/EOP_Dup_302_424_RedBuilding 03.mp4,EOP-Frame-Duplication,duplication,17.0,30.0,1920x1080,FMP4,mp4,510,RedBuilding 03,302,424,csv,verified_exact
+EOP-Frame-Duplication/EOP_Dup_316_579_Water 02.mp4,EOP-Frame-Duplication,duplication,20.467,30.0,1080x1920,FMP4,mp4,614,Water 02,316,579,csv,verified_exact
+EOP-Frame-Duplication/EOP_Dup_397_707_Man_Crossing.mp4,EOP-Frame-Duplication,duplication,32.267,30.0,1920x1080,FMP4,mp4,968,Man_Crossing,397,707,csv,verified_exact
+EOP-Frame-Duplication/EOP_Dup_464_593_UTurn 02.mp4,EOP-Frame-Duplication,duplication,21.333,30.0,1920x1080,FMP4,mp4,640,UTurn 02,464,593,csv,verified_exact
+EOP-Frame-Duplication/EOP_Dup_514_821_Train Track 01.mp4,EOP-Frame-Duplication,duplication,30.267,30.0,1920x1080,FMP4,mp4,908,Train Track 01,514,821,csv,verified_exact
+EOP-Frame-Duplication/EOP_Dup_776_1234_CCTV Moving Bikes.mp4,EOP-Frame-Duplication,duplication,41.633,30.0,1920x1080,FMP4,mp4,1249,CCTV Moving Bikes,776,1234,csv,verified_exact
+EOP-Frame-Insertion/EOP_Ins_003_173_Water 06.mp4,EOP-Frame-Insertion,insertion,16.8,30.0,1080x1920,FMP4,mp4,504,Water 06,3,173,csv,verified_exact
+EOP-Frame-Insertion/EOP_Ins_005_305_Pegions 01.mp4,EOP-Frame-Insertion,insertion,27.533,30.0,1920x1080,FMP4,mp4,826,Pegions 01,5,305,csv,verified_exact
+EOP-Frame-Insertion/EOP_Ins_014_198_Street view 04.mp4,EOP-Frame-Insertion,insertion,28.167,30.0,1920x1080,FMP4,mp4,845,Street view 04,14,198,csv,verified_exact
+EOP-Frame-Insertion/EOP_Ins_028_281_Train Track 05.mp4,EOP-Frame-Insertion,insertion,22.467,30.0,1920x1080,FMP4,mp4,674,Train Track 05,28,281,csv,verified_exact
+EOP-Frame-Insertion/EOP_Ins_032_406_Bicycle Lane 01.mp4,EOP-Frame-Insertion,insertion,32.5,30.0,1920x1080,FMP4,mp4,975,Bicycle Lane 01,32,406,csv,verified_exact
+EOP-Frame-Insertion/EOP_Ins_032_476_Bicycle Lane 02.mp4,EOP-Frame-Insertion,insertion,34.833,30.0,1920x1080,FMP4,mp4,1045,Bicycle Lane 02,32,476,csv,verified_exact
+EOP-Frame-Insertion/EOP_Ins_042_165_CCTV Red Car 02.mp4,EOP-Frame-Insertion,insertion,15.133,30.0,1920x1080,FMP4,mp4,454,CCTV Red Car 02,42,165,csv,verified_exact
+EOP-Frame-Insertion/EOP_Ins_083_396_Man_Crossing.mp4,EOP-Frame-Insertion,insertion,32.467,30.0,1920x1080,FMP4,mp4,974,Man_Crossing,83,396,csv,verified_exact
+EOP-Frame-Insertion/EOP_Ins_137_302_UTurn 03.mp4,EOP-Frame-Insertion,insertion,14.9,30.0,1920x1080,FMP4,mp4,447,UTurn 03,137,302,csv,verified_exact
+EOP-Frame-Insertion/EOP_Ins_152_302_Traffic 01.mp4,EOP-Frame-Insertion,insertion,12.433,30.0,1920x1080,FMP4,mp4,373,Traffic 01,152,302,csv,verified_exact
+EOP-Frame-Insertion/EOP_Ins_199_446_Park 03.mp4,EOP-Frame-Insertion,insertion,26.267,30.0,1920x1080,FMP4,mp4,788,Park 03,199,446,csv,verified_exact
+EOP-Frame-Insertion/EOP_Ins_284_519_Bus Stop 03.mp4,EOP-Frame-Insertion,insertion,27.867,30.0,1920x1080,FMP4,mp4,836,Bus Stop 03,284,519,csv,verified_exact
+EOP-Frame-Insertion/EOP_Ins_305_458_Queen Street 02.mp4,EOP-Frame-Insertion,insertion,15.333,30.0,1920x1080,FMP4,mp4,460,Queen Street 02,305,458,csv,verified_exact
+EOP-Frame-Insertion/EOP_Ins_341_943_Lake Side 03.mp4,EOP-Frame-Insertion,insertion,36.767,30.0,1920x1080,FMP4,mp4,1103,Lake Side 03,341,943,csv,verified_exact
+EOP-Frame-Insertion/EOP_Ins_396_689_RedBuilding 02.mp4,EOP-Frame-Insertion,insertion,23.8,30.0,1920x1080,FMP4,mp4,714,RedBuilding 02,396,689,csv,verified_exact
+EOP-Frame-Insertion/EOP_Ins_418_521_RedBuilding 01.mp4,EOP-Frame-Insertion,insertion,29.467,30.0,1920x1080,FMP4,mp4,884,RedBuilding 01,418,521,csv,verified_exact
+EOP-Frame-Insertion/EOP_Ins_427_610_Laces_knot.mp4,EOP-Frame-Insertion,insertion,25.1,30.0,1920x1080,FMP4,mp4,753,Laces_knot,427,610,csv,verified_exact
+EOP-Frame-Insertion/EOP_Ins_518_959_Aquarium01.mp4,EOP-Frame-Insertion,insertion,34.733,30.0,1920x1080,FMP4,mp4,1042,Aquarium01,518,959,csv,verified_exact
+EOP-Frame-Insertion/EOP_Ins_547_872_Uni Road01.mp4,EOP-Frame-Insertion,insertion,31.867,30.0,1920x1080,FMP4,mp4,956,Uni Road01,547,872,csv,verified_exact
+EOP-Frame-Insertion/EOP_Ins_598_714_CCTV Moving Cycle.mp4,EOP-Frame-Insertion,insertion,23.9,30.0,1920x1080,FMP4,mp4,717,CCTV Moving Cycle,598,714,csv,verified_exact
+Frame-Deletion/008_Del_020_027_CCTV Bikes in Fog.mp4,Frame-Deletion,deletion,9.409,14.88,1280x720,FMP4,mp4,140,CCTV Bikes in Fog,20,27,csv,verified_exact
+Frame-Deletion/008_Del_021_028_CCTV Customer Shoes(M).mp4,Frame-Deletion,deletion,6.612,14.973,1280x720,FMP4,mp4,99,CCTV Customer Shoes(M),21,28,csv,verified_exact
+Frame-Deletion/008_Del_021_028_CCTV Moving Person(N).mp4,Frame-Deletion,deletion,7.491,14.951,1280x720,FMP4,mp4,112,CCTV Moving Person(N),21,28,csv,verified_exact
+Frame-Deletion/008_Del_029_036_CCTV Customer Footage(E).mp4,Frame-Deletion,deletion,6.205,14.826,1280x720,FMP4,mp4,92,CCTV Customer Footage(E),29,36,csv,verified_exact
+Frame-Deletion/008_Del_031_038_Street View(N).mp4,Frame-Deletion,deletion,6.907,29.535,1920x1080,FMP4,mp4,204,Street View(N),31,38,csv,verified_exact
+Frame-Deletion/008_Del_037_044_Canal View.mp4,Frame-Deletion,deletion,7.009,29.532,1920x1080,FMP4,mp4,207,Canal View,37,44,csv,verified_exact
+Frame-Deletion/008_Del_041_048_Slides.mp4,Frame-Deletion,deletion,7.024,29.755,1280x720,FMP4,mp4,209,Slides,41,48,csv,verified_exact
+Frame-Deletion/008_Del_054_061_CCTV Street Footage(N).mp4,Frame-Deletion,deletion,7.206,14.848,1280x720,FMP4,mp4,107,CCTV Street Footage(N),54,61,csv,verified_exact
+Frame-Deletion/008_Del_072_079_Moving Vehicle (E).mp4,Frame-Deletion,deletion,9.751,29.534,1920x1080,FMP4,mp4,288,Moving Vehicle (E),72,79,csv,verified_exact
+Frame-Deletion/008_Del_078_085_Flying Birds.mp4,Frame-Deletion,deletion,8.096,29.768,1280x720,FMP4,mp4,241,Flying Birds,78,85,csv,verified_exact
+Frame-Deletion/009_Del_037_045_CCTV Moving Vehicles(M).mp4,Frame-Deletion,deletion,10.41,14.985,1280x720,FMP4,mp4,156,CCTV Moving Vehicles(M),37,45,csv,verified_exact
+Frame-Deletion/009_Del_046_054_Traffic.mov,Frame-Deletion,deletion,7.16,25.0,1920x1080,FMP4,mov,179,Traffic,46,54,csv,verified_exact
+Frame-Deletion/009_Del_052_060_Picture.avi,Frame-Deletion,deletion,8.229,30.017,1280x720,FMP4,avi,247,Picture,52,60,csv,verified_exact
+Frame-Deletion/009_Del_052_060_White Car.mov,Frame-Deletion,deletion,9.92,25.0,1920x1080,FMP4,mov,248,White Car,52,60,csv,verified_exact
+Frame-Deletion/009_Del_058_066_Calling Person(M).mp4,Frame-Deletion,deletion,7.473,25.025,1280x720,FMP4,mp4,187,Calling Person(M),58,66,csv,verified_exact
+Frame-Deletion/009_Del_064_072_Door Opening(N).mp4,Frame-Deletion,deletion,9.592,25.022,640x360,FMP4,mp4,240,Door Opening(N),64,72,csv,verified_exact
+Frame-Deletion/009_Del_069_077_Customer Dealing(E).mp4,Frame-Deletion,deletion,11.229,25.024,1280x720,FMP4,mp4,281,Customer Dealing(E),69,77,csv,verified_exact
+Frame-Deletion/009_Del_076_084_Oil Tanker.mov,Frame-Deletion,deletion,8.72,25.0,1920x1080,FMP4,mov,218,Oil Tanker,76,84,csv,verified_exact
+Frame-Deletion/010_Del_021_030_Shop Banners.mp4,Frame-Deletion,deletion,6.632,13.571,1280x720,FMP4,mp4,90,Shop Banners,21,30,csv,verified_exact
+Frame-Deletion/011_Del_034_044_Children.mp4,Frame-Deletion,deletion,7.011,16.26,640x480,FMP4,mp4,114,Children,34,44,csv,verified_exact
+Frame-Deletion/012_Del_099_110_Moving Vehicle (E).mp4,Frame-Deletion,deletion,9.582,29.534,1920x1080,FMP4,mp4,283,Moving Vehicle (E),99,110,csv,verified_exact
+Frame-Deletion/013_Del_011_023_CCTV Customer Footage(E).mp4,Frame-Deletion,deletion,5.868,14.826,1280x720,FMP4,mp4,87,CCTV Customer Footage(E),11,23,csv,verified_exact
+Frame-Deletion/013_Del_026_038_CCTV Street Footage(N).mp4,Frame-Deletion,deletion,6.87,14.848,1280x720,FMP4,mp4,102,CCTV Street Footage(N),26,38,csv,verified_exact
+Frame-Deletion/013_Del_042_054_CCTV Customer Shoes(M).mp4,Frame-Deletion,deletion,6.278,14.973,1280x720,FMP4,mp4,94,CCTV Customer Shoes(M),42,54,csv,verified_exact
+Frame-Deletion/013_Del_044_056_CCTV Moving Person(N).mp4,Frame-Deletion,deletion,7.157,14.951,1280x720,FMP4,mp4,107,CCTV Moving Person(N),44,56,csv,verified_exact
+Frame-Deletion/013_Del_050_062_CCTV Bikes in Fog.mp4,Frame-Deletion,deletion,9.073,14.88,1280x720,FMP4,mp4,135,CCTV Bikes in Fog,50,62,csv,verified_exact
+Frame-Deletion/013_Del_050_062_Street View(N).mp4,Frame-Deletion,deletion,6.738,29.535,1920x1080,FMP4,mp4,199,Street View(N),50,62,csv,verified_exact
+Frame-Deletion/013_Del_059_071_Canal View.mp4,Frame-Deletion,deletion,6.84,29.532,1920x1080,FMP4,mp4,202,Canal View,59,71,csv,verified_exact
+Frame-Deletion/013_Del_071_083_Slides.mp4,Frame-Deletion,deletion,6.856,29.755,1280x720,FMP4,mp4,204,Slides,71,83,csv,verified_exact
+Frame-Deletion/013_Del_112_124_Flying Birds.mp4,Frame-Deletion,deletion,7.928,29.768,1280x720,FMP4,mp4,236,Flying Birds,112,124,csv,verified_exact
+Frame-Deletion/014_Del_038_051_Calling Person(M).mp4,Frame-Deletion,deletion,7.273,25.025,1280x720,FMP4,mp4,182,Calling Person(M),38,51,csv,verified_exact
+Frame-Deletion/014_Del_049_062_Oil Tanker.mov,Frame-Deletion,deletion,8.52,25.0,1920x1080,FMP4,mov,213,Oil Tanker,49,62,csv,verified_exact
+Frame-Deletion/014_Del_066_079_Traffic.mov,Frame-Deletion,deletion,6.96,25.0,1920x1080,FMP4,mov,174,Traffic,66,79,csv,verified_exact
+Frame-Deletion/014_Del_075_088_CCTV Moving Vehicles(M).mp4,Frame-Deletion,deletion,10.077,14.985,1280x720,FMP4,mp4,151,CCTV Moving Vehicles(M),75,88,csv,verified_exact
+Frame-Deletion/014_Del_098_111_Customer Dealing(E).mp4,Frame-Deletion,deletion,11.029,25.024,1280x720,FMP4,mp4,276,Customer Dealing(E),98,111,csv,verified_exact
+Frame-Deletion/014_Del_100_113_White Car.mov,Frame-Deletion,deletion,9.72,25.0,1920x1080,FMP4,mov,243,White Car,100,113,csv,verified_exact
+Frame-Deletion/014_Del_108_121_Door Opening(N).mp4,Frame-Deletion,deletion,9.392,25.022,640x360,FMP4,mp4,235,Door Opening(N),108,121,csv,verified_exact
+Frame-Deletion/015_Del_017_031_Children.mp4,Frame-Deletion,deletion,6.704,16.26,640x480,FMP4,mp4,109,Children,17,31,csv,verified_exact
+Frame-Deletion/016_Del_036_051_Shop Banners.mp4,Frame-Deletion,deletion,6.337,13.571,1280x720,FMP4,mp4,86,Shop Banners,36,51,csv,verified_exact
+Frame-Deletion/016_Del_110_125_Picture.avi,Frame-Deletion,deletion,8.062,30.017,1280x720,FMP4,avi,242,Picture,110,125,csv,verified_exact
+Frame-Deletion/018_Del_020_037_CCTV Customer Shoes(M).mp4,Frame-Deletion,deletion,5.944,14.973,1280x720,FMP4,mp4,89,CCTV Customer Shoes(M),20,37,csv,verified_exact
+Frame-Deletion/018_Del_024_041_CCTV Moving Person(N).mp4,Frame-Deletion,deletion,6.822,14.951,1280x720,FMP4,mp4,102,CCTV Moving Person(N),24,41,csv,verified_exact
+Frame-Deletion/018_Del_029_046_CCTV Bikes in Fog.mp4,Frame-Deletion,deletion,8.737,14.88,1280x720,FMP4,mp4,130,CCTV Bikes in Fog,29,46,csv,verified_exact
+Frame-Deletion/018_Del_035_052_Slides.mp4,Frame-Deletion,deletion,6.688,29.755,1280x720,FMP4,mp4,199,Slides,35,52,csv,verified_exact
+Frame-Deletion/018_Del_038_055_Canal View.mp4,Frame-Deletion,deletion,6.671,29.532,1920x1080,FMP4,mp4,197,Canal View,38,55,csv,verified_exact
+Frame-Deletion/018_Del_039_056_CCTV Customer Footage(E).mp4,Frame-Deletion,deletion,5.531,14.826,1280x720,FMP4,mp4,82,CCTV Customer Footage(E),39,56,csv,verified_exact
+Frame-Deletion/018_Del_041_058_CCTV Street Footage(N).mp4,Frame-Deletion,deletion,6.533,14.848,1280x720,FMP4,mp4,97,CCTV Street Footage(N),41,58,csv,verified_exact
+Frame-Deletion/018_Del_051_068_Flying Birds.mp4,Frame-Deletion,deletion,7.76,29.768,1280x720,FMP4,mp4,231,Flying Birds,51,68,csv,verified_exact
+Frame-Deletion/018_Del_069_086_Street View(N).mp4,Frame-Deletion,deletion,6.568,29.535,1920x1080,FMP4,mp4,194,Street View(N),69,86,csv,verified_exact
+Frame-Deletion/018_Del_070_087_Moving Vehicle (E).mp4,Frame-Deletion,deletion,9.413,29.534,1920x1080,FMP4,mp4,278,Moving Vehicle (E),70,87,csv,verified_exact
+Frame-Deletion/019_Del_027_045_CCTV Moving Vehicles(M).mp4,Frame-Deletion,deletion,9.743,14.985,1280x720,FMP4,mp4,146,CCTV Moving Vehicles(M),27,45,csv,verified_exact
+Frame-Deletion/019_Del_040_058_Door Opening(N).mp4,Frame-Deletion,deletion,9.192,25.022,640x360,FMP4,mp4,230,Door Opening(N),40,58,csv,verified_exact
+Frame-Deletion/019_Del_040_058_Traffic.mov,Frame-Deletion,deletion,6.76,25.0,1920x1080,FMP4,mov,169,Traffic,40,58,csv,verified_exact
+Frame-Deletion/019_Del_061_079_White Car.mov,Frame-Deletion,deletion,9.52,25.0,1920x1080,FMP4,mov,238,White Car,61,79,csv,verified_exact
+Frame-Deletion/019_Del_067_085_Calling Person(M).mp4,Frame-Deletion,deletion,7.073,25.025,1280x720,FMP4,mp4,177,Calling Person(M),67,85,csv,verified_exact
+Frame-Deletion/019_Del_075_093_Picture.avi,Frame-Deletion,deletion,7.896,30.017,1280x720,FMP4,avi,237,Picture,75,93,csv,verified_exact
+Frame-Deletion/019_Del_117_135_Oil Tanker.mov,Frame-Deletion,deletion,8.32,25.0,1920x1080,FMP4,mov,208,Oil Tanker,117,135,csv,verified_exact
+Frame-Deletion/019_Del_140_158_Customer Dealing(E).mp4,Frame-Deletion,deletion,10.83,25.024,1280x720,FMP4,mp4,271,Customer Dealing(E),140,158,csv,verified_exact
+Frame-Deletion/022_Del_043_064_Children.mp4,Frame-Deletion,deletion,6.458,16.26,640x480,FMP4,mp4,105,Children,43,64,csv,verified_exact
+Frame-Deletion/022_Del_098_119_Street View(N).mp4,Frame-Deletion,deletion,6.399,29.535,1920x1080,FMP4,mp4,189,Street View(N),98,119,csv,verified_exact
+Frame-Deletion/022_Del_108_129_Moving Vehicle (E).mp4,Frame-Deletion,deletion,9.244,29.534,1920x1080,FMP4,mp4,273,Moving Vehicle (E),108,129,csv,verified_exact
+Frame-Deletion/023_Del_021_043_CCTV Customer Footage(E).mp4,Frame-Deletion,deletion,5.194,14.826,1280x720,FMP4,mp4,77,CCTV Customer Footage(E),21,43,csv,verified_exact
+Frame-Deletion/023_Del_055_077_Shop Banners.mp4,Frame-Deletion,deletion,5.969,13.571,1280x720,FMP4,mp4,81,Shop Banners,55,77,csv,verified_exact
+Frame-Deletion/023_Del_056_078_CCTV Bikes in Fog.mp4,Frame-Deletion,deletion,8.401,14.88,1280x720,FMP4,mp4,125,CCTV Bikes in Fog,56,78,csv,verified_exact
+Frame-Deletion/023_Del_067_089_Canal View.mp4,Frame-Deletion,deletion,6.501,29.532,1920x1080,FMP4,mp4,192,Canal View,67,89,csv,verified_exact
+Frame-Deletion/023_Del_091_113_Slides.mp4,Frame-Deletion,deletion,6.385,29.755,1280x720,FMP4,mp4,190,Slides,91,113,csv,verified_exact
+Frame-Deletion/024_Del_009_032_Shop Banners.mp4,Frame-Deletion,deletion,5.674,13.571,1280x720,FMP4,mp4,77,Shop Banners,9,32,csv,verified_exact
+Frame-Deletion/024_Del_035_058_Calling Person(M).mp4,Frame-Deletion,deletion,6.873,25.025,1280x720,FMP4,mp4,172,Calling Person(M),35,58,csv,verified_exact
+Frame-Deletion/024_Del_042_065_Customer Dealing(E).mp4,Frame-Deletion,deletion,10.63,25.024,1280x720,FMP4,mp4,266,Customer Dealing(E),42,65,csv,verified_exact
+Frame-Deletion/024_Del_045_068_Office View.mp4,Frame-Deletion,deletion,7.085,25.124,640x480,FMP4,mp4,178,Office View,45,68,csv,verified_exact
+Frame-Deletion/024_Del_057_080_Black Car.avi,Frame-Deletion,deletion,6.834,29.997,1280x720,FMP4,avi,205,Black Car,57,80,csv,verified_exact
+Frame-Deletion/024_Del_061_084_Oil Tanker.mov,Frame-Deletion,deletion,7.8,25.0,1920x1080,FMP4,mov,195,Oil Tanker,61,84,csv,verified_exact
+Frame-Deletion/024_Del_082_105_Traffic.mov,Frame-Deletion,deletion,6.56,25.0,1920x1080,FMP4,mov,164,Traffic,82,105,csv,verified_exact
+Frame-Deletion/024_Del_118_141_Door Opening(N).mp4,Frame-Deletion,deletion,8.992,25.022,640x360,FMP4,mp4,225,Door Opening(N),118,141,csv,verified_exact
+Frame-Deletion/024_Del_118_141_Picture.avi,Frame-Deletion,deletion,7.729,30.017,1280x720,FMP4,avi,232,Picture,118,141,csv,verified_exact
+Frame-Deletion/025_Del_083_107_CCTV Bikes in Fog.mp4,Frame-Deletion,deletion,7.728,14.88,1280x720,FMP4,mp4,115,CCTV Bikes in Fog,83,107,csv,verified_exact
+Frame-Deletion/027_Del_094_120_Canal View.mp4,Frame-Deletion,deletion,6.332,29.532,1920x1080,FMP4,mp4,187,Canal View,94,120,csv,verified_exact
+Frame-Deletion/028_Del_048_075_Slides.mp4,Frame-Deletion,deletion,6.217,29.755,1280x720,FMP4,mp4,185,Slides,48,75,csv,verified_exact
+Frame-Deletion/028_Del_056_083_Street View(N).mp4,Frame-Deletion,deletion,6.23,29.535,1920x1080,FMP4,mp4,184,Street View(N),56,83,csv,verified_exact
+Frame-Deletion/028_Del_058_085_Children.mp4,Frame-Deletion,deletion,6.15,16.26,640x480,FMP4,mp4,100,Children,58,85,csv,verified_exact
+Frame-Deletion/029_Del_046_074_Traffic.mov,Frame-Deletion,deletion,6.36,25.0,1920x1080,FMP4,mov,159,Traffic,46,74,csv,verified_exact
+Frame-Deletion/029_Del_055_083_White Car.mov,Frame-Deletion,deletion,9.12,25.0,1920x1080,FMP4,mov,228,White Car,55,83,csv,verified_exact
+Frame-Deletion/029_Del_114_142_Oil Tanker.mov,Frame-Deletion,deletion,7.6,25.0,1920x1080,FMP4,mov,190,Oil Tanker,114,142,csv,verified_exact
+Frame-Deletion/030_Del_081_110_CCTV Bikes in Fog.mp4,Frame-Deletion,deletion,7.392,14.88,1280x720,FMP4,mp4,110,CCTV Bikes in Fog,81,110,csv,verified_exact
+Frame-Deletion/033_Del_048_080_Canal View.mp4,Frame-Deletion,deletion,6.163,29.532,1920x1080,FMP4,mp4,182,Canal View,48,80,csv,verified_exact
+Frame-Deletion/033_Del_087_119_Slides.mp4,Frame-Deletion,deletion,6.184,29.755,1280x720,FMP4,mp4,184,Slides,87,119,csv,verified_exact
+Frame-Deletion/034_Del_030_063_Office View.mp4,Frame-Deletion,deletion,6.687,25.124,640x480,FMP4,mp4,168,Office View,30,63,csv,verified_exact
+Frame-Deletion/034_Del_040_073_Oil Tanker.mov,Frame-Deletion,deletion,7.4,25.0,1920x1080,FMP4,mov,185,Oil Tanker,40,73,csv,verified_exact
+Frame-Deletion/034_Del_053_086_Black Car.avi,Frame-Deletion,deletion,6.501,29.997,1280x720,FMP4,avi,195,Black Car,53,86,csv,verified_exact
+Frame-Deletion/034_Del_063_096_Customer Dealing(E).mp4,Frame-Deletion,deletion,10.23,25.024,1280x720,FMP4,mp4,256,Customer Dealing(E),63,96,csv,verified_exact
+Frame-Deletion/034_Del_078_111_Traffic.mov,Frame-Deletion,deletion,6.16,25.0,1920x1080,FMP4,mov,154,Traffic,78,111,csv,verified_exact
+Frame-Deletion/034_Del_089_122_Standing Person.avi,Frame-Deletion,deletion,6.2,29.998,1280x720,FMP4,avi,186,Standing Person,89,122,csv,verified_exact
+Frame-Deletion/034_Del_091_124_Picture.avi,Frame-Deletion,deletion,7.396,30.017,1280x720,FMP4,avi,222,Picture,91,124,csv,verified_exact
+Frame-Deletion/034_Del_130_163_Door Opening(N).mp4,Frame-Deletion,deletion,8.592,25.022,640x360,FMP4,mp4,215,Door Opening(N),130,163,csv,verified_exact
+Frame-Deletion/035_Del_074_108_CCTV Bikes in Fog.mp4,Frame-Deletion,deletion,7.056,14.88,1280x720,FMP4,mp4,105,CCTV Bikes in Fog,74,108,csv,verified_exact
+Frame-Deletion/036_Del_035_070_Shop Banners.mp4,Frame-Deletion,deletion,5.011,13.571,1280x720,FMP4,mp4,68,Shop Banners,35,70,csv,verified_exact
+Frame-Deletion/037_Del_172_208_Flying Birds.mp4,Frame-Deletion,deletion,7.088,29.768,1280x720,FMP4,mp4,211,Flying Birds,172,208,csv,verified_exact
+Frame-Deletion/038_Del_011_048_Slides.mp4,Frame-Deletion,deletion,5.881,29.755,1280x720,FMP4,mp4,175,Slides,11,48,csv,verified_exact
+Frame-Deletion/038_Del_070_107_Street View(N).mp4,Frame-Deletion,deletion,5.891,29.535,1920x1080,FMP4,mp4,174,Street View(N),70,107,csv,verified_exact
+Frame-Deletion/038_Del_080_117_Canal View.mp4,Frame-Deletion,deletion,5.993,29.532,1920x1080,FMP4,mp4,177,Canal View,80,117,csv,verified_exact
+Frame-Deletion/039_Del_008_046_Children.mp4,Frame-Deletion,deletion,5.289,16.26,640x480,FMP4,mp4,86,Children,8,46,csv,verified_exact
+Frame-Deletion/039_Del_046_084_Traffic.mov,Frame-Deletion,deletion,5.96,25.0,1920x1080,FMP4,mov,149,Traffic,46,84,csv,verified_exact
+Frame-Deletion/039_Del_056_094_Oil Tanker.mov,Frame-Deletion,deletion,7.2,25.0,1920x1080,FMP4,mov,180,Oil Tanker,56,94,csv,verified_exact
+Frame-Deletion/039_Del_061_099_Calling Person(M).mp4,Frame-Deletion,deletion,6.274,25.025,1280x720,FMP4,mp4,157,Calling Person(M),61,99,csv,verified_exact
+Frame-Deletion/039_Del_064_102_White Car.mov,Frame-Deletion,deletion,8.72,25.0,1920x1080,FMP4,mov,218,White Car,64,102,csv,verified_exact
+Frame-Deletion/039_Del_071_109_Door Opening(N).mp4,Frame-Deletion,deletion,8.393,25.022,640x360,FMP4,mp4,210,Door Opening(N),71,109,csv,verified_exact
+Frame-Deletion/039_Del_130_168_Standing Person.avi,Frame-Deletion,deletion,6.034,29.998,1280x720,FMP4,avi,181,Standing Person,130,168,csv,verified_exact
+Frame-Deletion/039_Del_148_186_Picture.avi,Frame-Deletion,deletion,7.229,30.017,1280x720,FMP4,avi,217,Picture,148,186,csv,verified_exact
+Frame-Deletion/040_Del_046_085_Water 01.mp4,Frame-Deletion,deletion,9.367,30.0,1080x1920,FMP4,mp4,281,Water 01,46,85,csv,verified_exact
+Frame-Deletion/040_Del_072_111_CCTV Bikes in Fog.mp4,Frame-Deletion,deletion,6.72,14.88,1280x720,FMP4,mp4,100,CCTV Bikes in Fog,72,111,csv,verified_exact
+Frame-Deletion/040_Del_076_115_Passing man 02.mp4,Frame-Deletion,deletion,7.533,30.0,1920x1080,FMP4,mp4,226,Passing man 02,76,115,csv,verified_exact
+Frame-Deletion/040_Del_091_130_CCTV Blue Bus.mp4,Frame-Deletion,deletion,5.667,30.0,1920x1080,FMP4,mp4,170,CCTV Blue Bus,91,130,csv,verified_exact
+Frame-Deletion/040_Del_121_160_Signal 04.mp4,Frame-Deletion,deletion,12.0,30.0,1920x1080,FMP4,mp4,360,Signal 04,121,160,csv,verified_exact
+Frame-Deletion/040_Del_167_206_Waterfall 03.mp4,Frame-Deletion,deletion,28.667,30.0,1920x1080,FMP4,mp4,860,Waterfall 03,167,206,csv,verified_exact
+Frame-Deletion/040_Del_226_265_RedBuilding 03.mp4,Frame-Deletion,deletion,11.567,30.0,1920x1080,FMP4,mp4,347,RedBuilding 03,226,265,csv,verified_exact
+Frame-Deletion/040_Del_231_270_RedBuilding 03.mp4,Frame-Deletion,deletion,11.567,30.0,1920x1080,FMP4,mp4,347,RedBuilding 03,231,270,csv,verified_exact
+Frame-Deletion/040_Del_241_280_Train Track 01.mp4,Frame-Deletion,deletion,18.667,30.0,1920x1080,FMP4,mp4,560,Train Track 01,241,280,csv,verified_exact
+Frame-Deletion/042_Del_093_134_Moving Vehicle (E).mp4,Frame-Deletion,deletion,8.566,29.534,1920x1080,FMP4,mp4,253,Moving Vehicle (E),93,134,csv,verified_exact
+Frame-Deletion/043_Del_006_048_CCTV Customer Footage(E).mp4,Frame-Deletion,deletion,3.845,14.826,1280x720,FMP4,mp4,57,CCTV Customer Footage(E),6,48,csv,verified_exact
+Frame-Deletion/043_Del_016_058_CCTV Street Footage(N).mp4,Frame-Deletion,deletion,4.849,14.848,1280x720,FMP4,mp4,72,CCTV Street Footage(N),16,58,csv,verified_exact
+Frame-Deletion/043_Del_035_077_Canal View.mp4,Frame-Deletion,deletion,5.824,29.532,1920x1080,FMP4,mp4,172,Canal View,35,77,csv,verified_exact
+Frame-Deletion/043_Del_037_079_Street View(N).mp4,Frame-Deletion,deletion,5.722,29.535,1920x1080,FMP4,mp4,169,Street View(N),37,79,csv,verified_exact
+Frame-Deletion/043_Del_048_090_Shop Banners.mp4,Frame-Deletion,deletion,4.642,13.571,1280x720,FMP4,mp4,63,Shop Banners,48,90,csv,verified_exact
+Frame-Deletion/043_Del_058_100_Flying Birds.mp4,Frame-Deletion,deletion,6.92,29.768,1280x720,FMP4,mp4,206,Flying Birds,58,100,csv,verified_exact
+Frame-Deletion/043_Del_090_132_Slides.mp4,Frame-Deletion,deletion,5.713,29.755,1280x720,FMP4,mp4,170,Slides,90,132,csv,verified_exact
+Frame-Deletion/044_Del_012_055_Shop Banners.mp4,Frame-Deletion,deletion,4.053,13.571,1280x720,FMP4,mp4,55,Shop Banners,12,55,csv,verified_exact
+Frame-Deletion/044_Del_041_084_Customer Dealing(E).mp4,Frame-Deletion,deletion,9.831,25.024,1280x720,FMP4,mp4,246,Customer Dealing(E),41,84,csv,verified_exact
+Frame-Deletion/044_Del_052_095_Standing Person.avi,Frame-Deletion,deletion,5.867,29.998,1280x720,FMP4,avi,176,Standing Person,52,95,csv,verified_exact
+Frame-Deletion/044_Del_081_124_White Car.mov,Frame-Deletion,deletion,8.52,25.0,1920x1080,FMP4,mov,213,White Car,81,124,csv,verified_exact
+Frame-Deletion/044_Del_126_169_Office View.mp4,Frame-Deletion,deletion,6.289,25.124,640x480,FMP4,mp4,158,Office View,126,169,csv,verified_exact
+Frame-Deletion/044_Del_138_181_Door Opening(N).mp4,Frame-Deletion,deletion,8.193,25.022,640x360,FMP4,mp4,205,Door Opening(N),138,181,csv,verified_exact
+Frame-Deletion/045_Del_081_125_CCTV Bikes in Fog.mp4,Frame-Deletion,deletion,6.384,14.88,1280x720,FMP4,mp4,95,CCTV Bikes in Fog,81,125,csv,verified_exact
+Frame-Deletion/048_Del_035_082_CCTV Bikes in Fog.mp4,Frame-Deletion,deletion,7.056,14.88,1280x720,FMP4,mp4,105,CCTV Bikes in Fog,35,82,csv,verified_exact
+Frame-Deletion/048_Del_046_093_Slides.mp4,Frame-Deletion,deletion,5.545,29.755,1280x720,FMP4,mp4,165,Slides,46,93,csv,verified_exact
+Frame-Deletion/048_Del_073_120_Canal View.mp4,Frame-Deletion,deletion,5.655,29.532,1920x1080,FMP4,mp4,167,Canal View,73,120,csv,verified_exact
+Frame-Deletion/048_Del_082_129_Street View(N).mp4,Frame-Deletion,deletion,5.553,29.535,1920x1080,FMP4,mp4,164,Street View(N),82,129,csv,verified_exact
+Frame-Deletion/049_Del_039_087_Traffic.mov,Frame-Deletion,deletion,5.56,25.0,1920x1080,FMP4,mov,139,Traffic,39,87,csv,verified_exact
+Frame-Deletion/049_Del_069_117_Door Opening(N).mp4,Frame-Deletion,deletion,7.993,25.022,640x360,FMP4,mp4,200,Door Opening(N),69,117,csv,verified_exact
+Frame-Deletion/049_Del_069_117_Oil Tanker.mov,Frame-Deletion,deletion,6.8,25.0,1920x1080,FMP4,mov,170,Oil Tanker,69,117,csv,verified_exact
+Frame-Deletion/049_Del_071_119_Office View.mp4,Frame-Deletion,deletion,6.09,25.124,640x480,FMP4,mp4,153,Office View,71,119,csv,verified_exact
+Frame-Deletion/049_Del_096_144_Calling Person(M).mp4,Frame-Deletion,deletion,5.874,25.025,1280x720,FMP4,mp4,147,Calling Person(M),96,144,csv,verified_exact
+Frame-Deletion/049_Del_121_169_Standing Person.avi,Frame-Deletion,deletion,5.6,29.998,1280x720,FMP4,avi,168,Standing Person,121,169,csv,verified_exact
+Frame-Deletion/049_Del_131_179_Picture.avi,Frame-Deletion,deletion,6.896,30.017,1280x720,FMP4,avi,207,Picture,131,179,csv,verified_exact
+Frame-Deletion/049_Del_151_199_White Car.mov,Frame-Deletion,deletion,8.32,25.0,1920x1080,FMP4,mov,208,White Car,151,199,csv,verified_exact
+Frame-Deletion/050_Del_006_055_Professor Hands 02.mp4,Frame-Deletion,deletion,14.767,30.0,1080x1920,FMP4,mp4,443,Professor Hands 02,6,55,csv,verified_exact
+Frame-Deletion/050_Del_019_068_Shop Banners.mp4,Frame-Deletion,deletion,3.979,13.571,1280x720,FMP4,mp4,54,Shop Banners,19,68,csv,verified_exact
+Frame-Deletion/050_Del_106_155_Professor Hands 01.mp4,Frame-Deletion,deletion,21.667,30.0,1080x1920,FMP4,mp4,650,Professor Hands 01,106,155,csv,verified_exact
+Frame-Deletion/050_Del_111_160_Oil Tanker.mov,Frame-Deletion,deletion,7.0,25.0,1920x1080,FMP4,mov,175,Oil Tanker,111,160,csv,verified_exact
+Frame-Deletion/050_Del_111_160_Queen Street 01.mp4,Frame-Deletion,deletion,12.333,30.0,1920x1080,FMP4,mp4,370,Queen Street 01,111,160,csv,verified_exact
+Frame-Deletion/050_Del_131_180_Traffic 01.mp4,Frame-Deletion,deletion,5.733,30.0,1920x1080,FMP4,mp4,172,Traffic 01,131,180,csv,verified_exact
+Frame-Deletion/050_Del_146_195_Laces_knot.mp4,Frame-Deletion,deletion,17.3,30.0,1920x1080,FMP4,mp4,519,Laces_knot,146,195,csv,verified_exact
+Frame-Deletion/050_Del_181_230_CCTV RoadTurn02.mp4,Frame-Deletion,deletion,27.667,30.0,1920x1080,FMP4,mp4,830,CCTV RoadTurn02,181,230,csv,verified_exact
+Frame-Deletion/050_Del_211_260_CCTV RoadTurn 02.mp4,Frame-Deletion,deletion,27.667,30.0,1920x1080,FMP4,mp4,830,CCTV RoadTurn 02,211,260,csv,verified_exact
+Frame-Deletion/050_Del_266_315_Man_Crossing.mp4,Frame-Deletion,deletion,20.333,30.0,1920x1080,FMP4,mp4,610,Man_Crossing,266,315,csv,verified_exact
+Frame-Deletion/050_Del_331_380_Aqarium01.mp4,Frame-Deletion,deletion,18.333,30.0,1920x1080,FMP4,mp4,550,Aqarium01,331,380,csv,verified_exact
+Frame-Deletion/050_Del_336_385_UTurn 02.mp4,Frame-Deletion,deletion,15.333,30.0,1920x1080,FMP4,mp4,460,UTurn 02,336,385,csv,verified_exact
+Frame-Deletion/053_Del_057_109_Children.mp4,Frame-Deletion,deletion,4.736,16.26,640x480,FMP4,mp4,77,Children,57,109,csv,verified_exact
+Frame-Deletion/060_Del_041_100_Moving Fish 02.mp4,Frame-Deletion,deletion,5.033,30.0,1920x1080,FMP4,mp4,151,Moving Fish 02,41,100,csv,verified_exact
+Frame-Deletion/060_Del_051_110_Lake View 01.mp4,Frame-Deletion,deletion,18.0,30.0,1920x1080,FMP4,mp4,540,Lake View 01,51,110,csv,verified_exact
+Frame-Deletion/060_Del_101_160_Passing man 02.mp4,Frame-Deletion,deletion,6.867,30.0,1920x1080,FMP4,mp4,206,Passing man 02,101,160,csv,verified_exact
+Frame-Deletion/060_Del_101_160_Queen Street 01.mp4,Frame-Deletion,deletion,12.0,30.0,1920x1080,FMP4,mp4,360,Queen Street 01,101,160,csv,verified_exact
+Frame-Deletion/060_Del_121_180_Laces_knot.mp4,Frame-Deletion,deletion,16.967,30.0,1920x1080,FMP4,mp4,509,Laces_knot,121,180,csv,verified_exact
+Frame-Deletion/060_Del_151_210_Queen Street 02.mp4,Frame-Deletion,deletion,8.2,30.0,1920x1080,FMP4,mp4,246,Queen Street 02,151,210,csv,verified_exact
+Frame-Deletion/070_Del_036_105_Signal 01.mp4,Frame-Deletion,deletion,10.067,30.0,1920x1080,FMP4,mp4,302,Signal 01,36,105,csv,verified_exact
+Frame-Deletion/070_Del_051_120_Water 02.mp4,Frame-Deletion,deletion,9.333,30.0,1080x1920,FMP4,mp4,280,Water 02,51,120,csv,verified_exact
+Frame-Deletion/070_Del_071_140_CCTV Blue Bus.mp4,Frame-Deletion,deletion,4.667,30.0,1920x1080,FMP4,mp4,140,CCTV Blue Bus,71,140,csv,verified_exact
+Frame-Deletion/070_Del_071_140_Queen Street 02.mp4,Frame-Deletion,deletion,7.867,30.0,1920x1080,FMP4,mp4,236,Queen Street 02,71,140,csv,verified_exact
+Frame-Deletion/070_Del_231_300_RedBuilding 03.mp4,Frame-Deletion,deletion,10.567,30.0,1920x1080,FMP4,mp4,317,RedBuilding 03,231,300,csv,verified_exact
+Frame-Deletion/070_Del_265_334_Man_Crossing.mp4,Frame-Deletion,deletion,19.667,30.0,1920x1080,FMP4,mp4,590,Man_Crossing,265,334,csv,verified_exact
+Frame-Deletion/070_Del_366_435_Street Night View 02.mp4,Frame-Deletion,deletion,25.667,30.0,1920x1080,FMP4,mp4,770,Street Night View 02,366,435,csv,verified_exact
+Frame-Deletion/076_Del_379_454_Pegions 01.mp4,Frame-Deletion,deletion,14.967,30.0,1920x1080,FMP4,mp4,449,Pegions 01,379,454,csv,verified_exact
+Frame-Deletion/080_Del_051_130_Passing man 02.mp4,Frame-Deletion,deletion,6.2,30.0,1920x1080,FMP4,mp4,186,Passing man 02,51,130,csv,verified_exact
+Frame-Deletion/080_Del_051_130_Swings 03.mp4,Frame-Deletion,deletion,26.833,30.0,1920x1080,FMP4,mp4,805,Swings 03,51,130,csv,verified_exact
+Frame-Deletion/080_Del_071_150_Moving Fish 02.mp4,Frame-Deletion,deletion,4.367,30.0,1920x1080,FMP4,mp4,131,Moving Fish 02,71,150,csv,verified_exact
+Frame-Deletion/080_Del_101_180_Lake Side 03.mp4,Frame-Deletion,deletion,12.0,30.0,1920x1080,FMP4,mp4,360,Lake Side 03,101,180,csv,verified_exact
+Frame-Deletion/080_Del_121_200_Passing man 01.mp4,Frame-Deletion,deletion,7.367,30.0,1920x1080,FMP4,mp4,221,Passing man 01,121,200,csv,verified_exact
+Frame-Deletion/080_Del_151_230_Laces_knot.mp4,Frame-Deletion,deletion,16.3,30.0,1920x1080,FMP4,mp4,489,Laces_knot,151,230,csv,verified_exact
+Frame-Deletion/080_Del_166_245_Highway 03.mp4,Frame-Deletion,deletion,21.333,30.0,1920x1080,FMP4,mp4,640,Highway 03,166,245,csv,verified_exact
+Frame-Deletion/080_Del_186_265_Signal 03.mp4,Frame-Deletion,deletion,7.733,30.0,1920x1080,FMP4,mp4,232,Signal 03,186,265,csv,verified_exact
+Frame-Deletion/080_Del_231_310_Man_Crossing.mp4,Frame-Deletion,deletion,19.333,30.0,1920x1080,FMP4,mp4,580,Man_Crossing,231,310,csv,verified_exact
+Frame-Deletion/080_Del_301_380_Aquarium02.mp4,Frame-Deletion,deletion,11.333,30.0,1920x1080,FMP4,mp4,340,Aquarium02,301,380,csv,verified_exact
+Frame-Deletion/080_Del_311_390_Signal 04.mp4,Frame-Deletion,deletion,10.667,30.0,1920x1080,FMP4,mp4,320,Signal 04,311,390,csv,verified_exact
+Frame-Deletion/080_Del_361_440_Street Night View 02.mp4,Frame-Deletion,deletion,25.333,30.0,1920x1080,FMP4,mp4,760,Street Night View 02,361,440,csv,verified_exact
+Frame-Deletion/090_Del_031_120_Swings 03.mp4,Frame-Deletion,deletion,26.5,30.0,1920x1080,FMP4,mp4,795,Swings 03,31,120,csv,verified_exact
+Frame-Deletion/090_Del_101_190_CCTV Red Car 02.mp4,Frame-Deletion,deletion,8.0,30.0,1920x1080,FMP4,mp4,240,CCTV Red Car 02,101,190,csv,verified_exact
+Frame-Deletion/090_Del_141_230_Laces_knot.mp4,Frame-Deletion,deletion,15.967,30.0,1920x1080,FMP4,mp4,479,Laces_knot,141,230,csv,verified_exact
+Frame-Deletion/090_Del_251_340_Man_Crossing.mp4,Frame-Deletion,deletion,19.0,30.0,1920x1080,FMP4,mp4,570,Man_Crossing,251,340,csv,verified_exact
+Frame-Deletion/100_Del_076_175_Street view 04.mp4,Frame-Deletion,deletion,18.667,30.0,1920x1080,FMP4,mp4,560,Street view 04,76,175,csv,verified_exact
+Frame-Deletion/100_Del_081_180_Passing man 01.mp4,Frame-Deletion,deletion,6.7,30.0,1920x1080,FMP4,mp4,201,Passing man 01,81,180,csv,verified_exact
+Frame-Deletion/100_Del_086_185_Signal 03.mp4,Frame-Deletion,deletion,7.067,30.0,1920x1080,FMP4,mp4,212,Signal 03,86,185,csv,verified_exact
+Frame-Deletion/100_Del_091_190_Moving Fish 02.mp4,Frame-Deletion,deletion,3.7,30.0,1920x1080,FMP4,mp4,111,Moving Fish 02,91,190,csv,verified_exact
+Frame-Deletion/100_Del_096_195_Passing man 02.mp4,Frame-Deletion,deletion,5.533,30.0,1920x1080,FMP4,mp4,166,Passing man 02,96,195,csv,verified_exact
+Frame-Deletion/100_Del_161_260_Lake Side 03.mp4,Frame-Deletion,deletion,11.333,30.0,1920x1080,FMP4,mp4,340,Lake Side 03,161,260,csv,verified_exact
+Frame-Deletion/100_Del_171_270_Lake View 01.mp4,Frame-Deletion,deletion,16.667,30.0,1920x1080,FMP4,mp4,500,Lake View 01,171,270,csv,verified_exact
+Frame-Deletion/100_Del_176_275_Signal 04.mp4,Frame-Deletion,deletion,10.0,30.0,1920x1080,FMP4,mp4,300,Signal 04,176,275,csv,verified_exact
+Frame-Deletion/100_Del_271_370_Laces_knot.mp4,Frame-Deletion,deletion,15.633,30.0,1920x1080,FMP4,mp4,469,Laces_knot,271,370,csv,verified_exact
+Frame-Deletion/100_Del_331_430_Train Track 01.mp4,Frame-Deletion,deletion,16.667,30.0,1920x1080,FMP4,mp4,500,Train Track 01,331,430,csv,verified_exact
+Frame-Deletion/110_Del_051_160_Aqarium01.mp4,Frame-Deletion,deletion,16.333,30.0,1920x1080,FMP4,mp4,490,Aqarium01,51,160,csv,verified_exact
+Frame-Deletion/110_Del_071_180_Train Track 02.mp4,Frame-Deletion,deletion,30.333,30.0,1920x1080,FMP4,mp4,910,Train Track 02,71,180,csv,verified_exact
+Frame-Deletion/110_Del_101_210_Moving Fish 01.mp4,Frame-Deletion,deletion,19.667,30.0,1920x1080,FMP4,mp4,590,Moving Fish 01,101,210,csv,verified_exact
+Frame-Deletion/110_Del_151_260_Laces_knot.mp4,Frame-Deletion,deletion,15.3,30.0,1920x1080,FMP4,mp4,459,Laces_knot,151,260,csv,verified_exact
+Frame-Deletion/110_Del_171_280_Train Track 01.mp4,Frame-Deletion,deletion,16.333,30.0,1920x1080,FMP4,mp4,490,Train Track 01,171,280,csv,verified_exact
+Frame-Deletion/110_Del_251_360_Aquarium02.mp4,Frame-Deletion,deletion,10.333,30.0,1920x1080,FMP4,mp4,310,Aquarium02,251,360,csv,verified_exact
+Frame-Deletion/120_Del_106_225_Passing man 02.mp4,Frame-Deletion,deletion,4.867,30.0,1920x1080,FMP4,mp4,146,Passing man 02,106,225,csv,verified_exact
+Frame-Deletion/120_Del_131_250_Pegions 02.mp4,Frame-Deletion,deletion,11.0,30.0,1920x1080,FMP4,mp4,330,Pegions 02,131,250,csv,verified_exact
+Frame-Deletion/120_Del_151_270_CCTV Red Car 02.mp4,Frame-Deletion,deletion,7.0,30.0,1920x1080,FMP4,mp4,210,CCTV Red Car 02,151,270,csv,verified_exact
+Frame-Deletion/120_Del_191_310_Laces_knot.mp4,Frame-Deletion,deletion,14.967,30.0,1920x1080,FMP4,mp4,449,Laces_knot,191,310,csv,verified_exact
+Frame-Deletion/120_Del_211_330_Lake Side 03.mp4,Frame-Deletion,deletion,10.667,30.0,1920x1080,FMP4,mp4,320,Lake Side 03,211,330,csv,verified_exact
+Frame-Deletion/130_Del_061_190_Lake View 01.mp4,Frame-Deletion,deletion,15.667,30.0,1920x1080,FMP4,mp4,470,Lake View 01,61,190,csv,verified_exact
+Frame-Deletion/130_Del_081_210_Signal 05.mp4,Frame-Deletion,deletion,9.833,30.0,1920x1080,FMP4,mp4,295,Signal 05,81,210,csv,verified_exact
+Frame-Deletion/130_Del_081_210_Train Track 02.mp4,Frame-Deletion,deletion,29.667,30.0,1920x1080,FMP4,mp4,890,Train Track 02,81,210,csv,verified_exact
+Frame-Deletion/130_Del_101_230_Aqarium01.mp4,Frame-Deletion,deletion,15.667,30.0,1920x1080,FMP4,mp4,470,Aqarium01,101,230,csv,verified_exact
+Frame-Deletion/130_Del_201_330_Signal 05.mp4,Frame-Deletion,deletion,9.833,30.0,1920x1080,FMP4,mp4,295,Signal 05,201,330,csv,verified_exact
+Frame-Deletion/130_Del_221_350_Signal 04.mp4,Frame-Deletion,deletion,9.0,30.0,1920x1080,FMP4,mp4,270,Signal 04,221,350,csv,verified_exact
+Frame-Deletion/130_Del_231_360_Park 02.mp4,Frame-Deletion,deletion,16.667,30.0,1920x1080,FMP4,mp4,500,Park 02,231,360,csv,verified_exact
+Frame-Deletion/140_Del_023_162_Professor Hands 01.mp4,Frame-Deletion,deletion,18.667,30.0,1080x1920,FMP4,mp4,560,Professor Hands 01,23,162,csv,verified_exact
+Frame-Deletion/140_Del_112_251_Passing man 02.mp4,Frame-Deletion,deletion,4.2,30.0,1920x1080,FMP4,mp4,126,Passing man 02,112,251,csv,verified_exact
+Frame-Deletion/140_Del_141_280_Signal 05.mp4,Frame-Deletion,deletion,9.5,30.0,1920x1080,FMP4,mp4,285,Signal 05,141,280,csv,verified_exact
+Frame-Deletion/140_Del_201_340_Laces_knot.mp4,Frame-Deletion,deletion,14.3,30.0,1920x1080,FMP4,mp4,429,Laces_knot,201,340,csv,verified_exact
+Frame-Deletion/140_Del_211_350_Aquarium02.mp4,Frame-Deletion,deletion,9.333,30.0,1920x1080,FMP4,mp4,280,Aquarium02,211,350,csv,verified_exact
+Frame-Deletion/140_Del_296_435_Street view 04.mp4,Frame-Deletion,deletion,17.333,30.0,1920x1080,FMP4,mp4,520,Street view 04,296,435,csv,verified_exact
+Frame-Deletion/140_Del_351_490_Turn 01.mp4,Frame-Deletion,deletion,21.133,30.0,1920x1080,FMP4,mp4,634,Turn 01,351,490,csv,verified_exact
+Frame-Deletion/150_Del_051_200_Waterfall 03.mp4,Frame-Deletion,deletion,25.0,30.0,1920x1080,FMP4,mp4,750,Waterfall 03,51,200,csv,verified_exact
+Frame-Deletion/150_Del_087_236_Signal 04.mp4,Frame-Deletion,deletion,8.333,30.0,1920x1080,FMP4,mp4,250,Signal 04,87,236,csv,verified_exact
+Frame-Deletion/150_Del_221_370_Aqarium01.mp4,Frame-Deletion,deletion,15.0,30.0,1920x1080,FMP4,mp4,450,Aqarium01,221,370,csv,verified_exact
+Frame-Deletion/150_Del_251_400_Lake View 01.mp4,Frame-Deletion,deletion,15.0,30.0,1920x1080,FMP4,mp4,450,Lake View 01,251,400,csv,verified_exact
+Frame-Deletion/160_Del_031_190_Professor Hands 02.mp4,Frame-Deletion,deletion,11.033,30.0,1080x1920,FMP4,mp4,331,Professor Hands 02,31,190,csv,verified_exact
+Frame-Deletion/160_Del_086_245_Passing man 02.mp4,Frame-Deletion,deletion,3.533,30.0,1920x1080,FMP4,mp4,106,Passing man 02,86,245,csv,verified_exact
+Frame-Deletion/160_Del_432_591_Street Night View 01.mp4,Frame-Deletion,deletion,19.667,30.0,1920x1080,FMP4,mp4,590,Street Night View 01,432,591,csv,verified_exact
+Frame-Deletion/170_Del_051_220_Passing man 02.mp4,Frame-Deletion,deletion,3.2,30.0,1920x1080,FMP4,mp4,96,Passing man 02,51,220,csv,verified_exact
+Frame-Deletion/170_Del_071_240_Highway 03.mp4,Frame-Deletion,deletion,18.333,30.0,1920x1080,FMP4,mp4,550,Highway 03,71,240,csv,verified_exact
+Frame-Deletion/170_Del_131_300_Park 03.mp4,Frame-Deletion,deletion,12.333,30.0,1920x1080,FMP4,mp4,370,Park 03,131,300,csv,verified_exact
+Frame-Deletion/170_Del_161_330_Laces_knot.mp4,Frame-Deletion,deletion,13.3,30.0,1920x1080,FMP4,mp4,399,Laces_knot,161,330,csv,verified_exact
+Frame-Deletion/170_Del_201_370_Park 02.mp4,Frame-Deletion,deletion,15.333,30.0,1920x1080,FMP4,mp4,460,Park 02,201,370,csv,verified_exact
+Frame-Deletion/170_Del_211_380_Moving Fish 01.mp4,Frame-Deletion,deletion,17.667,30.0,1920x1080,FMP4,mp4,530,Moving Fish 01,211,380,csv,verified_exact
+Frame-Deletion/180_Del_041_220_Passing man 02.mp4,Frame-Deletion,deletion,2.867,30.0,1920x1080,FMP4,mp4,86,Passing man 02,41,220,csv,verified_exact
+Frame-Deletion/180_Del_141_320_Pegions 02.mp4,Frame-Deletion,deletion,9.0,30.0,1920x1080,FMP4,mp4,270,Pegions 02,141,320,csv,verified_exact
+Frame-Deletion/180_Del_171_350_Aquarium02.mp4,Frame-Deletion,deletion,8.0,30.0,1920x1080,FMP4,mp4,240,Aquarium02,171,350,csv,verified_exact
+Frame-Deletion/180_Del_191_370_Lake View 01.mp4,Frame-Deletion,deletion,14.0,30.0,1920x1080,FMP4,mp4,420,Lake View 01,191,370,csv,verified_exact
+Frame-Deletion/180_Del_351_530_Aqarium01.mp4,Frame-Deletion,deletion,14.0,30.0,1920x1080,FMP4,mp4,420,Aqarium01,351,530,csv,verified_exact
+Frame-Deletion/180_Del_413_592_Street Night View 01.mp4,Frame-Deletion,deletion,19.0,30.0,1920x1080,FMP4,mp4,570,Street Night View 01,413,592,csv,verified_exact
+Frame-Deletion/190_Del_141_330_Train Track 03.mp4,Frame-Deletion,deletion,11.667,30.0,1920x1080,FMP4,mp4,350,Train Track 03,141,330,csv,verified_exact
+Frame-Deletion/190_Del_198_387_Turn 03.mp4,Frame-Deletion,deletion,13.0,30.0,1920x1080,FMP4,mp4,390,Turn 03,198,387,csv,verified_exact
+Frame-Deletion/200_Del_031_230_Professor Hands 01.mp4,Frame-Deletion,deletion,16.667,30.0,1080x1920,FMP4,mp4,500,Professor Hands 01,31,230,csv,verified_exact
+Frame-Deletion/200_Del_038_237_Street view 01.mp4,Frame-Deletion,deletion,20.333,30.0,1920x1080,FMP4,mp4,610,Street view 01,38,237,csv,verified_exact
+Frame-Deletion/200_Del_041_240_Professor Hands 02.mp4,Frame-Deletion,deletion,9.7,30.0,1080x1920,FMP4,mp4,291,Professor Hands 02,41,240,csv,verified_exact
+Frame-Deletion/200_Del_211_410_Waterfall 03.mp4,Frame-Deletion,deletion,23.333,30.0,1920x1080,FMP4,mp4,700,Waterfall 03,211,410,csv,verified_exact
+Frame-Deletion/210_Del_081_290_RedBuilding 02.mp4,Frame-Deletion,deletion,7.0,30.0,1920x1080,FMP4,mp4,210,RedBuilding 02,81,290,csv,verified_exact
+Frame-Deletion/210_Del_091_300_Aquarium02.mp4,Frame-Deletion,deletion,7.0,30.0,1920x1080,FMP4,mp4,210,Aquarium02,91,300,csv,verified_exact
+Frame-Deletion/210_Del_211_420_Park 03.mp4,Frame-Deletion,deletion,11.0,30.0,1920x1080,FMP4,mp4,330,Park 03,211,420,csv,verified_exact
+Frame-Deletion/220_Del_081_300_RedBuilding 02.mp4,Frame-Deletion,deletion,6.667,30.0,1920x1080,FMP4,mp4,200,RedBuilding 02,81,300,csv,verified_exact
+Frame-Deletion/220_Del_164_383_Highway 03.mp4,Frame-Deletion,deletion,16.667,30.0,1920x1080,FMP4,mp4,500,Highway 03,164,383,csv,verified_exact
+Frame-Deletion/220_Del_261_480_Aqarium01.mp4,Frame-Deletion,deletion,12.667,30.0,1920x1080,FMP4,mp4,380,Aqarium01,261,480,csv,verified_exact
+Frame-Deletion/220_Del_301_520_Moving Fish 01.mp4,Frame-Deletion,deletion,16.0,30.0,1920x1080,FMP4,mp4,480,Moving Fish 01,301,520,csv,verified_exact
+Frame-Deletion/225_Del_101_325_Turn 02.mp4,Frame-Deletion,deletion,9.5,30.0,1920x1080,FMP4,mp4,285,Turn 02,101,325,csv,verified_exact
+Frame-Deletion/240_Del_131_370_Train Track 03.mp4,Frame-Deletion,deletion,10.0,30.0,1920x1080,FMP4,mp4,300,Train Track 03,131,370,csv,verified_exact
+Frame-Deletion/310_Del_351_660_Moving Fish 01.mp4,Frame-Deletion,deletion,13.0,30.0,1920x1080,FMP4,mp4,390,Moving Fish 01,351,660,csv,verified_exact
+Frame-Deletion/370_Del_601_970_Lake View 03.mp4,Frame-Deletion,deletion,31.167,30.0,1920x1080,FMP4,mp4,935,Lake View 03,601,970,csv,verified_exact
+Frame-Deletion/400_Del_651_1050_Lake View 03.mp4,Frame-Deletion,deletion,30.167,30.0,1920x1080,FMP4,mp4,905,Lake View 03,651,1050,csv,verified_exact
+Frame-Deletion/410_Del_336_745_RedBuilding 01.mp4,Frame-Deletion,deletion,12.333,30.0,1920x1080,FMP4,mp4,370,RedBuilding 01,336,745,csv,verified_exact
+Frame-Duplication/010_Dup_061_070_CCTV Customer Footage(E).mp4,Frame-Duplication,duplication,7.622,14.826,1280x720,FMP4,mp4,113,CCTV Customer Footage(E),61,70,csv,verified_exact
+Frame-Duplication/010_Dup_062_071_Shop Banners.mp4,Frame-Duplication,duplication,8.032,13.571,1280x720,FMP4,mp4,109,Shop Banners,62,71,csv,verified_exact
+Frame-Duplication/010_Dup_064_073_CCTV Street Footage(N).mp4,Frame-Duplication,duplication,8.621,14.848,1280x720,FMP4,mp4,128,CCTV Street Footage(N),64,73,csv,verified_exact
+Frame-Duplication/010_Dup_065_074_CCTV Customer Shoes(M).mp4,Frame-Duplication,duplication,7.948,14.973,1280x720,FMP4,mp4,119,CCTV Customer Shoes(M),65,74,csv,verified_exact
+Frame-Duplication/010_Dup_076_085_Children.mp4,Frame-Duplication,duplication,8.118,16.26,640x480,FMP4,mp4,132,Children,76,85,csv,verified_exact
+Frame-Duplication/010_Dup_077_086_CCTV Bikes in Fog.mp4,Frame-Duplication,duplication,10.081,14.88,1280x720,FMP4,mp4,150,CCTV Bikes in Fog,77,86,csv,verified_exact
+Frame-Duplication/010_Dup_093_102_CCTV Moving Vehicles(M).mp4,Frame-Duplication,duplication,11.745,14.985,1280x720,FMP4,mp4,176,CCTV Moving Vehicles(M),93,102,csv,verified_exact
+Frame-Duplication/010_Dup_102_111_CCTV Moving Person(N).mp4,Frame-Duplication,duplication,8.829,14.951,1280x720,FMP4,mp4,132,CCTV Moving Person(N),102,111,csv,verified_exact
+Frame-Duplication/010_Dup_103_112_CCTV Bikes in Fog.mp4,Frame-Duplication,duplication,10.82,14.88,1280x720,FMP4,mp4,161,CCTV Bikes in Fog,103,112,csv,verified_exact
+Frame-Duplication/010_Dup_117_126_Door Opening(N).mp4,Frame-Duplication,duplication,10.391,25.022,640x360,FMP4,mp4,260,Door Opening(N),117,126,csv,verified_exact
+Frame-Duplication/010_Dup_141_150_Office View.mp4,Frame-Duplication,duplication,6.448,25.124,640x480,FMP4,mp4,162,Office View,141,150,csv,verified_exact
+Frame-Duplication/010_Dup_141_150_Oil Tanker.mov,Frame-Duplication,duplication,9.52,25.0,1920x1080,FMP4,mov,238,Oil Tanker,141,150,csv,verified_exact
+Frame-Duplication/010_Dup_144_153_Canal View.mp4,Frame-Duplication,duplication,7.72,29.532,1920x1080,FMP4,mp4,228,Canal View,144,153,csv,verified_exact
+Frame-Duplication/010_Dup_144_153_Street View(N).mp4,Frame-Duplication,duplication,7.618,29.535,1920x1080,FMP4,mp4,225,Street View(N),144,153,csv,verified_exact
+Frame-Duplication/010_Dup_146_155_Calling Person(M).mp4,Frame-Duplication,duplication,8.272,25.025,1280x720,FMP4,mp4,207,Calling Person(M),146,155,csv,verified_exact
+Frame-Duplication/010_Dup_151_160_Black Car.avi,Frame-Duplication,duplication,8.001,29.997,1280x720,FMP4,avi,240,Black Car,151,160,csv,verified_exact
+Frame-Duplication/010_Dup_151_160_Traffic.mov,Frame-Duplication,duplication,7.96,25.0,1920x1080,FMP4,mov,199,Traffic,151,160,csv,verified_exact
+Frame-Duplication/010_Dup_151_160_White Car.mov,Frame-Duplication,duplication,10.72,25.0,1920x1080,FMP4,mov,268,White Car,151,160,csv,verified_exact
+Frame-Duplication/010_Dup_153_162_Slides.mp4,Frame-Duplication,duplication,7.696,29.755,1280x720,FMP4,mp4,229,Slides,153,162,csv,verified_exact
+Frame-Duplication/010_Dup_179_188_Customer Dealing(E).mp4,Frame-Duplication,duplication,12.028,25.024,1280x720,FMP4,mp4,301,Customer Dealing(E),179,188,csv,verified_exact
+Frame-Duplication/010_Dup_183_192_Flying Birds.mp4,Frame-Duplication,duplication,8.768,29.768,1280x720,FMP4,mp4,261,Flying Birds,183,192,csv,verified_exact
+Frame-Duplication/010_Dup_191_200_Picture.avi,Frame-Duplication,duplication,8.895,30.017,1280x720,FMP4,avi,267,Picture,191,200,csv,verified_exact
+Frame-Duplication/010_Dup_194_203_Moving Vehicle(E).mp4,Frame-Duplication,duplication,10.463,29.534,1920x1080,FMP4,mp4,309,Moving Vehicle(E),194,203,csv,verified_exact
+Frame-Duplication/010_Dup_201_210_Standing Person.avi,Frame-Duplication,duplication,7.701,29.998,1280x720,FMP4,avi,231,Standing Person,201,210,csv,verified_exact
+Frame-Duplication/015_Dup_018_032_CCTV Customer Footage(E).mp4,Frame-Duplication,duplication,7.959,14.826,1280x720,FMP4,mp4,118,CCTV Customer Footage(E),18,32,csv,verified_exact
+Frame-Duplication/015_Dup_034_048_Flying Birds.mp4,Frame-Duplication,duplication,8.936,29.768,1280x720,FMP4,mp4,266,Flying Birds,34,48,csv,verified_exact
+Frame-Duplication/015_Dup_036_050_Street View(N).mp4,Frame-Duplication,duplication,7.787,29.535,1920x1080,FMP4,mp4,230,Street View(N),36,50,csv,verified_exact
+Frame-Duplication/015_Dup_059_073_White Car.mov,Frame-Duplication,duplication,10.92,25.0,1920x1080,FMP4,mov,273,White Car,59,73,csv,verified_exact
+Frame-Duplication/015_Dup_063_077_Customer Dealing(E).mp4,Frame-Duplication,duplication,12.228,25.024,1280x720,FMP4,mp4,306,Customer Dealing(E),63,77,csv,verified_exact
+Frame-Duplication/015_Dup_064_078_CCTV Customer Shoes(M).mp4,Frame-Duplication,duplication,8.282,14.973,1280x720,FMP4,mp4,124,CCTV Customer Shoes(M),64,78,csv,verified_exact
+Frame-Duplication/015_Dup_066_080_CCTV Street Footage(N).mp4,Frame-Duplication,duplication,8.957,14.848,1280x720,FMP4,mp4,133,CCTV Street Footage(N),66,80,csv,verified_exact
+Frame-Duplication/015_Dup_072_085_Shop Banners.mp4,Frame-Duplication,duplication,8.4,13.571,1280x720,FMP4,mp4,114,Shop Banners,72,85,csv,range_verified_count_rounded
+Frame-Duplication/015_Dup_073_087_CCTV Moving Person(N).mp4,Frame-Duplication,duplication,9.163,14.951,1280x720,FMP4,mp4,137,CCTV Moving Person(N),73,87,csv,verified_exact
+Frame-Duplication/015_Dup_075_089_CCTV Bikes in Fog.mp4,Frame-Duplication,duplication,11.156,14.88,1280x720,FMP4,mp4,166,CCTV Bikes in Fog,75,89,csv,verified_exact
+Frame-Duplication/015_Dup_077_091_CCTV Bikes in Fog.mp4,Frame-Duplication,duplication,10.417,14.88,1280x720,FMP4,mp4,155,CCTV Bikes in Fog,77,91,csv,verified_exact
+Frame-Duplication/015_Dup_079_092_Children.mp4,Frame-Duplication,duplication,8.426,16.26,640x480,FMP4,mp4,137,Children,79,92,csv,range_verified_count_rounded
+Frame-Duplication/015_Dup_099_113_CCTV Moving Vehicles(M).mp4,Frame-Duplication,duplication,12.079,14.985,1280x720,FMP4,mp4,181,CCTV Moving Vehicles(M),99,113,csv,verified_exact
+Frame-Duplication/015_Dup_119_133_Water Glass.mp4,Frame-Duplication,duplication,8.401,24.997,640x480,FMP4,mp4,210,Water Glass,119,133,csv,verified_exact
+Frame-Duplication/015_Dup_120_134_Office View.mp4,Frame-Duplication,duplication,8.677,25.124,640x480,FMP4,mp4,218,Office View,120,134,csv,verified_exact
+Frame-Duplication/015_Dup_121_135_Door Opening(N).mp4,Frame-Duplication,duplication,10.591,25.022,640x360,FMP4,mp4,265,Door Opening(N),121,135,csv,verified_exact
+Frame-Duplication/015_Dup_122_136_Oil Tanker.mov,Frame-Duplication,duplication,9.72,25.0,1920x1080,FMP4,mov,243,Oil Tanker,122,136,csv,verified_exact
+Frame-Duplication/015_Dup_129_143_Traffic.mov,Frame-Duplication,duplication,8.16,25.0,1920x1080,FMP4,mov,204,Traffic,129,143,csv,verified_exact
+Frame-Duplication/015_Dup_131_145_Calling Person(M).mp4,Frame-Duplication,duplication,8.472,25.025,1280x720,FMP4,mp4,212,Calling Person(M),131,145,csv,verified_exact
+Frame-Duplication/015_Dup_143_157_Black Car.avi,Frame-Duplication,duplication,8.167,29.997,1280x720,FMP4,avi,245,Black Car,143,157,csv,verified_exact
+Frame-Duplication/015_Dup_150_164_Slides.mp4,Frame-Duplication,duplication,7.864,29.755,1280x720,FMP4,mp4,234,Slides,150,164,csv,verified_exact
+Frame-Duplication/015_Dup_158_172_Canal View.mp4,Frame-Duplication,duplication,7.89,29.532,1920x1080,FMP4,mp4,233,Canal View,158,172,csv,verified_exact
+Frame-Duplication/015_Dup_171_185_Picture.avi,Frame-Duplication,duplication,9.062,30.017,1280x720,FMP4,avi,272,Picture,171,185,csv,verified_exact
+Frame-Duplication/015_Dup_171_185_Standing Person.avi,Frame-Duplication,duplication,7.867,29.998,1280x720,FMP4,avi,236,Standing Person,171,185,csv,verified_exact
+Frame-Duplication/015_Dup_210_224_Moving Vehicle(E).mp4,Frame-Duplication,duplication,10.632,29.534,1920x1080,FMP4,mp4,314,Moving Vehicle(E),210,224,csv,verified_exact
+Frame-Duplication/020_Dup_019_038_CCTV Moving Person(N).mp4,Frame-Duplication,duplication,8.361,14.951,1280x720,FMP4,mp4,125,CCTV Moving Person(N),19,38,csv,verified_exact
+Frame-Duplication/020_Dup_045_064106_126_CCTV Bikes in Fog.mp4,Frame-Duplication,duplication,10.753,14.88,1280x720,FMP4,mp4,160,CCTV Bikes in Fog,45,64,csv,verified_exact
+Frame-Duplication/020_Dup_051_070_CCTV Customer Footage(E).mp4,Frame-Duplication,duplication,8.296,14.826,1280x720,FMP4,mp4,123,CCTV Customer Footage(E),51,70,csv,verified_exact
+Frame-Duplication/020_Dup_077_096_CCTV Customer Shoes(M).mp4,Frame-Duplication,duplication,8.616,14.973,1280x720,FMP4,mp4,129,CCTV Customer Shoes(M),77,96,csv,verified_exact
+Frame-Duplication/020_Dup_083_102_CCTV Moving Person(N).mp4,Frame-Duplication,duplication,9.498,14.951,1280x720,FMP4,mp4,142,CCTV Moving Person(N),83,102,csv,verified_exact
+Frame-Duplication/020_Dup_089_106_Shop Banners.mp4,Frame-Duplication,duplication,8.695,13.571,1280x720,FMP4,mp4,118,Shop Banners,89,106,csv,range_verified_count_rounded
+Frame-Duplication/020_Dup_102_121_CCTV Bikes in Fog.mp4,Frame-Duplication,duplication,11.492,14.88,1280x720,FMP4,mp4,171,CCTV Bikes in Fog,102,121,csv,verified_exact
+Frame-Duplication/020_Dup_105_124_CCTV Moving Vehicles(M).mp4,Frame-Duplication,duplication,12.412,14.985,1280x720,FMP4,mp4,186,CCTV Moving Vehicles(M),105,124,csv,verified_exact
+Frame-Duplication/020_Dup_107_126_CCTV Street Footage(N).mp4,Frame-Duplication,duplication,9.294,14.848,1280x720,FMP4,mp4,138,CCTV Street Footage(N),107,126,csv,verified_exact
+Frame-Duplication/020_Dup_126_145_Office View.mp4,Frame-Duplication,duplication,8.876,25.124,640x480,FMP4,mp4,223,Office View,126,145,csv,verified_exact
+Frame-Duplication/020_Dup_126_145_Oil Tanker.mov,Frame-Duplication,duplication,9.92,25.0,1920x1080,FMP4,mov,248,Oil Tanker,126,145,csv,verified_exact
+Frame-Duplication/020_Dup_129_148_Door Opening(N).mp4,Frame-Duplication,duplication,10.791,25.022,640x360,FMP4,mp4,270,Door Opening(N),129,148,csv,verified_exact
+Frame-Duplication/020_Dup_133_153_Street View(N).mp4,Frame-Duplication,duplication,7.957,29.535,1920x1080,FMP4,mp4,235,Street View(N),133,153,csv,range_verified_count_rounded
+Frame-Duplication/020_Dup_136_155_Canal View.mp4,Frame-Duplication,duplication,8.025,29.532,1920x1080,FMP4,mp4,237,Canal View,136,155,csv,verified_exact
+Frame-Duplication/020_Dup_151_170_Calling Person(M).mp4,Frame-Duplication,duplication,8.671,25.025,1280x720,FMP4,mp4,217,Calling Person(M),151,170,csv,verified_exact
+Frame-Duplication/020_Dup_151_170_Standing Person.avi,Frame-Duplication,duplication,8.034,29.998,1280x720,FMP4,avi,241,Standing Person,151,170,csv,verified_exact
+Frame-Duplication/020_Dup_154_173_Slides.mp4,Frame-Duplication,duplication,8.032,29.755,1280x720,FMP4,mp4,239,Slides,154,173,csv,verified_exact
+Frame-Duplication/020_Dup_171_190_White Car.mov,Frame-Duplication,duplication,11.12,25.0,1920x1080,FMP4,mov,278,White Car,171,190,csv,verified_exact
+Frame-Duplication/020_Dup_176_195_Traffic.mov,Frame-Duplication,duplication,8.36,25.0,1920x1080,FMP4,mov,209,Traffic,176,195,csv,verified_exact
+Frame-Duplication/020_Dup_181_200_Black Car.avi,Frame-Duplication,duplication,8.334,29.997,1280x720,FMP4,avi,250,Black Car,181,200,csv,verified_exact
+Frame-Duplication/020_Dup_181_200_Picture.avi,Frame-Duplication,duplication,9.228,30.017,1280x720,FMP4,avi,277,Picture,181,200,csv,verified_exact
+Frame-Duplication/020_Dup_183_202_Flying Birds.mp4,Frame-Duplication,duplication,9.104,29.768,1280x720,FMP4,mp4,271,Flying Birds,183,202,csv,verified_exact
+Frame-Duplication/020_Dup_222_241_Customer Dealing(E).mp4,Frame-Duplication,duplication,12.428,25.024,1280x720,FMP4,mp4,311,Customer Dealing(E),222,241,csv,verified_exact
+Frame-Duplication/020_Dup_230_249_Moving Vehicle(E).mp4,Frame-Duplication,duplication,10.801,29.534,1920x1080,FMP4,mp4,319,Moving Vehicle(E),230,249,csv,verified_exact
+Frame-Duplication/025_Dup_015_039_CCTV Customer Footage(E).mp4,Frame-Duplication,duplication,8.633,14.826,1280x720,FMP4,mp4,128,CCTV Customer Footage(E),15,39,csv,verified_exact
+Frame-Duplication/025_Dup_056_080_Flying Birds.mp4,Frame-Duplication,duplication,9.272,29.768,1280x720,FMP4,mp4,276,Flying Birds,56,80,csv,verified_exact
+Frame-Duplication/025_Dup_063_087_Customer Dealing(E).mp4,Frame-Duplication,duplication,12.628,25.024,1280x720,FMP4,mp4,316,Customer Dealing(E),63,87,csv,verified_exact
+Frame-Duplication/025_Dup_077_101_CCTV Bikes in Fog.mp4,Frame-Duplication,duplication,11.089,14.88,1280x720,FMP4,mp4,165,CCTV Bikes in Fog,77,101,csv,verified_exact
+Frame-Duplication/025_Dup_080_104_CCTV Street Footage(N).mp4,Frame-Duplication,duplication,9.631,14.848,1280x720,FMP4,mp4,143,CCTV Street Footage(N),80,104,csv,verified_exact
+Frame-Duplication/025_Dup_081_105_CCTV Customer Shoes(M).mp4,Frame-Duplication,duplication,8.949,14.973,1280x720,FMP4,mp4,134,CCTV Customer Shoes(M),81,105,csv,verified_exact
+Frame-Duplication/025_Dup_086_108_Shop Banners.mp4,Frame-Duplication,duplication,9.063,13.571,1280x720,FMP4,mp4,123,Shop Banners,86,108,csv,range_verified_count_rounded
+Frame-Duplication/025_Dup_087_111_CCTV Moving Person(N).mp4,Frame-Duplication,duplication,9.832,14.951,1280x720,FMP4,mp4,147,CCTV Moving Person(N),87,111,csv,verified_exact
+Frame-Duplication/025_Dup_090_114_CCTV Bikes in Fog.mp4,Frame-Duplication,duplication,11.828,14.88,1280x720,FMP4,mp4,176,CCTV Bikes in Fog,90,114,csv,verified_exact
+Frame-Duplication/025_Dup_098_122_Door Opening(N).mp4,Frame-Duplication,duplication,10.99,25.022,640x360,FMP4,mp4,275,Door Opening(N),98,122,csv,verified_exact
+Frame-Duplication/025_Dup_101_123_Children.mp4,Frame-Duplication,duplication,8.979,16.26,640x480,FMP4,mp4,146,Children,101,123,csv,range_verified_count_rounded
+Frame-Duplication/025_Dup_104_128_White Car.mov,Frame-Duplication,duplication,11.32,25.0,1920x1080,FMP4,mov,283,White Car,104,128,csv,verified_exact
+Frame-Duplication/025_Dup_128_152_CCTV Moving Vehicles(M).mp4,Frame-Duplication,duplication,12.746,14.985,1280x720,FMP4,mp4,191,CCTV Moving Vehicles(M),128,152,csv,verified_exact
+Frame-Duplication/025_Dup_128_152_Calling Person(M).mp4,Frame-Duplication,duplication,8.871,25.025,1280x720,FMP4,mp4,222,Calling Person(M),128,152,csv,verified_exact
+Frame-Duplication/025_Dup_132_156_Street View(N).mp4,Frame-Duplication,duplication,8.126,29.535,1920x1080,FMP4,mp4,240,Street View(N),132,156,csv,verified_exact
+Frame-Duplication/025_Dup_135_159_Oil Tanker.mov,Frame-Duplication,duplication,10.12,25.0,1920x1080,FMP4,mov,253,Oil Tanker,135,159,csv,verified_exact
+Frame-Duplication/025_Dup_136_160_Office View.mp4,Frame-Duplication,duplication,9.075,25.124,640x480,FMP4,mp4,228,Office View,136,160,csv,verified_exact
+Frame-Duplication/025_Dup_148_172_Traffic.mov,Frame-Duplication,duplication,8.56,25.0,1920x1080,FMP4,mov,214,Traffic,148,172,csv,verified_exact
+Frame-Duplication/025_Dup_165_189_Black Car.avi,Frame-Duplication,duplication,8.501,29.997,1280x720,FMP4,avi,255,Black Car,165,189,csv,verified_exact
+Frame-Duplication/025_Dup_171_195_Slides.mp4,Frame-Duplication,duplication,8.2,29.755,1280x720,FMP4,mp4,244,Slides,171,195,csv,verified_exact
+Frame-Duplication/025_Dup_174_198_Standing Person.avi,Frame-Duplication,duplication,8.201,29.998,1280x720,FMP4,avi,246,Standing Person,174,198,csv,verified_exact
+Frame-Duplication/025_Dup_178_202_Canal View.mp4,Frame-Duplication,duplication,8.228,29.532,1920x1080,FMP4,mp4,243,Canal View,178,202,csv,verified_exact
+Frame-Duplication/025_Dup_205_229_Picture.avi,Frame-Duplication,duplication,9.395,30.017,1280x720,FMP4,avi,282,Picture,205,229,csv,verified_exact
+Frame-Duplication/025_Dup_242_266_Moving Vehicle(E).mp4,Frame-Duplication,duplication,10.97,29.534,1920x1080,FMP4,mp4,324,Moving Vehicle(E),242,266,csv,verified_exact
+Frame-Duplication/030_Dup_076_105_CCTV Customer Shoes(M).mp4,Frame-Duplication,duplication,9.283,14.973,1280x720,FMP4,mp4,139,CCTV Customer Shoes(M),76,105,csv,verified_exact
+Frame-Duplication/030_Dup_079_109_CCTV Customer Footage(E).mp4,Frame-Duplication,duplication,8.971,14.826,1280x720,FMP4,mp4,133,CCTV Customer Footage(E),79,109,csv,range_approximate_off_by_1
+Frame-Duplication/030_Dup_092_119_Children.mp4,Frame-Duplication,duplication,9.287,16.26,640x480,FMP4,mp4,151,Children,92,119,csv,range_verified_count_rounded
+Frame-Duplication/030_Dup_093_123_CCTV Street Footage(N).mp4,Frame-Duplication,duplication,9.968,14.848,1280x720,FMP4,mp4,148,CCTV Street Footage(N),93,123,csv,range_approximate_off_by_1
+Frame-Duplication/030_Dup_094_120_Shop Banners.mp4,Frame-Duplication,duplication,9.432,13.571,1280x720,FMP4,mp4,128,Shop Banners,94,120,csv,range_verified_count_rounded
+Frame-Duplication/030_Dup_109_138_CCTV Moving Person(N).mp4,Frame-Duplication,duplication,10.167,14.951,1280x720,FMP4,mp4,152,CCTV Moving Person(N),109,138,csv,verified_exact
+Frame-Duplication/030_Dup_110_139_CCTV Bikes in Fog.mp4,Frame-Duplication,duplication,12.164,14.88,1280x720,FMP4,mp4,181,CCTV Bikes in Fog,110,139,csv,verified_exact
+Frame-Duplication/030_Dup_117_146_CCTV Moving Vehicles(M).mp4,Frame-Duplication,duplication,13.08,14.985,1280x720,FMP4,mp4,196,CCTV Moving Vehicles(M),117,146,csv,verified_exact
+Frame-Duplication/030_Dup_121_150_Oil Tanker.mov,Frame-Duplication,duplication,10.32,25.0,1920x1080,FMP4,mov,258,Oil Tanker,121,150,csv,verified_exact
+Frame-Duplication/030_Dup_135_164_Door Opening(N).mp4,Frame-Duplication,duplication,11.19,25.022,640x360,FMP4,mp4,280,Door Opening(N),135,164,csv,verified_exact
+Frame-Duplication/030_Dup_136_165_Office View.mp4,Frame-Duplication,duplication,9.274,25.124,640x480,FMP4,mp4,233,Office View,136,165,csv,verified_exact
+Frame-Duplication/030_Dup_144_173_Canal View.mp4,Frame-Duplication,duplication,8.398,29.532,1920x1080,FMP4,mp4,248,Canal View,144,173,csv,verified_exact
+Frame-Duplication/030_Dup_148_177_Calling Person(M).mp4,Frame-Duplication,duplication,9.071,25.025,1280x720,FMP4,mp4,227,Calling Person(M),148,177,csv,verified_exact
+Frame-Duplication/030_Dup_154_183_Street View(N).mp4,Frame-Duplication,duplication,8.295,29.535,1920x1080,FMP4,mp4,245,Street View(N),154,183,csv,verified_exact
+Frame-Duplication/030_Dup_161_190_Traffic.mov,Frame-Duplication,duplication,8.76,25.0,1920x1080,FMP4,mov,219,Traffic,161,190,csv,verified_exact
+Frame-Duplication/030_Dup_171_200_Black Car.avi,Frame-Duplication,duplication,8.668,29.997,1280x720,FMP4,avi,260,Black Car,171,200,csv,verified_exact
+Frame-Duplication/030_Dup_171_200_Picture.avi,Frame-Duplication,duplication,9.561,30.017,1280x720,FMP4,avi,287,Picture,171,200,csv,verified_exact
+Frame-Duplication/030_Dup_183_212_Slides.mp4,Frame-Duplication,duplication,8.368,29.755,1280x720,FMP4,mp4,249,Slides,183,212,csv,verified_exact
+Frame-Duplication/030_Dup_191_220_Standing Person.avi,Frame-Duplication,duplication,8.367,29.998,1280x720,FMP4,avi,251,Standing Person,191,220,csv,verified_exact
+Frame-Duplication/030_Dup_198_227_Flying Birds.mp4,Frame-Duplication,duplication,9.44,29.768,1280x720,FMP4,mp4,281,Flying Birds,198,227,csv,verified_exact
+Frame-Duplication/030_Dup_206_235_Customer Dealing (E).mp4,Frame-Duplication,duplication,12.828,25.024,1280x720,FMP4,mp4,321,Customer Dealing (E),206,235,csv,verified_exact
+Frame-Duplication/030_Dup_220_249_Moving Vehicle(E).mp4,Frame-Duplication,duplication,11.14,29.534,1920x1080,FMP4,mp4,329,Moving Vehicle(E),220,249,csv,verified_exact
+Frame-Duplication/030_Dup_251_280_White Car.mov,Frame-Duplication,duplication,11.52,25.0,1920x1080,FMP4,mov,288,White Car,251,280,csv,verified_exact
+Frame-Duplication/035_Dup_030_064_CCTV Customer Footage(E).mp4,Frame-Duplication,duplication,9.308,14.826,1280x720,FMP4,mp4,138,CCTV Customer Footage(E),30,64,csv,verified_exact
+Frame-Duplication/035_Dup_051_085_Flying Birds.mp4,Frame-Duplication,duplication,9.608,29.768,1280x720,FMP4,mp4,286,Flying Birds,51,85,csv,verified_exact
+Frame-Duplication/035_Dup_059_093_Customer Dealing(E).mp4,Frame-Duplication,duplication,13.027,25.024,1280x720,FMP4,mp4,326,Customer Dealing(E),59,93,csv,verified_exact
+Frame-Duplication/035_Dup_074_108_Street View(N).mp4,Frame-Duplication,duplication,8.465,29.535,1920x1080,FMP4,mp4,250,Street View(N),74,108,csv,verified_exact
+Frame-Duplication/035_Dup_077_111_CCTV Bikes in Fog.mp4,Frame-Duplication,duplication,11.761,14.88,1280x720,FMP4,mp4,175,CCTV Bikes in Fog,77,111,csv,verified_exact
+Frame-Duplication/035_Dup_077_111_White Car.mov,Frame-Duplication,duplication,11.72,25.0,1920x1080,FMP4,mov,293,White Car,77,111,csv,verified_exact
+Frame-Duplication/035_Dup_092_123_Shop Banners.mp4,Frame-Duplication,duplication,9.727,13.571,1280x720,FMP4,mp4,132,Shop Banners,92,123,csv,range_verified_count_rounded
+Frame-Duplication/035_Dup_095_129_CCTV Moving Person(N).mp4,Frame-Duplication,duplication,10.501,14.951,1280x720,FMP4,mp4,157,CCTV Moving Person(N),95,129,csv,verified_exact
+Frame-Duplication/035_Dup_100_134_CCTV Customer Shoes(M).mp4,Frame-Duplication,duplication,9.617,14.973,1280x720,FMP4,mp4,144,CCTV Customer Shoes(M),100,134,csv,verified_exact
+Frame-Duplication/035_Dup_102_133_Children.mp4,Frame-Duplication,duplication,9.594,16.26,640x480,FMP4,mp4,156,Children,102,133,csv,range_verified_count_rounded
+Frame-Duplication/035_Dup_111_145_CCTV Street Footage(N).mp4,Frame-Duplication,duplication,10.304,14.848,1280x720,FMP4,mp4,153,CCTV Street Footage(N),111,145,csv,verified_exact
+Frame-Duplication/035_Dup_124_159_CCTV Bikes in Fog.mp4,Frame-Duplication,duplication,12.5,14.88,1280x720,FMP4,mp4,186,CCTV Bikes in Fog,124,159,csv,start_count_verified_end_off_by_1
+Frame-Duplication/035_Dup_132_166_CCTV Moving Vehicles(M).mp4,Frame-Duplication,duplication,13.413,14.985,1280x720,FMP4,mp4,201,CCTV Moving Vehicles(M),132,166,csv,verified_exact
+Frame-Duplication/035_Dup_137_172_Canal View.mp4,Frame-Duplication,duplication,8.567,29.532,1920x1080,FMP4,mp4,253,Canal View,137,172,csv,start_count_verified_end_off_by_1
+Frame-Duplication/035_Dup_144_178_Calling Person(M).mp4,Frame-Duplication,duplication,9.271,25.025,1280x720,FMP4,mp4,232,Calling Person(M),144,178,csv,verified_exact
+Frame-Duplication/035_Dup_147_181_Oil Tanker.mov,Frame-Duplication,duplication,10.52,25.0,1920x1080,FMP4,mov,263,Oil Tanker,147,181,csv,verified_exact
+Frame-Duplication/035_Dup_152_186_Door Opening(N).mp4,Frame-Duplication,duplication,11.39,25.022,640x360,FMP4,mp4,285,Door Opening(N),152,186,csv,verified_exact
+Frame-Duplication/035_Dup_156_190_Traffic.mov,Frame-Duplication,duplication,8.96,25.0,1920x1080,FMP4,mov,224,Traffic,156,190,csv,verified_exact
+Frame-Duplication/035_Dup_165_199_Office View.mp4,Frame-Duplication,duplication,9.473,25.124,640x480,FMP4,mp4,238,Office View,165,199,csv,verified_exact
+Frame-Duplication/035_Dup_165_199_Slides.mp4,Frame-Duplication,duplication,8.536,29.755,1280x720,FMP4,mp4,254,Slides,165,199,csv,verified_exact
+Frame-Duplication/035_Dup_169_203_Black Car.avi,Frame-Duplication,duplication,8.834,29.997,1280x720,FMP4,avi,265,Black Car,169,203,csv,verified_exact
+Frame-Duplication/035_Dup_174_208_Standing Person.avi,Frame-Duplication,duplication,8.534,29.998,1280x720,FMP4,avi,256,Standing Person,174,208,csv,verified_exact
+Frame-Duplication/035_Dup_222_256_Picture.avi,Frame-Duplication,duplication,9.728,30.017,1280x720,FMP4,avi,292,Picture,222,256,csv,verified_exact
+Frame-Duplication/035_Dup_253_287_Moving Vehicle(E).mp4,Frame-Duplication,duplication,11.309,29.534,1920x1080,FMP4,mp4,334,Moving Vehicle(E),253,287,csv,verified_exact
+Frame-Duplication/040_Dup_077_116_CCTV Bikes in Fog.mp4,Frame-Duplication,duplication,12.097,14.88,1280x720,FMP4,mp4,180,CCTV Bikes in Fog,77,116,csv,verified_exact
+Frame-Duplication/040_Dup_089_128_CCTV Customer Footage(E).mp4,Frame-Duplication,duplication,9.645,14.826,1280x720,FMP4,mp4,143,CCTV Customer Footage(E),89,128,csv,verified_exact
+Frame-Duplication/040_Dup_090_129_CCTV Customer Shoes(M).mp4,Frame-Duplication,duplication,9.951,14.973,1280x720,FMP4,mp4,149,CCTV Customer Shoes(M),90,129,csv,verified_exact
+Frame-Duplication/040_Dup_091_130_Train Track 01.mp4,Frame-Duplication,duplication,21.333,30.0,1920x1080,FMP4,mp4,640,Train Track 01,91,130,csv,verified_exact
+Frame-Duplication/040_Dup_098_134_Shop Banners.mp4,Frame-Duplication,duplication,10.095,13.571,1280x720,FMP4,mp4,137,Shop Banners,98,134,csv,range_verified_count_rounded
+Frame-Duplication/040_Dup_103_142_CCTV Moving Person(N).mp4,Frame-Duplication,duplication,10.835,14.951,1280x720,FMP4,mp4,162,CCTV Moving Person(N),103,142,csv,verified_exact
+Frame-Duplication/040_Dup_105_144_Water 02.mp4,Frame-Duplication,duplication,13.0,30.0,1080x1920,FMP4,mp4,390,Water 02,105,144,csv,verified_exact
+Frame-Duplication/040_Dup_107_146_CCTV Street Footage(N).mp4,Frame-Duplication,duplication,10.641,14.848,1280x720,FMP4,mp4,158,CCTV Street Footage(N),107,146,csv,verified_exact
+Frame-Duplication/040_Dup_111_147_Children.mp4,Frame-Duplication,duplication,9.84,16.26,640x480,FMP4,mp4,160,Children,111,147,csv,range_verified_count_rounded
+Frame-Duplication/040_Dup_111_151_CCTV Bikes in Fog.mp4,Frame-Duplication,duplication,12.836,14.88,1280x720,FMP4,mp4,191,CCTV Bikes in Fog,111,151,csv,range_verified_count_rounded
+Frame-Duplication/040_Dup_129_168_CCTV Moving Vehicles(M).mp4,Frame-Duplication,duplication,13.747,14.985,1280x720,FMP4,mp4,206,CCTV Moving Vehicles(M),129,168,csv,verified_exact
+Frame-Duplication/040_Dup_137_176_Office View.mp4,Frame-Duplication,duplication,9.672,25.124,640x480,FMP4,mp4,243,Office View,137,176,csv,verified_exact
+Frame-Duplication/040_Dup_141_180_Passing man 02.mp4,Frame-Duplication,duplication,10.2,30.0,1920x1080,FMP4,mp4,306,Passing man 02,141,180,csv,verified_exact
+Frame-Duplication/040_Dup_151_190_Traffic.mov,Frame-Duplication,duplication,9.16,25.0,1920x1080,FMP4,mov,229,Traffic,151,190,csv,verified_exact
+Frame-Duplication/040_Dup_161_200_Black Car.avi,Frame-Duplication,duplication,9.001,29.997,1280x720,FMP4,avi,270,Black Car,161,200,csv,verified_exact
+Frame-Duplication/040_Dup_161_200_Picture.avi,Frame-Duplication,duplication,9.894,30.017,1280x720,FMP4,avi,297,Picture,161,200,csv,verified_exact
+Frame-Duplication/040_Dup_163_202_Calling Person(M).mp4,Frame-Duplication,duplication,9.471,25.025,1280x720,FMP4,mp4,237,Calling Person(M),163,202,csv,verified_exact
+Frame-Duplication/040_Dup_164_203_Canal View.mp4,Frame-Duplication,duplication,8.736,29.532,1920x1080,FMP4,mp4,258,Canal View,164,203,csv,verified_exact
+Frame-Duplication/040_Dup_164_203_Street View(N).mp4,Frame-Duplication,duplication,8.634,29.535,1920x1080,FMP4,mp4,255,Street View(N),164,203,csv,verified_exact
+Frame-Duplication/040_Dup_167_206_Door Opening(N).mp4,Frame-Duplication,duplication,11.59,25.022,640x360,FMP4,mp4,290,Door Opening(N),167,206,csv,verified_exact
+Frame-Duplication/040_Dup_176_215_Oil Tanker.mov,Frame-Duplication,duplication,10.72,25.0,1920x1080,FMP4,mov,268,Oil Tanker,176,215,csv,verified_exact
+Frame-Duplication/040_Dup_183_222_Slides.mp4,Frame-Duplication,duplication,8.704,29.755,1280x720,FMP4,mp4,259,Slides,183,222,csv,verified_exact
+Frame-Duplication/040_Dup_196_235_Standing Person.avi,Frame-Duplication,duplication,8.701,29.998,1280x720,FMP4,avi,261,Standing Person,196,235,csv,verified_exact
+Frame-Duplication/040_Dup_204_244_Moving Vehicle(E).mp4,Frame-Duplication,duplication,11.478,29.534,1920x1080,FMP4,mp4,339,Moving Vehicle(E),204,244,csv,start_count_verified_end_off_by_1
+Frame-Duplication/040_Dup_213_252_Flying Birds.mp4,Frame-Duplication,duplication,9.776,29.768,1280x720,FMP4,mp4,291,Flying Birds,213,252,csv,verified_exact
+Frame-Duplication/040_Dup_226_265_White Car.mov,Frame-Duplication,duplication,11.92,25.0,1920x1080,FMP4,mov,298,White Car,226,265,csv,verified_exact
+Frame-Duplication/040_Dup_230_269_Customer Dealing(E).mp4,Frame-Duplication,duplication,13.227,25.024,1280x720,FMP4,mp4,331,Customer Dealing(E),230,269,csv,verified_exact
+Frame-Duplication/045_Dup_015_059_CCTV Customer Footage(E).mp4,Frame-Duplication,duplication,9.982,14.826,1280x720,FMP4,mp4,148,CCTV Customer Footage(E),15,59,csv,verified_exact
+Frame-Duplication/045_Dup_048_092_Flying Birds.mp4,Frame-Duplication,duplication,9.977,29.768,1280x720,FMP4,mp4,297,Flying Birds,48,92,csv,verified_exact
+Frame-Duplication/045_Dup_053_098_Street View(N).mp4,Frame-Duplication,duplication,8.803,29.535,1920x1080,FMP4,mp4,260,Street View(N),53,98,csv,range_verified_count_rounded
+Frame-Duplication/045_Dup_061_105_Customer Dealing(E).mp4,Frame-Duplication,duplication,13.427,25.024,1280x720,FMP4,mp4,336,Customer Dealing(E),61,105,csv,verified_exact
+Frame-Duplication/045_Dup_077_121_CCTV Bikes in Fog.mp4,Frame-Duplication,duplication,12.433,14.88,1280x720,FMP4,mp4,185,CCTV Bikes in Fog,77,121,csv,verified_exact
+Frame-Duplication/045_Dup_081_125_CCTV Moving Person(N).mp4,Frame-Duplication,duplication,11.17,14.951,1280x720,FMP4,mp4,167,CCTV Moving Person(N),81,125,csv,verified_exact
+Frame-Duplication/045_Dup_091_135_CCTV Customer Shoes(M).mp4,Frame-Duplication,duplication,10.285,14.973,1280x720,FMP4,mp4,154,CCTV Customer Shoes(M),91,135,csv,verified_exact
+Frame-Duplication/045_Dup_095_139_White Car.mov,Frame-Duplication,duplication,12.12,25.0,1920x1080,FMP4,mov,303,White Car,95,139,csv,verified_exact
+Frame-Duplication/045_Dup_097_138_Shop Banners.mp4,Frame-Duplication,duplication,10.39,13.571,1280x720,FMP4,mp4,141,Shop Banners,97,138,csv,range_verified_count_rounded
+Frame-Duplication/045_Dup_108_147_Children.mp4,Frame-Duplication,duplication,10.148,16.26,640x480,FMP4,mp4,165,Children,108,147,csv,range_verified_count_rounded
+Frame-Duplication/045_Dup_112_156_CCTV Street Footage(N).mp4,Frame-Duplication,duplication,10.978,14.848,1280x720,FMP4,mp4,163,CCTV Street Footage(N),112,156,csv,verified_exact
+Frame-Duplication/045_Dup_128_172_CCTV Moving Vehicles(M).mp4,Frame-Duplication,duplication,14.081,14.985,1280x720,FMP4,mp4,211,CCTV Moving Vehicles(M),128,172,csv,verified_exact
+Frame-Duplication/045_Dup_130_174_CCTV Bikes in Fog.mp4,Frame-Duplication,duplication,13.172,14.88,1280x720,FMP4,mp4,196,CCTV Bikes in Fog,130,174,csv,verified_exact
+Frame-Duplication/045_Dup_139_183_Calling Person(M).mp4,Frame-Duplication,duplication,9.67,25.025,1280x720,FMP4,mp4,242,Calling Person(M),139,183,csv,verified_exact
+Frame-Duplication/045_Dup_142_186_Office View.mp4,Frame-Duplication,duplication,9.871,25.124,640x480,FMP4,mp4,248,Office View,142,186,csv,verified_exact
+Frame-Duplication/045_Dup_143_187_Traffic.mov,Frame-Duplication,duplication,9.36,25.0,1920x1080,FMP4,mov,234,Traffic,143,187,csv,verified_exact
+Frame-Duplication/045_Dup_170_214_Slides.mp4,Frame-Duplication,duplication,8.872,29.755,1280x720,FMP4,mp4,264,Slides,170,214,csv,verified_exact
+Frame-Duplication/045_Dup_182_226_Oil Tanker.mov,Frame-Duplication,duplication,10.92,25.0,1920x1080,FMP4,mov,273,Oil Tanker,182,226,csv,verified_exact
+Frame-Duplication/045_Dup_185_229_Standing.avi,Frame-Duplication,duplication,8.867,29.998,1280x720,FMP4,avi,266,Standing,185,229,csv,verified_exact
+Frame-Duplication/045_Dup_188_232_Canal View.mp4,Frame-Duplication,duplication,8.906,29.532,1920x1080,FMP4,mp4,263,Canal View,188,232,csv,verified_exact
+Frame-Duplication/045_Dup_191_235_Black Car.avi,Frame-Duplication,duplication,9.168,29.997,1280x720,FMP4,avi,275,Black Car,191,235,csv,verified_exact
+Frame-Duplication/045_Dup_192_236_Door Opening(N).mp4,Frame-Duplication,duplication,11.79,25.022,640x360,FMP4,mp4,295,Door Opening(N),192,236,csv,verified_exact
+Frame-Duplication/045_Dup_224_268_Picture.avi,Frame-Duplication,duplication,10.061,30.017,1280x720,FMP4,avi,302,Picture,224,268,csv,verified_exact
+Frame-Duplication/045_Dup_280_324_Moving Vehicle(E).mp4,Frame-Duplication,duplication,11.681,29.534,1920x1080,FMP4,mp4,345,Moving Vehicle(E),280,324,csv,verified_exact
+Frame-Duplication/050_Dup_016_065_Signal 04.mp4,Frame-Duplication,duplication,15.0,30.0,1920x1080,FMP4,mp4,450,Signal 04,16,65,csv,verified_exact
+Frame-Duplication/050_Dup_020_069_CCTV Customer Footage(E).mp4,Frame-Duplication,duplication,10.32,14.826,1280x720,FMP4,mp4,153,CCTV Customer Footage(E),20,69,csv,verified_exact
+Frame-Duplication/050_Dup_021_070_RedBuilding 02.mp4,Frame-Duplication,duplication,15.667,30.0,1920x1080,FMP4,mp4,470,RedBuilding 02,21,70,csv,verified_exact
+Frame-Duplication/050_Dup_054_103_Flying Birds.mp4,Frame-Duplication,duplication,10.145,29.768,1280x720,FMP4,mp4,302,Flying Birds,54,103,csv,verified_exact
+Frame-Duplication/050_Dup_071_120_Passing man 02.mp4,Frame-Duplication,duplication,10.533,30.0,1920x1080,FMP4,mp4,316,Passing man 02,71,120,csv,verified_exact
+Frame-Duplication/050_Dup_071_120_White Car.mov,Frame-Duplication,duplication,12.32,25.0,1920x1080,FMP4,mov,308,White Car,71,120,csv,verified_exact
+Frame-Duplication/050_Dup_077_126_CCTV Bikes in Fog.mp4,Frame-Duplication,duplication,12.769,14.88,1280x720,FMP4,mp4,190,CCTV Bikes in Fog,77,126,csv,verified_exact
+Frame-Duplication/050_Dup_094_139_Shop Banners.mp4,Frame-Duplication,duplication,10.758,13.571,1280x720,FMP4,mp4,146,Shop Banners,94,139,csv,range_verified_count_rounded
+Frame-Duplication/050_Dup_102_151_CCTV Customer Shoes(M).mp4,Frame-Duplication,duplication,10.619,14.973,1280x720,FMP4,mp4,159,CCTV Customer Shoes(M),102,151,csv,verified_exact
+Frame-Duplication/050_Dup_110_156_Children.mp4,Frame-Duplication,duplication,10.455,16.26,640x480,FMP4,mp4,170,Children,110,156,csv,range_verified_count_rounded
+Frame-Duplication/050_Dup_115_164_CCTV Street Footage(N).mp4,Frame-Duplication,duplication,11.315,14.848,1280x720,FMP4,mp4,168,CCTV Street Footage(N),115,164,csv,verified_exact
+Frame-Duplication/050_Dup_116_165_CCTV Moving Person(N).mp4,Frame-Duplication,duplication,11.504,14.951,1280x720,FMP4,mp4,172,CCTV Moving Person(N),116,165,csv,verified_exact
+Frame-Duplication/050_Dup_126_176_CCTV Bikes in Fog.mp4,Frame-Duplication,duplication,13.508,14.88,1280x720,FMP4,mp4,201,CCTV Bikes in Fog,126,176,csv,range_verified_count_rounded
+Frame-Duplication/050_Dup_147_196_CCTV Moving Vehicles(M).mp4,Frame-Duplication,duplication,14.414,14.985,1280x720,FMP4,mp4,216,CCTV Moving Vehicles(M),147,196,csv,verified_exact
+Frame-Duplication/050_Dup_147_196_Calling Person(M).mp4,Frame-Duplication,duplication,9.87,25.025,1280x720,FMP4,mp4,247,Calling Person(M),147,196,csv,verified_exact
+Frame-Duplication/050_Dup_156_205_Traffic.mov,Frame-Duplication,duplication,9.56,25.0,1920x1080,FMP4,mov,239,Traffic,156,205,csv,verified_exact
+Frame-Duplication/050_Dup_159_208_Office View.mp4,Frame-Duplication,duplication,10.07,25.124,640x480,FMP4,mp4,253,Office View,159,208,csv,verified_exact
+Frame-Duplication/050_Dup_162_211_Oil Tanker.mov,Frame-Duplication,duplication,11.12,25.0,1920x1080,FMP4,mov,278,Oil Tanker,162,211,csv,verified_exact
+Frame-Duplication/050_Dup_176_225_Street View(N).mp4,Frame-Duplication,duplication,8.972,29.535,1920x1080,FMP4,mp4,265,Street View(N),176,225,csv,verified_exact
+Frame-Duplication/050_Dup_177_226_UTurn 02.mp4,Frame-Duplication,duplication,18.667,30.0,1920x1080,FMP4,mp4,560,UTurn 02,177,226,csv,verified_exact
+Frame-Duplication/050_Dup_178_227_Canal View.mp4,Frame-Duplication,duplication,9.075,29.532,1920x1080,FMP4,mp4,268,Canal View,178,227,csv,verified_exact
+Frame-Duplication/050_Dup_191_240_Customer Dealing(E).mp4,Frame-Duplication,duplication,13.627,25.024,1280x720,FMP4,mp4,341,Customer Dealing(E),191,240,csv,verified_exact
+Frame-Duplication/050_Dup_191_240_Slides.mp4,Frame-Duplication,duplication,9.04,29.755,1280x720,FMP4,mp4,269,Slides,191,240,csv,verified_exact
+Frame-Duplication/050_Dup_203_252_Black Car.avi,Frame-Duplication,duplication,9.334,29.997,1280x720,FMP4,avi,280,Black Car,203,252,csv,verified_exact
+Frame-Duplication/050_Dup_208_257_Picture.avi,Frame-Duplication,duplication,10.228,30.017,1280x720,FMP4,avi,307,Picture,208,257,csv,verified_exact
+Frame-Duplication/050_Dup_218_267_Door Opening(N).mp4,Frame-Duplication,duplication,11.989,25.022,640x360,FMP4,mp4,300,Door Opening(N),218,267,csv,verified_exact
+Frame-Duplication/050_Dup_218_267_Standing Person.avi,Frame-Duplication,duplication,9.034,29.998,1280x720,FMP4,avi,271,Standing Person,218,267,csv,verified_exact
+Frame-Duplication/050_Dup_226_275_Moving Vehicle(E).mp4,Frame-Duplication,duplication,11.851,29.534,1920x1080,FMP4,mp4,350,Moving Vehicle(E),226,275,csv,verified_exact
+Frame-Duplication/050_Dup_331_380_Laces_knot.mp4,Frame-Duplication,duplication,20.633,30.0,1920x1080,FMP4,mp4,619,Laces_knot,331,380,csv,verified_exact
+Frame-Duplication/050_Dup_391_440_Man_Crossing.mp4,Frame-Duplication,duplication,23.667,30.0,1920x1080,FMP4,mp4,710,Man_Crossing,391,440,csv,verified_exact
+Frame-Duplication/050_Dup_401_450_Lake View 01.mp4,Frame-Duplication,duplication,21.667,30.0,1920x1080,FMP4,mp4,650,Lake View 01,401,450,csv,verified_exact
+Frame-Duplication/050_Dup_521_570_Aqarium01.mp4,Frame-Duplication,duplication,21.667,30.0,1920x1080,FMP4,mp4,650,Aqarium01,521,570,csv,verified_exact
+Frame-Duplication/050_Dup_574_623_Professor Hands 01.mp4,Frame-Duplication,duplication,25.0,30.0,1080x1920,FMP4,mp4,750,Professor Hands 01,574,623,csv,verified_exact
+Frame-Duplication/060_Dup_161_220_Passing man 02.mp4,Frame-Duplication,duplication,10.867,30.0,1920x1080,FMP4,mp4,326,Passing man 02,161,220,csv,verified_exact
+Frame-Duplication/060_Dup_181_240_Moving Fish 02.mp4,Frame-Duplication,duplication,9.033,30.0,1920x1080,FMP4,mp4,271,Moving Fish 02,181,240,csv,verified_exact
+Frame-Duplication/070_Dup_301_370_Lake View 01.mp4,Frame-Duplication,duplication,22.333,30.0,1920x1080,FMP4,mp4,670,Lake View 01,301,370,csv,verified_exact
+Frame-Duplication/080_Dup_021_100_Moving Fish 02.mp4,Frame-Duplication,duplication,9.7,30.0,1920x1080,FMP4,mp4,291,Moving Fish 02,21,100,csv,verified_exact
+Frame-Duplication/080_Dup_071_150_Signal 04.mp4,Frame-Duplication,duplication,16.0,30.0,1920x1080,FMP4,mp4,480,Signal 04,71,150,csv,verified_exact
+Frame-Duplication/080_Dup_101_180_Aquarium02.mp4,Frame-Duplication,duplication,16.667,30.0,1920x1080,FMP4,mp4,500,Aquarium02,101,180,csv,verified_exact
+Frame-Duplication/080_Dup_201_280_Passing man 02.mp4,Frame-Duplication,duplication,11.533,30.0,1920x1080,FMP4,mp4,346,Passing man 02,201,280,csv,verified_exact
+Frame-Duplication/080_Dup_281_360_Passing man 01.mp4,Frame-Duplication,duplication,12.7,30.0,1920x1080,FMP4,mp4,381,Passing man 01,281,360,csv,verified_exact
+Frame-Duplication/080_Dup_301_380_Lake Side 03.mp4,Frame-Duplication,duplication,17.333,30.0,1920x1080,FMP4,mp4,520,Lake Side 03,301,380,csv,verified_exact
+Frame-Duplication/080_Dup_401_480_Signal 05.mp4,Frame-Duplication,duplication,16.833,30.0,1920x1080,FMP4,mp4,505,Signal 05,401,480,csv,verified_exact
+Frame-Duplication/080_Dup_521_600_Highway 03.mp4,Frame-Duplication,duplication,26.667,30.0,1920x1080,FMP4,mp4,800,Highway 03,521,600,csv,verified_exact
+Frame-Duplication/080_Dup_551_630_Swings 03.mp4,Frame-Duplication,duplication,32.167,30.0,1920x1080,FMP4,mp4,965,Swings 03,551,630,csv,verified_exact
+Frame-Duplication/080_Dup_631_710_Street Night View 02.mp4,Frame-Duplication,duplication,30.667,30.0,1920x1080,FMP4,mp4,920,Street Night View 02,631,710,csv,verified_exact
+Frame-Duplication/090_Dup_251_340_CCTV Red Car 02.mp4,Frame-Duplication,duplication,14.0,30.0,1920x1080,FMP4,mp4,420,CCTV Red Car 02,251,340,csv,verified_exact
+Frame-Duplication/090_Dup_251_340_Lake View 01.mp4,Frame-Duplication,duplication,23.0,30.0,1920x1080,FMP4,mp4,690,Lake View 01,251,340,csv,verified_exact
+Frame-Duplication/090_Dup_371_460_Laces_knot.mp4,Frame-Duplication,duplication,21.967,30.0,1920x1080,FMP4,mp4,659,Laces_knot,371,460,csv,verified_exact
+Frame-Duplication/090_Dup_631_720_Swings 03.mp4,Frame-Duplication,duplication,32.5,30.0,1920x1080,FMP4,mp4,975,Swings 03,631,720,csv,verified_exact
+Frame-Duplication/100_Dup_021_120_Passing man 01.mp4,Frame-Duplication,duplication,13.367,30.0,1920x1080,FMP4,mp4,401,Passing man 01,21,120,csv,verified_exact
+Frame-Duplication/100_Dup_051_150_Moving Fish 02.mp4,Frame-Duplication,duplication,10.367,30.0,1920x1080,FMP4,mp4,311,Moving Fish 02,51,150,csv,verified_exact
+Frame-Duplication/100_Dup_061_160_Passing man 02.mp4,Frame-Duplication,duplication,12.2,30.0,1920x1080,FMP4,mp4,366,Passing man 02,61,160,csv,verified_exact
+Frame-Duplication/100_Dup_351_450_Lake Side 03.mp4,Frame-Duplication,duplication,18.0,30.0,1920x1080,FMP4,mp4,540,Lake Side 03,351,450,csv,verified_exact
+Frame-Duplication/110_Dup_091_200_Aquarium02.mp4,Frame-Duplication,duplication,17.667,30.0,1920x1080,FMP4,mp4,530,Aquarium02,91,200,csv,verified_exact
+Frame-Duplication/110_Dup_151_260_Lake View 01.mp4,Frame-Duplication,duplication,23.667,30.0,1920x1080,FMP4,mp4,710,Lake View 01,151,260,csv,verified_exact
+Frame-Duplication/110_Dup_401_510_Aquarium01.mp4,Frame-Duplication,duplication,23.667,30.0,1920x1080,FMP4,mp4,710,Aquarium01,401,510,csv,verified_exact
+Frame-Duplication/110_Dup_501_610_Bicycle 01.mp4,Frame-Duplication,duplication,28.333,30.0,1920x1080,FMP4,mp4,850,Bicycle 01,501,610,csv,verified_exact
+Frame-Duplication/110_Dup_531_640_Moving Fish 01.mp4,Frame-Duplication,duplication,27.0,30.0,1920x1080,FMP4,mp4,810,Moving Fish 01,531,640,csv,verified_exact
+Frame-Duplication/120_Dup_081_200_Passing man 02.mp4,Frame-Duplication,duplication,12.867,30.0,1920x1080,FMP4,mp4,386,Passing man 02,81,200,csv,verified_exact
+Frame-Duplication/120_Dup_261_380_CCTV Red Car 02.mp4,Frame-Duplication,duplication,15.0,30.0,1920x1080,FMP4,mp4,450,CCTV Red Car 02,261,380,csv,verified_exact
+Frame-Duplication/120_Dup_381_500_Signal 04.mp4,Frame-Duplication,duplication,17.333,30.0,1920x1080,FMP4,mp4,520,Signal 04,381,500,csv,verified_exact
+Frame-Duplication/120_Dup_391_510_Pegions 02.mp4,Frame-Duplication,duplication,19.0,30.0,1920x1080,FMP4,mp4,570,Pegions 02,391,510,csv,verified_exact
+Frame-Duplication/120_Dup_421_540_Lake Side 03.mp4,Frame-Duplication,duplication,18.667,30.0,1920x1080,FMP4,mp4,560,Lake Side 03,421,540,csv,verified_exact
+Frame-Duplication/120_Dup_701_820_CCTV RoadTurn 02.mp4,Frame-Duplication,duplication,33.333,30.0,1920x1080,FMP4,mp4,1000,CCTV RoadTurn 02,701,820,csv,verified_exact
+Frame-Duplication/130_Dup_051_180_Lake View 01.mp4,Frame-Duplication,duplication,24.333,30.0,1920x1080,FMP4,mp4,730,Lake View 01,51,180,csv,verified_exact
+Frame-Duplication/130_Dup_301_430_Signal 05.mp4,Frame-Duplication,duplication,18.5,30.0,1920x1080,FMP4,mp4,555,Signal 05,301,430,csv,verified_exact
+Frame-Duplication/130_Dup_451_580_Aquarium01.mp4,Frame-Duplication,duplication,24.333,30.0,1920x1080,FMP4,mp4,730,Aquarium01,451,580,csv,verified_exact
+Frame-Duplication/130_Dup_531_660_Park 02.mp4,Frame-Duplication,duplication,25.333,30.0,1920x1080,FMP4,mp4,760,Park 02,531,660,csv,verified_exact
+Frame-Duplication/140_Dup_031_170_Passing man 02.mp4,Frame-Duplication,duplication,13.533,30.0,1920x1080,FMP4,mp4,406,Passing man 02,31,170,csv,verified_exact
+Frame-Duplication/140_Dup_111_250_Aquarium02.mp4,Frame-Duplication,duplication,18.667,30.0,1920x1080,FMP4,mp4,560,Aquarium02,111,250,csv,verified_exact
+Frame-Duplication/140_Dup_351_490_Signal 05.mp4,Frame-Duplication,duplication,18.833,30.0,1920x1080,FMP4,mp4,565,Signal 05,351,490,csv,verified_exact
+Frame-Duplication/140_Dup_591_730_Professor Hands 01.mp4,Frame-Duplication,duplication,28.0,30.0,1080x1920,FMP4,mp4,840,Professor Hands 01,591,730,csv,verified_exact
+Frame-Duplication/141_Dup_071_211_Passing man 02.mp4,Frame-Duplication,duplication,13.567,30.0,1920x1080,FMP4,mp4,407,Passing man 02,71,211,csv,verified_exact
+Frame-Duplication/150_Dup_051_200_Passing man 02.mp4,Frame-Duplication,duplication,13.867,30.0,1920x1080,FMP4,mp4,416,Passing man 02,51,200,csv,verified_exact
+Frame-Duplication/150_Dup_201_350_CCTV Moving Dogs.mp4,Frame-Duplication,duplication,32.0,30.0,1920x1080,FMP4,mp4,960,CCTV Moving Dogs,201,350,csv,verified_exact
+Frame-Duplication/159_Dup_021_179_Signal 04.mp4,Frame-Duplication,duplication,18.633,30.0,1920x1080,FMP4,mp4,559,Signal 04,21,179,csv,verified_exact
+Frame-Duplication/160_Dup_401_560_Professor Hands 02.mp4,Frame-Duplication,duplication,21.7,30.0,1080x1920,FMP4,mp4,651,Professor Hands 02,401,560,csv,verified_exact
+Frame-Duplication/164_Dup_301_464_Signal 04.mp4,Frame-Duplication,duplication,18.8,30.0,1920x1080,FMP4,mp4,564,Signal 04,301,464,csv,verified_exact
+Frame-Duplication/170_Dup_441_610_Highway 03.mp4,Frame-Duplication,duplication,29.667,30.0,1920x1080,FMP4,mp4,890,Highway 03,441,610,csv,verified_exact
+Frame-Duplication/170_Dup_441_610_Park 03.mp4,Frame-Duplication,duplication,23.667,30.0,1920x1080,FMP4,mp4,710,Park 03,441,610,csv,verified_exact
+Frame-Duplication/170_Dup_521_690_Laces_knot.mp4,Frame-Duplication,duplication,24.633,30.0,1920x1080,FMP4,mp4,739,Laces_knot,521,690,csv,verified_exact
+Frame-Duplication/170_Dup_571_740_Park 02.mp4,Frame-Duplication,duplication,26.667,30.0,1920x1080,FMP4,mp4,800,Park 02,571,740,csv,verified_exact
+Frame-Duplication/170_Dup_631_800_Moving Fish 01.mp4,Frame-Duplication,duplication,29.0,30.0,1920x1080,FMP4,mp4,870,Moving Fish 01,631,800,csv,verified_exact
+Frame-Duplication/180_Dup_91_270_Aquarium01.mp4,Frame-Duplication,duplication,26.0,30.0,1920x1080,FMP4,mp4,780,Aquarium01,91,270,csv,verified_exact
+Frame-Duplication/190_Dup_511_700_Train Track 03.mp4,Frame-Duplication,duplication,24.333,30.0,1920x1080,FMP4,mp4,730,Train Track 03,511,700,csv,verified_exact
+Frame-Duplication/200_Dup_381_580_Professor Hands 02.mp4,Frame-Duplication,duplication,23.033,30.0,1080x1920,FMP4,mp4,691,Professor Hands 02,381,580,csv,verified_exact
+Frame-Duplication/200_Dup_621_820_Professor Hands 01.mp4,Frame-Duplication,duplication,30.0,30.0,1080x1920,FMP4,mp4,900,Professor Hands 01,621,820,csv,verified_exact
+Frame-Duplication/200_Dup_721_920_Waterfall 03.mp4,Frame-Duplication,duplication,36.667,30.0,1920x1080,FMP4,mp4,1100,Waterfall 03,721,920,csv,verified_exact
+Frame-Duplication/210_Dup_401_610_Aquarium02.mp4,Frame-Duplication,duplication,21.0,30.0,1920x1080,FMP4,mp4,630,Aquarium02,401,610,csv,verified_exact
+Frame-Duplication/210_Dup_511_720_Park 03.mp4,Frame-Duplication,duplication,25.0,30.0,1920x1080,FMP4,mp4,750,Park 03,511,720,csv,verified_exact
+Frame-Duplication/220_Dup_111_330_Aquarium01.mp4,Frame-Duplication,duplication,27.333,30.0,1920x1080,FMP4,mp4,820,Aquarium01,111,330,csv,verified_exact
+Frame-Duplication/220_Dup_641_860_Moving Fish 01.mp4,Frame-Duplication,duplication,30.667,30.0,1920x1080,FMP4,mp4,920,Moving Fish 01,641,860,csv,verified_exact
+Frame-Duplication/220_Dup_651_870_Highway 03.mp4,Frame-Duplication,duplication,31.333,30.0,1920x1080,FMP4,mp4,940,Highway 03,651,870,csv,verified_exact
+Frame-Duplication/240_Dup_471_710_Train Track 03.mp4,Frame-Duplication,duplication,26.0,30.0,1920x1080,FMP4,mp4,780,Train Track 03,471,710,csv,verified_exact
+Frame-Duplication/310_Dup_161_470_Moving Fish 01.mp4,Frame-Duplication,duplication,33.667,30.0,1920x1080,FMP4,mp4,1010,Moving Fish 01,161,470,csv,verified_exact

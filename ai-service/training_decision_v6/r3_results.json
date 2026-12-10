@@ -1,0 +1,68 @@
+{
+ "r1": {
+  "clean_fa": 42,
+  "clean_n": 740,
+  "clean_fa_pct": 5.68,
+  "scene_cut": {
+   "n": 150,
+   "ok": 143,
+   "pct": 95.3
+  },
+  "insertion": {
+   "n": 199,
+   "ok": 160,
+   "pct": 80.4
+  },
+  "deletion": {
+   "n": 168,
+   "ok": 33,
+   "pct": 19.6
+  },
+  "duplication": {
+   "n": 180,
+   "ok": 125,
+   "pct": 69.4
+  },
+  "frame_drop": {
+   "n": 180,
+   "ok": 32,
+   "pct": 17.8
+  },
+  "tampered_flagged_pct": 69.4
+ },
+ "r1_r3": {
+  "clean_fa": 42,
+  "clean_n": 740,
+  "clean_fa_pct": 5.68,
+  "scene_cut": {
+   "n": 150,
+   "ok": 143,
+   "pct": 95.3
+  },
+  "insertion": {
+   "n": 199,
+   "ok": 160,
+   "pct": 80.4
+  },
+  "deletion": {
+   "n": 168,
+   "ok": 33,
+   "pct": 19.6
+  },
+  "duplication": {
+   "n": 180,
+   "ok": 125,
+   "pct": 69.4
+  },
+  "frame_drop": {
+   "n": 180,
+   "ok": 32,
+   "pct": 17.8
+  },
+  "tampered_flagged_pct": 69.4
+ },
+ "fired_by_true_class": {
+  "duplication": 7
+ },
+ "n_fired": 7
+}

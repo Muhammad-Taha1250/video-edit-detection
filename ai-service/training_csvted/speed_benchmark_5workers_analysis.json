@@ -1,0 +1,60 @@
+{
+  "benchmark_videos": 20,
+  "total_frames": 6876,
+  "wall_time_5_workers_seconds": 69.61,
+  "throughput_5_workers_fps": 98.78,
+  "top_processes_before": [
+    {
+      "pid": "1134",
+      "cpu_pct": "127.4",
+      "comm": "/Applications/Antigravity IDE.app/Contents/Frameworks/Antigravity IDE Helper (Renderer).app/Contents/MacOS/Antigravity IDE Helper (Renderer)"
+    },
+    {
+      "pid": "13067",
+      "cpu_pct": "86.7",
+      "comm": "/usr/local/Cellar/python@3.11/3.11.18/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python"
+    },
+    {
+      "pid": "13061",
+      "cpu_pct": "20.1",
+      "comm": "/usr/local/Cellar/python@3.11/3.11.18/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python"
+    },
+    {
+      "pid": "164",
+      "cpu_pct": "11.6",
+      "comm": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer"
+    },
+    {
+      "pid": "441",
+      "cpu_pct": "9.2",
+      "comm": "/Applications/Antigravity IDE.app/Contents/MacOS/Electron"
+    }
+  ],
+  "top_processes_during": [
+    {
+      "pid": "1134",
+      "cpu_pct": "16.2",
+      "comm": "/Applications/Antigravity IDE.app/Contents/Frameworks/Antigravity IDE Helper (Renderer).app/Contents/MacOS/Antigravity IDE Helper (Renderer)"
+    },
+    {
+      "pid": "764",
+      "cpu_pct": "1.4",
+      "comm": "/Applications/Antigravity IDE.app/Contents/Frameworks/Antigravity IDE Helper (GPU).app/Contents/MacOS/Antigravity IDE Helper (GPU)"
+    },
+    {
+      "pid": "158",
+      "cpu_pct": "0.7",
+      "comm": "/usr/sbin/notifyd"
+    },
+    {
+      "pid": "807",
+      "cpu_pct": "0.7",
+      "comm": "/usr/local/opt/node@24/bin/node"
+    },
+    {
+      "pid": "164",
+      "cpu_pct": "0.5",
+      "comm": "/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer"
+    }
+  ]
+}

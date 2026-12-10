@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import os
+import pickle
 import subprocess
 import time
 import uuid
@@ -34,7 +35,12 @@ from pipeline.events_v3 import (
     pick_evidence_cuts,
     pick_peaks,
 )
-from pipeline.features_v2 import compute_features_from_frames, extract_features_v2
+from pipeline.features_v2 import (
+    compute_features_from_frames,
+    extract_features_v2,
+    extract_specific_frames_640x360,
+    stream_extract_features_v2,
+)
 from pipeline.cadence_v2 import cadence_report
 
 AI_SERVICE = Path(__file__).resolve().parent.parent
@@ -186,12 +192,24 @@ def decode_video_ffmpeg(
 def get_active_model_info() -> dict:
     """
     Resolves active model set based on MODEL_SET env var and availability of trained models.
+    Supports 'v5_twostage' as primary production model, with seamless fallback to final_real/final_v3.
     """
     model_set_env = os.environ.get("MODEL_SET", "").strip().lower()
+    v5_dir = MODELS_DIR / "v5_two_stage"
     final_real_dir = MODELS_DIR / "final_real"
     final_v3_dir = MODELS_DIR / "final_v3"
 
-    if model_set_env in ("v3", "synthetic", "final_v3"):
+    if model_set_env in ("v5_twostage", "twostage", "v5", "v5_stage2"):
+        if (v5_dir / "rf_candidate_model.pkl").exists():
+            chosen_dir = v5_dir
+            model_set = "v5_twostage"
+        elif (final_real_dir / "cut_detector.joblib").exists():
+            chosen_dir = final_real_dir
+            model_set = "final_real"
+        else:
+            chosen_dir = final_v3_dir
+            model_set = "final_v3"
+    elif model_set_env in ("v3", "synthetic", "final_v3"):
         chosen_dir = final_v3_dir
         model_set = "final_v3"
     elif model_set_env in ("real", "final_real"):
@@ -202,8 +220,11 @@ def get_active_model_info() -> dict:
             chosen_dir = final_v3_dir
             model_set = "final_v3"
     else:
-        # Default: use final_real if trained, else fall back to final_v3
-        if (final_real_dir / "cut_detector.joblib").exists():
+        # Default: use v5_twostage if present, else final_real, else final_v3
+        if (v5_dir / "rf_candidate_model.pkl").exists():
+            chosen_dir = v5_dir
+            model_set = "v5_twostage"
+        elif (final_real_dir / "cut_detector.joblib").exists():
             chosen_dir = final_real_dir
             model_set = "final_real"
         else:
@@ -212,10 +233,16 @@ def get_active_model_info() -> dict:
 
     model_card_path = chosen_dir / "model_card.json"
     training_data_desc = (
-        "synthetic smoke-test clips" if model_set == "final_v3" else "real source clips"
+        "5-fold source-grouped multi-domain dataset"
+        if model_set == "v5_twostage"
+        else ("synthetic smoke-test clips" if model_set == "final_v3" else "real source clips")
     )
-    model_name = "Video Edit Detection System (Two-Stage v3)"
-    model_version = "3.0.0"
+    model_name = (
+        "Video Edit Detection System (Two-Stage v5 Architecture)"
+        if model_set == "v5_twostage"
+        else "Video Edit Detection System (Two-Stage v3)"
+    )
+    model_version = "5.0.0" if model_set == "v5_twostage" else "3.0.0"
 
     if model_card_path.exists():
         try:
@@ -273,8 +300,9 @@ def get_models():
 
         cut_detector = joblib.load(cut_path)
         fd_detector = joblib.load(fd_path)
-        cut_detector.n_jobs = -1
-        fd_detector.n_jobs = -1
+        n_jobs = 1 if info["model_set"] == "v5_twostage" else -1
+        cut_detector.n_jobs = n_jobs
+        fd_detector.n_jobs = n_jobs
 
         thresholds = {"thresh_cut": 0.35, "thresh_fd": 0.20}
         if thresh_path.exists():
@@ -287,6 +315,26 @@ def get_models():
         _MODEL_CACHE["model_set"] = info["model_set"]
 
     return _MODEL_CACHE["models"]
+
+
+def get_v5_stage2_models():
+    """Loads and caches the frozen Stage 2 Random Forest and thresholds.json from models/v5_two_stage/."""
+    if "v5_stage2" not in _MODEL_CACHE:
+        v5_dir = MODELS_DIR / "v5_two_stage"
+        rf_path = v5_dir / "rf_candidate_model.pkl"
+        th_path = v5_dir / "thresholds.json"
+        if not rf_path.exists() or not th_path.exists():
+            raise FileNotFoundError(
+                f"Frozen v5_twostage Stage 2 artifacts not found in {v5_dir}."
+            )
+        with open(rf_path, "rb") as f_rf:
+            rf_stage2 = pickle.load(f_rf)
+        if hasattr(rf_stage2, "n_jobs"):
+            rf_stage2.n_jobs = 1
+        with open(th_path, "r") as f_th:
+            base_thresholds = json.load(f_th)
+        _MODEL_CACHE["v5_stage2"] = (rf_stage2, base_thresholds)
+    return _MODEL_CACHE["v5_stage2"]
 
 
 def build_stacked_features(mat: np.ndarray, w: int = 15) -> np.ndarray:
@@ -340,6 +388,7 @@ def analyze_video(
     video_path: str | Path,
     progress_cb: Optional[Callable[[int, str], None]] = None,
     job_id: Optional[str] = None,
+    threshold_mode: Optional[str] = None,
 ) -> dict:
     """
     Analyzes a video for editing events using a normalized 30 fps timeline with
@@ -372,11 +421,273 @@ def analyze_video(
             except Exception:
                 pass
 
-    _progress(5, "Inspecting video metadata & decoding at 30 fps...")
+    _progress(5, "Inspecting video metadata & resolving active model...")
 
     analysis_fps = 30.0
+    model_info = get_active_model_info()
+    model_set = model_info["model_set"]
 
-    # 1. Decode video at 30 fps using ffmpeg piped output
+    if model_set == "v5_twostage":
+        from pipeline.two_stage_v5 import STAGE2_CLASSES as STAGE2_CLASSES_OUT
+        from pipeline.two_stage_v5 import (
+            STAGE2_CLS2IDX,
+            compute_reliability,
+            extract_candidate_features,
+            generate_stage1_candidates,
+        )
+
+        # Stream-decode downscaled to 640x360 so peak RAM stays well below 400 MB
+        feats_mat, orig_fps, orig_total, orig_duration, n_analysis_frames = stream_extract_features_v2(
+            video_path=video_path,
+            target_fps=analysis_fps,
+            downscale_w=640,
+            downscale_h=360,
+            progress_cb=_progress,
+        )
+        if n_analysis_frames < 2 or len(feats_mat) == 0:
+            raise ValueError(f"Video has insufficient frames ({n_analysis_frames}) for pairwise analysis.")
+
+        _progress(70, "Executing Two-Stage Tamper Detection (v5_twostage)...")
+        cut_detector, fd_detector, _ = get_models()
+        rf_stage2, base_thresholds = get_v5_stage2_models()
+
+        raw_mode = threshold_mode if threshold_mode is not None else os.environ.get("THRESHOLD_MODE", "balanced")
+        mode = str(raw_mode).strip().lower()
+        if mode == "strict":
+            th_scale = 1.30
+        elif mode == "sensitive":
+            th_scale = 0.85
+        else:
+            mode = "balanced"
+            th_scale = 1.0
+
+        active_thresholds = {
+            k: float(np.clip(v * th_scale, 0.10, 0.90))
+            for k, v in base_thresholds.items()
+        }
+
+        decision_version = os.environ.get("DECISION_VERSION", "v6").strip().lower()
+        if decision_version == "v6":
+            # v6 decision rules (pipeline/decision_v6.py); set DECISION_VERSION=v5 for the original rules
+            from pipeline import decision_v6 as dv6
+            pruned_cands, prob_cut, prob_fd, z_mad, _cand_tags = dv6.generate_candidates_v6(
+                feats_mat, cut_detector, fd_detector
+            )
+        else:
+            decision_version = "v5"
+            pruned_cands, prob_cut, prob_fd, z_mad = generate_stage1_candidates(
+                feats_mat, cut_detector, fd_detector, mask_fd_gop=False
+            )
+        T = len(feats_mat)
+        best_cand_idx = -1
+        best_cls_name = "authentic"
+        best_margin = 0.0
+        best_prob = 0.0
+
+        rf_p = None
+        if pruned_cands:
+            cand_feats = [extract_candidate_features(feats_mat, c, T, prob_cut, prob_fd, z_mad) for c in pruned_cands]
+            rf_p = rf_stage2.predict_proba(np.vstack(cand_feats))
+
+            for ci in range(len(pruned_cands)):
+                for cls_name, cls_th in active_thresholds.items():
+                    cls_idx = STAGE2_CLS2IDX[cls_name]
+                    p_val = rf_p[ci, cls_idx]
+                    if p_val >= cls_th:
+                        margin = p_val / cls_th
+                        if margin > best_margin:
+                            best_margin = margin
+                            best_prob = p_val
+                            best_cand_idx = ci
+                            best_cls_name = cls_name
+
+        # Pair candidate proposal for insertion
+        pair_override = False
+        best_pair_entry = -1
+        best_pair_exit = -1
+        if pruned_cands and rf_p is not None and len(pruned_cands) >= 2:
+            for i in range(len(pruned_cands)):
+                for j in range(i + 1, len(pruned_cands)):
+                    e = pruned_cands[i]
+                    x = pruned_cands[j]
+                    if 5 <= (x - e) <= 150:
+                        p_e = rf_p[i, STAGE2_CLS2IDX["insertion"]]
+                        p_x = rf_p[j, STAGE2_CLS2IDX["scene_cut"]] + rf_p[j, STAGE2_CLS2IDX["deletion"]] + rf_p[j, STAGE2_CLS2IDX["insertion"]]
+                        pair_conf = (p_e + p_x) / 2.0
+                        ins_th = active_thresholds.get("insertion", 0.30)
+                        if pair_conf >= ins_th and (pair_conf / ins_th) > best_margin:
+                            best_margin = pair_conf / ins_th
+                            best_prob = pair_conf
+                            best_cls_name = "insertion"
+                            best_pair_entry = e
+                            best_pair_exit = x
+                            pair_override = True
+
+        if best_margin > 0.0 and best_cls_name != "authentic":
+            verdict = "tampered"
+            pred_cls = best_cls_name
+            conf = float(best_prob)
+            if pair_override:
+                pred_st = best_pair_entry
+                pred_en = best_pair_exit
+            else:
+                cand_t = pruned_cands[best_cand_idx]
+                pred_st = cand_t
+                pred_en = (
+                    min(T - 1, cand_t + int(feats_mat[cand_t, 25]))
+                    if pred_cls == "duplication"
+                    else (min(T - 1, cand_t + 25) if pred_cls == "insertion" else cand_t)
+                )
+        else:
+            verdict = "authentic"
+            pred_cls = "authentic"
+            conf = float(1.0 - best_prob)
+            pred_st = -1
+            pred_en = -1
+
+        decision_rule = None
+        pred_cls_prev, conf_prev = pred_cls, float(conf)
+        if decision_version == "v6":
+            ins_cls = STAGE2_CLS2IDX["insertion"]
+            run = dv6.dup_run(feats_mat) if dv6.ENABLE_R3 else None
+            if run is not None:
+                # R3: long lagged-similar run -> duplication [paste start, paste end]
+                near = [i for i, c in enumerate(pruned_cands) if abs(c - run[0]) <= 10 or abs(c - run[1]) <= 10]
+                p_dup = max([float(rf_p[i, STAGE2_CLS2IDX["duplication"]]) for i in near], default=0.0) if rf_p is not None else 0.0
+                verdict, pred_cls, pred_st, pred_en = "tampered", "duplication", int(run[0]), int(run[1])
+                conf = max(p_dup, conf_prev if pred_cls_prev == "duplication" else 0.0)
+                decision_rule = "R3_lagged_run"
+            elif dv6.ENABLE_R2 and dv6.R2_MAX_DIST is not None and len(pruned_cands) >= 2:
+                ret = dv6.insertion_by_return(feats_mat, pruned_cands, video_path, dv6.R2_MAX_DIST)
+                if ret is not None:
+                    e_r, x_r, d_r = ret
+                    ie, ix = pruned_cands.index(e_r), pruned_cands.index(x_r)
+                    p_pair = float(0.5 * ((1.0 - rf_p[ie, 0]) + (1.0 - rf_p[ix, 0]))) if rf_p is not None else 0.0
+                    verdict, pred_cls, pred_st, pred_en = "tampered", "insertion", int(e_r), int(x_r)
+                    conf = max(p_pair, conf_prev if pred_cls_prev == "insertion" else 0.0)
+                    decision_rule = f"R2_return_match(d={d_r})"
+
+        # Item D: tampered + frame_drop + confidence < 0.5 -> possible_edit + reliability tag
+        type_uncertain = False
+        display_edit_type = pred_cls
+        if verdict == "tampered" and pred_cls == "frame_drop" and conf < 0.5:
+            display_edit_type = "possible_edit"
+            type_uncertain = True
+        reliability = compute_reliability(display_edit_type, conf)
+        if verdict != "tampered":
+            # R4: no edit found -> no confidence / reliability (never 1.0 / high)
+            conf_out = None
+            reliability = "n/a"
+        else:
+            conf_out = round(float(conf), 4)
+
+        # Stream-extract only the few junction frames (downscaled <=640x360)
+        _progress(90, "Extracting junction frames for visual review...")
+        job_frames_dir = EXTRACTED_FRAMES_DIR / job_id
+        if pred_st >= 0:
+            frame_indices_to_save = [max(0, pred_st - 1), pred_st, min(n_analysis_frames - 1, pred_st + 1)]
+            if pred_en >= 0 and pred_en != pred_st:
+                frame_indices_to_save.extend([max(0, pred_en - 1), pred_en, min(n_analysis_frames - 1, pred_en + 1)])
+        else:
+            frame_indices_to_save = [0, n_analysis_frames // 2, max(0, n_analysis_frames - 1)]
+
+        extracted_images = extract_specific_frames_640x360(
+            video_path=video_path,
+            frame_indices=frame_indices_to_save,
+            out_dir=job_frames_dir,
+            job_id=job_id,
+            target_fps=analysis_fps,
+            downscale_w=640,
+            downscale_h=360,
+        )
+
+        events = []
+        if verdict == "tampered":
+            ev_obj = {
+                "type": display_edit_type,
+                "edit_type": display_edit_type,
+                "raw_edit_type": pred_cls,
+                "type_uncertain": type_uncertain,
+                "reliability": reliability,
+                "start_frame": int(pred_st),
+                "end_frame": int(pred_en),
+                "start_time": round(pred_st / analysis_fps, 3) if pred_st >= 0 else -1.0,
+                "end_time": round(pred_en / analysis_fps, 3) if pred_en >= 0 else -1.0,
+                "confidence": round(float(conf), 4),
+                "extracted_frames": {},
+            }
+            for idx_u, url_str in enumerate(extracted_images):
+                fname = Path(url_str).name
+                f_num = int(fname.replace("frame_", "").replace(".jpg", "")) if "frame_" in fname else idx_u
+                role = f"frame_{idx_u}"
+                if idx_u == 0:
+                    role = "before"
+                elif idx_u == 1:
+                    role = "junction"
+                elif idx_u == 2:
+                    role = "after"
+                ev_obj["extracted_frames"][role] = {
+                    "frame": f_num,
+                    "filename": fname,
+                    "url": url_str,
+                }
+            events.append(ev_obj)
+
+        downsampled_probs = downsample_probabilities(
+            prob_cut=prob_cut,
+            fps=analysis_fps,
+            critical_indices={int(pred_st), int(pred_en)} - {-1},
+            max_points=250,
+        )
+
+        _progress(100, "Two-stage analysis complete.")
+        # Additive diagnostics: every Stage 1 candidate with its top Stage 2 class (before thresholds)
+        candidates_out = []
+        if rf_p is not None:
+            for ci, c in enumerate(pruned_cands):
+                top_i = int(np.argmax(rf_p[ci]))
+                candidates_out.append({
+                    "frame": int(c),
+                    "time": round(float(c) / analysis_fps, 3),
+                    "top_class": STAGE2_CLASSES_OUT[top_i],
+                    "top_prob": round(float(rf_p[ci, top_i]), 4),
+                    "class_probs": {STAGE2_CLASSES_OUT[k]: round(float(rf_p[ci, k]), 4) for k in range(rf_p.shape[1])},
+                    "phash": float(feats_mat[c, 4]),
+                })
+        return {
+            "job_id": job_id,
+            "video_path": str(video_path),
+            "verdict": verdict,
+            "edit_type": display_edit_type,
+            "raw_edit_type": pred_cls,
+            "type_uncertain": type_uncertain,
+            "reliability": reliability,
+            "start_frame": int(pred_st),
+            "end_frame": int(pred_en),
+            "start_time": round(pred_st / analysis_fps, 3) if pred_st >= 0 else -1.0,
+            "end_time": round(pred_en / analysis_fps, 3) if pred_en >= 0 else -1.0,
+            "confidence": conf_out,
+            "threshold_mode": mode,
+            "extracted_frame_images": extracted_images,
+            "extracted_frames": extracted_images,
+            "events": events,
+            "cut_probabilities": downsampled_probs,
+            "duration": round(orig_duration, 3),
+            "total_frames": orig_total,
+            "fps": round(orig_fps, 2),
+            "model_set": "v5_twostage",
+            "model_name": model_info["model_name"],
+            "model_version": model_info["model_version"],
+            "training_data_description": model_info["training_data_description"],
+            "candidates_evaluated": len(pruned_cands),
+            "decision_version": decision_version,
+            "decision_rule": decision_rule,
+            "message": ("No edit found at the current sensitivity" if verdict != "tampered" else None),
+            "candidates": candidates_out,
+            "thresholds": {k: round(float(v), 4) for k, v in active_thresholds.items()},
+        }
+
+    # 1. Legacy decode video at 30 fps using ffmpeg piped output
     t_stage_0 = time.perf_counter()
     full_rate_mad: Optional[np.ndarray] = None
     try:
@@ -418,14 +729,16 @@ def analyze_video(
         raise ValueError(f"Extracted 0 frame pairs from video {video_path}")
 
     # 3. Build stacked window features
-    _progress(60, "Building temporal neighborhood features (837 dimensions)...")
+    _progress(60, "Building temporal features...")
     X = build_stacked_features(feats_mat, w=15)
     t_features = time.perf_counter() - t_stage_1
 
     # 4. Model inference
+    cut_detector, fd_detector, thresholds = get_models()
+
+    # Fallback to legacy v3/real cascade
     t_stage_2 = time.perf_counter()
     _progress(70, "Running cut detector & frame drop detector...")
-    cut_detector, fd_detector, thresholds = get_models()
     thresh_cut = thresholds.get("thresh_cut", 0.35)
     thresh_fd = thresholds.get("thresh_fd", 0.20)
 

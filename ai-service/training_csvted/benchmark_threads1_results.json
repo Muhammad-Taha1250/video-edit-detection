@@ -1,0 +1,7 @@
+{
+  "benchmark": "cv2_setNumThreads_1",
+  "videos_count": 20,
+  "total_frames": 6876,
+  "measured_wall_time_seconds": 101.42,
+  "measured_throughput_fps": 67.79
+}

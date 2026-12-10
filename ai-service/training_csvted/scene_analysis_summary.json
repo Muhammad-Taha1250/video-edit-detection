@@ -1,0 +1,602 @@
+{
+  "counts_by_set": {
+    "EOP-Frame-Deletion": 20,
+    "EOP-Frame-Duplication": 20,
+    "EOP-Frame-Insertion": 20,
+    "Frame-Deletion": 260,
+    "Frame-Duplication": 291
+  },
+  "counts_by_class": {
+    "deletion": 280,
+    "duplication": 311,
+    "insertion": 20
+  },
+  "raw_scenes_per_class": {
+    "deletion": 78,
+    "duplication": 64,
+    "insertion": 20
+  },
+  "base_scenes_per_class": {
+    "deletion": 78,
+    "duplication": 63,
+    "insertion": 20
+  },
+  "total_raw_scenes": 92,
+  "total_base_scenes": 90,
+  "suffix_variants": {
+    "CCTV Customer Footage": [
+      "CCTV Customer Footage(E)"
+    ],
+    "CCTV Customer Shoes": [
+      "CCTV Customer Shoes(M)"
+    ],
+    "CCTV Moving Person": [
+      "CCTV Moving Person(N)"
+    ],
+    "CCTV Moving Vehicles": [
+      "CCTV Moving Vehicles(M)"
+    ],
+    "CCTV Street Footage": [
+      "CCTV Street Footage(N)"
+    ],
+    "Calling Person": [
+      "Calling Person(M)"
+    ],
+    "Customer Dealing": [
+      "Customer Dealing (E)",
+      "Customer Dealing(E)"
+    ],
+    "Door Opening": [
+      "Door Opening(N)"
+    ],
+    "Moving Vehicle": [
+      "Moving Vehicle (E)",
+      "Moving Vehicle(E)"
+    ],
+    "Street View": [
+      "Street View(N)"
+    ]
+  },
+  "raw_scene_video_counts_distribution": {
+    "3": 8,
+    "4": 7,
+    "8": 3,
+    "18": 5,
+    "19": 1,
+    "2": 11,
+    "15": 2,
+    "1": 22,
+    "7": 4,
+    "6": 5,
+    "5": 4,
+    "27": 1,
+    "12": 3,
+    "13": 3,
+    "14": 4,
+    "17": 3,
+    "16": 1,
+    "11": 1,
+    "10": 2,
+    "9": 2
+  },
+  "cross_class_raw_scenes": {
+    "Water Glass": [
+      "duplication",
+      "deletion"
+    ],
+    "Water 02": [
+      "duplication",
+      "deletion"
+    ],
+    "Professor Hands 01": [
+      "duplication",
+      "deletion"
+    ],
+    "Picture": [
+      "duplication",
+      "deletion"
+    ],
+    "Traffic": [
+      "duplication",
+      "deletion"
+    ],
+    "Waterfall 02": [
+      "duplication",
+      "deletion"
+    ],
+    "Laces_knot": [
+      "duplication",
+      "insertion",
+      "deletion"
+    ],
+    "Aquarium01": [
+      "duplication",
+      "insertion",
+      "deletion"
+    ],
+    "Man_Crossing": [
+      "duplication",
+      "insertion",
+      "deletion"
+    ],
+    "Waterfall 03": [
+      "duplication",
+      "deletion"
+    ],
+    "RedBuilding 01": [
+      "duplication",
+      "insertion",
+      "deletion"
+    ],
+    "UTurn 03": [
+      "insertion",
+      "deletion"
+    ],
+    "Professor Hands 02": [
+      "duplication",
+      "deletion"
+    ],
+    "Train Track 01": [
+      "duplication",
+      "deletion"
+    ],
+    "CCTV Moving Bikes": [
+      "duplication",
+      "deletion"
+    ],
+    "Train Track 02": [
+      "duplication",
+      "deletion"
+    ],
+    "RedBuilding 02": [
+      "duplication",
+      "insertion",
+      "deletion"
+    ],
+    "RedBuilding 03": [
+      "duplication",
+      "deletion"
+    ],
+    "UTurn 02": [
+      "duplication",
+      "deletion"
+    ],
+    "Pegions 01": [
+      "insertion",
+      "deletion"
+    ],
+    "Street view 04": [
+      "insertion",
+      "deletion"
+    ],
+    "CCTV Red Car 02": [
+      "duplication",
+      "insertion",
+      "deletion"
+    ],
+    "Traffic 01": [
+      "insertion",
+      "deletion"
+    ],
+    "Park 03": [
+      "duplication",
+      "insertion",
+      "deletion"
+    ],
+    "Queen Street 02": [
+      "insertion",
+      "deletion"
+    ],
+    "Lake Side 03": [
+      "duplication",
+      "insertion",
+      "deletion"
+    ],
+    "CCTV Bikes in Fog": [
+      "duplication",
+      "deletion"
+    ],
+    "CCTV Customer Shoes(M)": [
+      "duplication",
+      "deletion"
+    ],
+    "CCTV Moving Person(N)": [
+      "duplication",
+      "deletion"
+    ],
+    "CCTV Customer Footage(E)": [
+      "duplication",
+      "deletion"
+    ],
+    "Street View(N)": [
+      "duplication",
+      "deletion"
+    ],
+    "Canal View": [
+      "duplication",
+      "deletion"
+    ],
+    "Slides": [
+      "duplication",
+      "deletion"
+    ],
+    "CCTV Street Footage(N)": [
+      "duplication",
+      "deletion"
+    ],
+    "Flying Birds": [
+      "duplication",
+      "deletion"
+    ],
+    "CCTV Moving Vehicles(M)": [
+      "duplication",
+      "deletion"
+    ],
+    "White Car": [
+      "duplication",
+      "deletion"
+    ],
+    "Calling Person(M)": [
+      "duplication",
+      "deletion"
+    ],
+    "Door Opening(N)": [
+      "duplication",
+      "deletion"
+    ],
+    "Customer Dealing(E)": [
+      "duplication",
+      "deletion"
+    ],
+    "Oil Tanker": [
+      "duplication",
+      "deletion"
+    ],
+    "Shop Banners": [
+      "duplication",
+      "deletion"
+    ],
+    "Children": [
+      "duplication",
+      "deletion"
+    ],
+    "Office View": [
+      "duplication",
+      "deletion"
+    ],
+    "Black Car": [
+      "duplication",
+      "deletion"
+    ],
+    "Standing Person": [
+      "duplication",
+      "deletion"
+    ],
+    "Passing man 02": [
+      "duplication",
+      "deletion"
+    ],
+    "Signal 04": [
+      "duplication",
+      "deletion"
+    ],
+    "CCTV RoadTurn 02": [
+      "duplication",
+      "deletion"
+    ],
+    "Aqarium01": [
+      "duplication",
+      "deletion"
+    ],
+    "Moving Fish 02": [
+      "duplication",
+      "deletion"
+    ],
+    "Lake View 01": [
+      "duplication",
+      "deletion"
+    ],
+    "Street Night View 02": [
+      "duplication",
+      "deletion"
+    ],
+    "Swings 03": [
+      "duplication",
+      "deletion"
+    ],
+    "Passing man 01": [
+      "duplication",
+      "deletion"
+    ],
+    "Highway 03": [
+      "duplication",
+      "deletion"
+    ],
+    "Aquarium02": [
+      "duplication",
+      "deletion"
+    ],
+    "Moving Fish 01": [
+      "duplication",
+      "deletion"
+    ],
+    "Pegions 02": [
+      "duplication",
+      "deletion"
+    ],
+    "Signal 05": [
+      "duplication",
+      "deletion"
+    ],
+    "Park 02": [
+      "duplication",
+      "deletion"
+    ],
+    "Train Track 03": [
+      "duplication",
+      "deletion"
+    ]
+  },
+  "cross_class_base_scenes": {
+    "Water Glass": [
+      "duplication",
+      "deletion"
+    ],
+    "Water 02": [
+      "duplication",
+      "deletion"
+    ],
+    "Professor Hands 01": [
+      "duplication",
+      "deletion"
+    ],
+    "Picture": [
+      "duplication",
+      "deletion"
+    ],
+    "Traffic": [
+      "duplication",
+      "deletion"
+    ],
+    "Waterfall 02": [
+      "duplication",
+      "deletion"
+    ],
+    "Laces_knot": [
+      "duplication",
+      "insertion",
+      "deletion"
+    ],
+    "Aquarium01": [
+      "duplication",
+      "insertion",
+      "deletion"
+    ],
+    "Man_Crossing": [
+      "duplication",
+      "insertion",
+      "deletion"
+    ],
+    "Waterfall 03": [
+      "duplication",
+      "deletion"
+    ],
+    "RedBuilding 01": [
+      "duplication",
+      "insertion",
+      "deletion"
+    ],
+    "UTurn 03": [
+      "insertion",
+      "deletion"
+    ],
+    "Professor Hands 02": [
+      "duplication",
+      "deletion"
+    ],
+    "Train Track 01": [
+      "duplication",
+      "deletion"
+    ],
+    "CCTV Moving Bikes": [
+      "duplication",
+      "deletion"
+    ],
+    "Train Track 02": [
+      "duplication",
+      "deletion"
+    ],
+    "RedBuilding 02": [
+      "duplication",
+      "insertion",
+      "deletion"
+    ],
+    "RedBuilding 03": [
+      "duplication",
+      "deletion"
+    ],
+    "UTurn 02": [
+      "duplication",
+      "deletion"
+    ],
+    "Pegions 01": [
+      "insertion",
+      "deletion"
+    ],
+    "Street view 04": [
+      "insertion",
+      "deletion"
+    ],
+    "CCTV Red Car 02": [
+      "duplication",
+      "insertion",
+      "deletion"
+    ],
+    "Traffic 01": [
+      "insertion",
+      "deletion"
+    ],
+    "Park 03": [
+      "duplication",
+      "insertion",
+      "deletion"
+    ],
+    "Queen Street 02": [
+      "insertion",
+      "deletion"
+    ],
+    "Lake Side 03": [
+      "duplication",
+      "insertion",
+      "deletion"
+    ],
+    "CCTV Bikes in Fog": [
+      "duplication",
+      "deletion"
+    ],
+    "CCTV Customer Shoes": [
+      "duplication",
+      "deletion"
+    ],
+    "CCTV Moving Person": [
+      "duplication",
+      "deletion"
+    ],
+    "CCTV Customer Footage": [
+      "duplication",
+      "deletion"
+    ],
+    "Street View": [
+      "duplication",
+      "deletion"
+    ],
+    "Canal View": [
+      "duplication",
+      "deletion"
+    ],
+    "Slides": [
+      "duplication",
+      "deletion"
+    ],
+    "CCTV Street Footage": [
+      "duplication",
+      "deletion"
+    ],
+    "Moving Vehicle": [
+      "duplication",
+      "deletion"
+    ],
+    "Flying Birds": [
+      "duplication",
+      "deletion"
+    ],
+    "CCTV Moving Vehicles": [
+      "duplication",
+      "deletion"
+    ],
+    "White Car": [
+      "duplication",
+      "deletion"
+    ],
+    "Calling Person": [
+      "duplication",
+      "deletion"
+    ],
+    "Door Opening": [
+      "duplication",
+      "deletion"
+    ],
+    "Customer Dealing": [
+      "duplication",
+      "deletion"
+    ],
+    "Oil Tanker": [
+      "duplication",
+      "deletion"
+    ],
+    "Shop Banners": [
+      "duplication",
+      "deletion"
+    ],
+    "Children": [
+      "duplication",
+      "deletion"
+    ],
+    "Office View": [
+      "duplication",
+      "deletion"
+    ],
+    "Black Car": [
+      "duplication",
+      "deletion"
+    ],
+    "Standing Person": [
+      "duplication",
+      "deletion"
+    ],
+    "Passing man 02": [
+      "duplication",
+      "deletion"
+    ],
+    "Signal 04": [
+      "duplication",
+      "deletion"
+    ],
+    "CCTV RoadTurn 02": [
+      "duplication",
+      "deletion"
+    ],
+    "Aqarium01": [
+      "duplication",
+      "deletion"
+    ],
+    "Moving Fish 02": [
+      "duplication",
+      "deletion"
+    ],
+    "Lake View 01": [
+      "duplication",
+      "deletion"
+    ],
+    "Street Night View 02": [
+      "duplication",
+      "deletion"
+    ],
+    "Swings 03": [
+      "duplication",
+      "deletion"
+    ],
+    "Passing man 01": [
+      "duplication",
+      "deletion"
+    ],
+    "Highway 03": [
+      "duplication",
+      "deletion"
+    ],
+    "Aquarium02": [
+      "duplication",
+      "deletion"
+    ],
+    "Moving Fish 01": [
+      "duplication",
+      "deletion"
+    ],
+    "Pegions 02": [
+      "duplication",
+      "deletion"
+    ],
+    "Signal 05": [
+      "duplication",
+      "deletion"
+    ],
+    "Park 02": [
+      "duplication",
+      "deletion"
+    ],
+    "Train Track 03": [
+      "duplication",
+      "deletion"
+    ]
+  }
+}

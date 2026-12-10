@@ -58,7 +58,7 @@ export interface VideoRecord {
   error_message?: string | null;
   result_id?: number;
   edits_detected?: number;
-  confidence_score?: number;
+  confidence_score?: number | null;
   analysis_date?: string;
 }
 
@@ -85,6 +85,8 @@ export interface EditEvent {
   result_id?: number;
   edit_type: string;
   type?: string;
+  reliability?: "high" | "medium" | "low";
+  type_uncertain?: boolean;
   start_frame: number;
   end_frame: number;
   start_time: number;
@@ -136,10 +138,11 @@ export interface AnalysisSummary {
   fps: number;
   total_frames: number;
   edits_detected: number;
-  confidence_score: number;
+  confidence_score: number | null;
   model_name: string;
   model_version: string;
   model_set?: string;
+  threshold_mode?: string;
   training_data_description?: string;
   analysis_date: string;
   error?: string | null;
@@ -166,7 +169,7 @@ export interface VideoDetail {
     video_id: number;
     total_frames: number;
     edits_detected: number;
-    confidence_score: number;
+    confidence_score: number | null;
     analysis_date: string;
   } | null;
   segments?: EditEvent[];
@@ -248,13 +251,13 @@ export function uploadVideo(
     };
 
     const formData = new FormData();
-    formData.append("video", file);
     if (meta.requested_by) {
-      formData.append("requested_by", meta.requested_by);
+      formData.append("requested_by", meta.requested_by.trim());
     }
     if (meta.case_ref) {
-      formData.append("case_ref", meta.case_ref);
+      formData.append("case_ref", meta.case_ref.trim());
     }
+    formData.append("video", file);
     xhr.send(formData);
   });
 }

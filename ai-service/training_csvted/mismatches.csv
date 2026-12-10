@@ -1,0 +1,76 @@
+set,csv_file,video_name,has_video_file,start,end,calc_len_end_minus_start_plus_1,stated_frames_in_csv,filename_prefix_count,len_mismatch,fn_count_mismatch
+Frame-Duplication,Duplication.csv,015_Dup_072_085_Shop Banners,True,72,85,14,15,15,True,True
+Frame-Duplication,Duplication.csv,015_Dup_079_092_Children,True,79,92,14,15,15,True,True
+Frame-Duplication,Duplication.csv,020_Dup_089_106_Shop Banners,True,89,106,18,20,20,True,True
+Frame-Duplication,Duplication.csv,020_Dup_133_153_Street View(N),True,133,153,21,20,20,True,True
+Frame-Duplication,Duplication.csv,025_Dup_086_108_Shop Banners,True,86,108,23,25,25,True,True
+Frame-Duplication,Duplication.csv,025_Dup_101_123_Children,True,101,123,23,25,25,True,True
+Frame-Duplication,Duplication.csv,030_Dup_079_109_CCTV Customer Footage(E),True,79,109,31,30,30,True,True
+Frame-Duplication,Duplication.csv,030_Dup_092_119_Children,True,92,119,28,30,30,True,True
+Frame-Duplication,Duplication.csv,030_Dup_093_123_CCTV Street Footage(N),True,93,123,31,30,30,True,True
+Frame-Duplication,Duplication.csv,030_Dup_094_120_Shop Banners,True,94,120,27,30,30,True,True
+Frame-Duplication,Duplication.csv,035_Dup_092_123_Shop Banners,True,92,123,32,35,35,True,True
+Frame-Duplication,Duplication.csv,035_Dup_102_133_Children,True,102,133,32,35,35,True,True
+Frame-Duplication,Duplication.csv,035_Dup_124_159_CCTV Bikes in Fog,True,124,159,36,35,35,True,True
+Frame-Duplication,Duplication.csv,035_Dup_137_172_Canal View,True,137,172,36,35,35,True,True
+Frame-Duplication,Duplication.csv,040_Dup_098_134_Shop Banners,True,98,134,37,40,40,True,True
+Frame-Duplication,Duplication.csv,040_Dup_111_147_Children,True,111,147,37,40,40,True,True
+Frame-Duplication,Duplication.csv,040_Dup_111_151_CCTV Bikes in Fog,True,111,151,41,40,40,True,True
+Frame-Duplication,Duplication.csv,040_Dup_204_244_Moving Vehicle(E),True,204,244,41,40,40,True,True
+Frame-Duplication,Duplication.csv,045_Dup_053_098_Street View(N),True,53,98,46,45,45,True,True
+Frame-Duplication,Duplication.csv,045_Dup_097_138_Shop Banners,True,97,138,42,45,45,True,True
+Frame-Duplication,Duplication.csv,045_Dup_108_147_Children,True,108,147,40,45,45,True,True
+Frame-Duplication,Duplication.csv,050_Dup_094_139_Shop Banners,True,94,139,46,50,50,True,True
+Frame-Duplication,Duplication.csv,050_Dup_110_156_Children,True,110,156,47,50,50,True,True
+Frame-Duplication,Duplication.csv,050_Dup_126_176_CCTV Bikes in Fog,True,126,176,51,50,50,True,True
+Frame-Insertion,Insertion.csv,010_Ins_021_029_Shop Banners,False,21,29,9,10,10,True,True
+Frame-Insertion,Insertion.csv,010_Ins_037_045_Children,False,37,45,9,10,10,True,True
+Frame-Insertion,Insertion.csv,010_Ins_067_077_Canal View,False,67,77,11,10,10,True,True
+Frame-Insertion,Insertion.csv,015_Ins_056_069_Shop Banners,False,56,69,14,15,15,True,True
+Frame-Insertion,Insertion.csv,015_Ins_066_079_Children,False,66,79,14,15,15,True,True
+Frame-Insertion,Insertion.csv,015_Ins_071_084_Customer Dealing (E),False,71,84,14,15,15,True,True
+Frame-Insertion,Insertion.csv,020_Ins_018_036_Shop Banners,False,18,36,19,20,20,True,True
+Frame-Insertion,Insertion.csv,020_Ins_099_117_Children,False,99,117,19,20,20,True,True
+Frame-Insertion,Insertion.csv,025_Ins_023_045_Children,False,23,45,23,25,25,True,True
+Frame-Insertion,Insertion.csv,025_Ins_065_090_CCTV Customer Footage (E),False,65,90,26,25,25,True,True
+Frame-Insertion,Insertion.csv,025_Ins_067_088_Shop Banners,False,67,88,22,25,25,True,True
+Frame-Insertion,Insertion.csv,025_Ins_117_142_Street View(N),False,117,142,26,25,25,True,True
+Frame-Insertion,Insertion.csv,030_Ins_020_047_Shop Banners,False,20,47,28,30,30,True,True
+Frame-Insertion,Insertion.csv,030_Ins_048_075_Children,False,48,75,28,30,30,True,True
+Frame-Insertion,Insertion.csv,030_Ins_108_138_Canal View,False,108,138,31,30,30,True,True
+Frame-Insertion,Insertion.csv,035_Ins_037_072_Moving Vehicle (E),False,37,72,36,35,35,True,True
+Frame-Insertion,Insertion.csv,035_Ins_044_075_Shop Banners,False,44,75,32,35,35,True,True
+Frame-Insertion,Insertion.csv,035_Ins_082_114_Children,False,82,114,33,35,35,True,True
+Frame-Insertion,Insertion.csv,040_Ins_046_086_Street View(N),False,46,86,41,40,40,True,True
+Frame-Insertion,Insertion.csv,040_Ins_050_090_Canal View,False,50,90,41,40,40,True,True
+Frame-Insertion,Insertion.csv,040_Ins_052_088_Shop Banners,False,52,88,37,40,40,True,True
+Frame-Insertion,Insertion.csv,040_Ins_071_111_CCTV Customer Footage(E),False,71,111,41,40,40,True,True
+Frame-Insertion,Insertion.csv,040_Ins_172_212_Moving Vehicle (E),False,172,212,41,40,40,True,True
+Frame-Insertion,Insertion.csv,043_Ins_717_760_Waterfall 02,False,717,760,44,43,43,True,True
+Frame-Insertion,Insertion.csv,045_Ins_033_073_Shop Banners,False,33,73,41,45,45,True,True
+Frame-Insertion,Insertion.csv,045_Ins_041_081_Children,False,41,81,41,45,45,True,True
+Frame-Insertion,Insertion.csv,045_Ins_135_180_Canal View,False,135,180,46,45,45,True,True
+Frame-Insertion,Insertion.csv,045_Ins_200_245_Moving Vehicle (E),False,200,245,46,45,45,True,True
+Frame-Insertion,Insertion.csv,049_Ins_067_116_Professor Hands 02,False,67,116,50,49,49,True,True
+Frame-Insertion,Insertion.csv,050_Ins_040_090_Moving Vehicle (E),False,40,90,51,50,50,True,True
+Frame-Insertion,Insertion.csv,050_Ins_042_092_CCTV Customer Footage(E),False,42,92,51,50,50,True,True
+Frame-Insertion,Insertion.csv,050_Ins_054_099_Children,False,54,99,46,50,50,True,True
+Frame-Insertion,Insertion.csv,050_Ins_140_190_Slides,False,140,190,51,50,50,True,True
+Frame-Insertion,Insertion.csv,050_Ins_204_254_Waterfall 03,False,204,254,51,50,50,True,True
+Frame-Insertion,Insertion.csv,050_Ins_331_381_Uni Road 01,False,331,381,51,50,50,True,True
+Frame-Insertion,Insertion.csv,054_Ins_333_387_RedBuilding 01,False,333,387,55,54,54,True,True
+Frame-Insertion,Insertion.csv,068_Ins_367_435_Train Track 02,False,367,435,69,68,68,True,True
+Frame-Insertion,Insertion.csv,080_Ins_255_335_Laces_knot,False,255,335,81,80,80,True,True
+Frame-Insertion,Insertion.csv,085_Ins_296_381_RedBuilding 02,False,296,381,86,85,85,True,True
+Frame-Insertion,Insertion.csv,090_Ins_652_742_Professor Hands 01,False,652,742,91,90,90,True,True
+Frame-Insertion,Insertion.csv,100_Ins_531_631_Park,False,531,631,101,100,100,True,True
+Frame-Insertion,Insertion.csv,119_Ins_202_321_RedBuilding 02,False,202,321,120,119,119,True,True
+Frame-Insertion,Insertion.csv,140_Ins_072_212_Water 01,False,72,212,141,140,140,True,True
+Frame-Insertion,Insertion.csv,150_Ins_256_406_UTurn 03,False,256,406,151,150,150,True,True
+Frame-Insertion,Insertion.csv,160_Ins_053_213_Train Track 02,False,53,213,161,160,160,True,True
+Frame-Insertion,Insertion.csv,190_Ins_304_494_UTurn 02,False,304,494,191,190,190,True,True
+Frame-Insertion,Insertion.csv,222_Ins_097_319_CCTV RoadTurn02,False,97,319,223,222,222,True,True
+Frame-Insertion,Insertion.csv,230_Ins_138_368_Professor Hands 01,False,138,368,231,230,230,True,True
+Frame-Insertion,Insertion.csv,255_Ins_280_535_Man_Crossing,False,280,535,256,255,255,True,True
+Frame-Insertion,Insertion.csv,300_Ins_191_491_Water 02,False,191,491,301,300,300,True,True
+Frame-Insertion,Insertion.csv,499_Ins_144_643_Aqarium01,False,144,643,500,499,499,True,True

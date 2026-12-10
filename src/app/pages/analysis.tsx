@@ -82,29 +82,38 @@ const FrameImage = memo(function FrameImage({
   );
 });
 
+// Wording shared with the PDF report (server/pdfReport.js)
+export const NO_EDITS_TEXT =
+  "No edits detected at the current sensitivity. This check cannot rule out subtle edits.";
+
 // ── Helper functions ──────────────────────────────────────────────────────────
-function isEventLowConfidence(ev?: { confidence?: number; evidence_z?: number | null } | number, zScore?: number | null): boolean {
+// Confidence = Stage 2 class probability. Low whenever confidence < 50% (no legacy z-score rule).
+function isEventLowConfidence(ev?: { confidence?: number; evidence_z?: number | null } | number): boolean {
   if (ev === undefined || ev === null) return false;
-  let conf: number; let z: number | null = null;
-  if (typeof ev === "object") {
-    conf = typeof ev.confidence === "number" ? ev.confidence : 1.0;
-    z = ev.evidence_z !== undefined && ev.evidence_z !== null ? Number(ev.evidence_z) : null;
-  } else {
-    conf = typeof ev === "number" ? ev : 1.0;
-    z = zScore !== undefined && zScore !== null ? Number(zScore) : null;
-  }
+  let conf = typeof ev === "object" ? (typeof ev.confidence === "number" ? ev.confidence : 1.0) : ev;
   if (conf > 1.0) conf = conf / 100.0;
-  if (z !== null && z >= 15) return false;
-  if (z !== null) return z < 15 && conf < 0.5;
-  return false;
+  return conf < 0.5;
+}
+
+function computeClientReliability(type?: string, confidence?: number): "high" | "medium" | "low" {
+  let conf = typeof confidence === "number" ? confidence : 1.0;
+  if (conf > 1.0) conf = conf / 100.0;
+  if (conf < 0.5) return "low";
+  switch ((type || "").toLowerCase()) {
+    case "scene_cut":
+    case "insertion":
+    case "authentic":
+      return "high";
+    case "duplication":
+      return "medium";
+    default:
+      return "low";
+  }
 }
 
 function isEventHighConfidence(ev?: EditEvent): boolean {
   if (!ev) return false;
-  if (ev.evidence_z !== undefined && ev.evidence_z !== null) {
-    return Number(ev.evidence_z) >= 15;
-  }
-  return !isEventLowConfidence(ev) && (ev.confidence ?? 0) >= 0.5;
+  return (ev.reliability ?? computeClientReliability(ev.edit_type, ev.confidence)) === "high";
 }
 
 function getTimelineColor(ev: EditEvent): string {
@@ -181,7 +190,7 @@ function VideoTimeline({ duration, events }: { duration: number; events: EditEve
         <span className="font-medium text-foreground text-[11px]">Legend:</span>
         <div className="flex items-center gap-1.5">
           <span className="size-2.5 rounded-sm bg-red-500 inline-block shrink-0" />
-          <span>High confidence (z ≥ 15)</span>
+          <span>High reliability</span>
         </div>
         <div className="flex items-center gap-1.5">
           <span className="size-2.5 rounded-sm bg-amber-500 inline-block shrink-0" />
@@ -205,6 +214,7 @@ function getFriendlyName(type?: string): string {
     case "duplication": return "Frame duplication";
     case "frame_drop":
     case "framedrop":   return "Dropped frames";
+    case "possible_edit": return "Possible edit (type uncertain)";
     default:            return type;
   }
 }
@@ -227,11 +237,14 @@ function formatRoleLabel(role: string): string {
 function EditBadge({ type, ev }: { type: string; ev?: { confidence?: number; evidence_z?: number | null } }) {
   const isLow = isEventLowConfidence(ev);
   const friendly = getFriendlyName(type);
+  const confPct = typeof ev?.confidence === "number"
+    ? ` (${(ev.confidence > 1.0 ? ev.confidence : ev.confidence * 100).toFixed(1)}%)`
+    : "";
 
   if (isLow) {
     return (
       <Badge variant="outline" className="bg-muted text-muted-foreground border-muted-foreground/30 font-normal">
-        Possible {friendly} (low confidence)
+        Possible {friendly}{confPct} (low reliability)
       </Badge>
     );
   }
@@ -241,11 +254,12 @@ function EditBadge({ type, ev }: { type: string; ev?: { confidence?: number; evi
     scene_cut:   "bg-indigo-600 hover:bg-indigo-700 text-white",
     insertion:   "bg-blue-600 hover:bg-blue-700 text-white",
     duplication: "bg-purple-600 hover:bg-purple-700 text-white",
-    frame_drop:  "bg-amber-600 hover:bg-amber-700 text-white",
-    framedrop:   "bg-amber-600 hover:bg-amber-700 text-white",
+    frame_drop:    "bg-amber-600 hover:bg-amber-700 text-white",
+    framedrop:     "bg-amber-600 hover:bg-amber-700 text-white",
+    possible_edit: "bg-amber-600 hover:bg-amber-700 text-white",
   };
   const cls = colorMap[type.toLowerCase()] ?? "bg-secondary text-secondary-foreground";
-  return <Badge className={cls}>{friendly}</Badge>;
+  return <Badge className={cls}>{friendly}{confPct}</Badge>;
 }
 
 // ── Verdict badge ──────────────────────────────────────────────────────────
@@ -350,9 +364,12 @@ const EventRow = memo(function EventRow({ ev, idx, fps }: {
           {(ev.confidence * 100).toFixed(1)}%
         </span>
         <span className="block text-[11px] text-muted-foreground">
-          Change vs normal: {(ev.edit_type === "frame_drop" || ev.type === "frame_drop" || ev.evidence_z == null) ? "n/a" : `${Number(ev.evidence_z).toFixed(1)}x`}
+          Confidence = class probability
         </span>
         {isLow && <span className="block text-[11px] text-amber-600 dark:text-amber-400">Manual review needed</span>}
+        <span className="block text-[11px] text-muted-foreground capitalize">
+          Reliability: {ev.reliability ?? computeClientReliability(ev.edit_type, ev.confidence)}
+        </span>
       </td>
       <td className="py-3 px-4">
         {frameCount > 0 ? (
@@ -655,7 +672,11 @@ export function AnalysisPage() {
 
         <SummaryCard label="Detection Score" icon={Sparkles} iconClass="text-purple-500">
           <span className="text-xl font-bold">
-            <CountUpNum value={Math.round(summary.confidence_score || 0)} suffix="%" />
+            {events.length === 0 || summary.confidence_score == null ? (
+              <span title="No edit found at the current sensitivity">n/a</span>
+            ) : (
+              <CountUpNum value={Math.round(summary.confidence_score || 0)} suffix="%" />
+            )}
           </span>
         </SummaryCard>
 
@@ -689,7 +710,7 @@ export function AnalysisPage() {
                           rounded-xl p-3" role="alert">
             <AlertTriangle className="size-4 text-amber-600 dark:text-amber-400 flex-shrink-0" />
             <span className="font-medium">
-              Note: One or more detected events have a low detection score (evidence &lt; 15x and score &lt; 50%). Low-confidence events need manual review.
+              Note: One or more detected events have confidence below 50% (low reliability). These events need manual review.
             </span>
           </div>
         )}
@@ -698,7 +719,7 @@ export function AnalysisPage() {
           <Info className="size-4 flex-shrink-0" />
           <span>
             Detection covers cuts, insertions, duplicated frames and dropped frames.
-            Not detecting an edit does not guarantee the video is authentic.
+            {isClean ? ` ${NO_EDITS_TEXT}` : " Not detecting an edit does not guarantee the video is authentic."}
           </span>
         </div>
       </div>
@@ -732,9 +753,13 @@ export function AnalysisPage() {
                 <div className="mx-auto size-16 bg-green-100 dark:bg-green-950/40 rounded-full flex items-center justify-center">
                   <CheckCircle className="size-8 text-green-600 dark:text-green-400" />
                 </div>
-                <h3 className="text-lg font-semibold text-green-900 dark:text-green-200">No Edits Detected</h3>
+                <h3 className="text-lg font-semibold text-green-900 dark:text-green-200">No edits detected</h3>
                 <p className="text-sm text-green-700 dark:text-green-300 max-w-md mx-auto">
-                  The model did not find any deletion cuts, inserted segments, duplicated frames, or rate-change drops in this clip.
+                  {NO_EDITS_TEXT}
+                  {summary.threshold_mode ? ` (threshold mode: ${summary.threshold_mode})` : ""}
+                </p>
+                <p className="text-xs text-green-700/80 dark:text-green-300/80">
+                  No edit found at the current sensitivity · Confidence: n/a · Reliability: n/a
                 </p>
               </CardContent>
             </Card>
@@ -795,7 +820,7 @@ export function AnalysisPage() {
                           </div>
                           <div className="flex items-center gap-2">
                             <Badge variant="outline" className="text-xs">
-                              z={(ev.edit_type === "frame_drop" || ev.type === "frame_drop" || ev.evidence_z == null) ? "n/a" : `${Number(ev.evidence_z).toFixed(1)}x`}
+                              Reliability: {ev.reliability ?? computeClientReliability(ev.edit_type, ev.confidence)}{summary.threshold_mode ? ` · ${summary.threshold_mode}` : ""}
                             </Badge>
                             <Badge variant="outline" className={`text-xs ${isEventLowConfidence(ev) ? "border-amber-300 text-amber-700 bg-amber-50 dark:bg-amber-950/30 dark:text-amber-300" : ""}`}>
                               {(ev.confidence * 100).toFixed(1)}%
@@ -1019,6 +1044,7 @@ export function AnalysisPage() {
                   {[
                     ["Detection Model", summary.model_name || "VideoEditDetect v3"],
                     ["Model Version",   summary.model_version || "3.0.0"],
+                    ["Threshold Mode",  summary.threshold_mode || "balanced"],
                     ["Architecture",    "Two-Stage (RF Cut + Decision Cascade + FD)"],
                     ["Training Data",   summary.training_data_description || data.training_data_description || "synthetic smoke-test clips"],
                     ["Feature Dimensions", "837 (27 features × 31 temporal window)"],

@@ -7,7 +7,20 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$ROOT_DIR"
 
-echo "=== Starting All Services ==="
+export MODEL_SET="${MODEL_SET:-v5_twostage}"
+export THRESHOLD_MODE="${THRESHOLD_MODE:-balanced}"
+export MAX_DURATION_SEC="${MAX_DURATION_SEC:-60}"
+
+echo "=== Starting All VideoGuard Demo Services ==="
+echo "  MODEL_SET=$MODEL_SET | THRESHOLD_MODE=$THRESHOLD_MODE | MAX_DURATION_SEC=$MAX_DURATION_SEC"
+
+# Check local MySQL availability (required by Express)
+if command -v nc >/dev/null 2>&1; then
+  if ! nc -z 127.0.0.1 3306 >/dev/null 2>&1; then
+    echo "WARNING: Local MySQL does not appear to be listening on 127.0.0.1:3306."
+    echo "         If Express fails DB queries, start MySQL (e.g., 'brew services start mysql')."
+  fi
+fi
 
 # 1. Kill anything on ports 5001, 4000, 5173
 echo "Stopping any existing processes on ports 5001, 4000, 5173..."
@@ -24,41 +37,46 @@ sleep 1
 mkdir -p logs
 
 # 3. Start Flask, Express, and Vite in background with logs
-echo "Starting Flask AI service with MODEL_SET=v3..."
-nohup env MODEL_SET=v3 PYTHONPATH=ai-service ai-service/venv/bin/python ai-service/service/app.py > logs/flask.log 2>&1 &
+echo "Starting Flask AI service (port 5001, MODEL_SET=$MODEL_SET, THRESHOLD_MODE=$THRESHOLD_MODE)..."
+nohup env HOST=127.0.0.1 PORT=5001 MODEL_SET="$MODEL_SET" THRESHOLD_MODE="$THRESHOLD_MODE" MAX_DURATION_SEC="$MAX_DURATION_SEC" PYTHONPATH=ai-service \
+  ai-service/venv/bin/python ai-service/service/app.py > logs/flask.log 2>&1 &
 disown $! 2>/dev/null || true
 
-echo "Starting Express backend..."
-(cd server && exec nohup node index.js > ../logs/express.log 2>&1) &
+echo "Starting Express backend (port 4000)..."
+(cd server && exec nohup env AI_SERVICE_URL=http://127.0.0.1:5001 node index.js > ../logs/express.log 2>&1) &
 disown $! 2>/dev/null || true
 
-echo "Starting Vite frontend..."
+echo "Starting Vite frontend (port 5173)..."
 nohup node -e 'process.on("SIGHUP", ()=>{}); import("./node_modules/vite/bin/vite.js");' > logs/vite.log 2>&1 &
 disown $! 2>/dev/null || true
 
 # 4. Wait for services to initialize
 echo "Waiting for services to initialize..."
-for i in {1..15}; do
-  if curl -s http://localhost:5001/health >/dev/null 2>&1 && curl -s http://localhost:4000/api/health >/dev/null 2>&1; then
+for i in {1..25}; do
+  if curl -s http://127.0.0.1:5001/health >/dev/null 2>&1 \
+     && curl -s http://127.0.0.1:4000/api/health >/dev/null 2>&1 \
+     && curl -s http://127.0.0.1:5173 >/dev/null 2>&1; then
     break
   fi
   sleep 1
 done
 
-# 5. Print the health JSON of Flask and Express
+# 5. Print health JSONs
 echo ""
 echo "=== Health Checks ==="
 echo "Flask Health JSON:"
-curl -s http://localhost:5001/health || echo '{"error": "Failed to connect to Flask"}'
+curl -s http://127.0.0.1:5001/health || echo '{"error": "Failed to connect to Flask"}'
 echo ""
 echo "Express Health JSON:"
-curl -s http://localhost:4000/api/health || echo '{"error": "Failed to connect to Express"}'
+curl -s http://127.0.0.1:4000/api/health || echo '{"error": "Failed to connect to Express"}'
 echo ""
 
-# 6. Print the service URLs
+# 6. Print service URLs and demo folder
 echo ""
 echo "=== Service URLs ==="
-echo "  Flask AI Service:  http://localhost:5001"
-echo "  Express API:       http://localhost:4000"
-echo "  Vite Frontend:     http://localhost:5173"
+echo "  Frontend (open in browser): http://localhost:5173"
+echo "  Express API:                http://127.0.0.1:4000"
+echo "  Flask AI Service:           http://127.0.0.1:5001"
+echo "  Demo Videos Folder:         ~/fyp_data/demo_videos/"
+echo "  Stop All Services:          ./scripts/stop_all.sh"
 echo "===================="

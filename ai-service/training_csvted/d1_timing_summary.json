@@ -1,0 +1,12 @@
+{
+  "stage1_previous_minutes": 27.16,
+  "stage2_resume_minutes": 53.34,
+  "stage2_new_videos": 681,
+  "stage2_new_frames": 241481,
+  "stage2_throughput_fps": 75.46,
+  "stage3_minutes": 3.2,
+  "stage3_items": 106,
+  "stage3_frames": 16072,
+  "total_resume_minutes": 56.56,
+  "total_combined_minutes": 83.72
+}

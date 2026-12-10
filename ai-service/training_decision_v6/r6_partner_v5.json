@@ -1,0 +1,1206 @@
+[
+ {
+  "video": "deletion_clip_02.mov",
+  "true": "deletion",
+  "mode": "balanced",
+  "verdict": "tampered",
+  "pred": "insertion",
+  "start": 58,
+  "end": 95,
+  "conf": 0.394,
+  "reliability": "low",
+  "rule": null,
+  "n_cands": 3,
+  "located": true,
+  "type_ok": false,
+  "true_rows": [
+   95
+  ],
+  "no_position": false
+ },
+ {
+  "video": "deletion_clip_02.mov",
+  "true": "deletion",
+  "mode": "sensitive",
+  "verdict": "tampered",
+  "pred": "insertion",
+  "start": 58,
+  "end": 95,
+  "conf": 0.394,
+  "reliability": "low",
+  "rule": null,
+  "n_cands": 3,
+  "located": true,
+  "type_ok": false,
+  "true_rows": [
+   95
+  ],
+  "no_position": false
+ },
+ {
+  "video": "deletion_clip_03.mov",
+  "true": "deletion",
+  "mode": "balanced",
+  "verdict": "authentic",
+  "pred": "authentic",
+  "start": -1,
+  "end": -1,
+  "conf": null,
+  "reliability": "n/a",
+  "rule": null,
+  "n_cands": 17,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [
+   147
+  ],
+  "no_position": false
+ },
+ {
+  "video": "deletion_clip_03.mov",
+  "true": "deletion",
+  "mode": "sensitive",
+  "verdict": "authentic",
+  "pred": "authentic",
+  "start": -1,
+  "end": -1,
+  "conf": null,
+  "reliability": "n/a",
+  "rule": null,
+  "n_cands": 17,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [
+   147
+  ],
+  "no_position": false
+ },
+ {
+  "video": "deletion_clip_05.mov",
+  "true": "deletion",
+  "mode": "balanced",
+  "verdict": "tampered",
+  "pred": "scene_cut",
+  "start": 150,
+  "end": 150,
+  "conf": 0.64,
+  "reliability": "high",
+  "rule": null,
+  "n_cands": 12,
+  "located": true,
+  "type_ok": false,
+  "true_rows": [
+   150
+  ],
+  "no_position": false
+ },
+ {
+  "video": "deletion_clip_05.mov",
+  "true": "deletion",
+  "mode": "sensitive",
+  "verdict": "tampered",
+  "pred": "scene_cut",
+  "start": 150,
+  "end": 150,
+  "conf": 0.64,
+  "reliability": "high",
+  "rule": null,
+  "n_cands": 12,
+  "located": true,
+  "type_ok": false,
+  "true_rows": [
+   150
+  ],
+  "no_position": false
+ },
+ {
+  "video": "deletion_clip_07.mov",
+  "true": "deletion",
+  "mode": "balanced",
+  "verdict": "tampered",
+  "pred": "deletion",
+  "start": 124,
+  "end": 124,
+  "conf": 0.3263,
+  "reliability": "low",
+  "rule": null,
+  "n_cands": 20,
+  "located": true,
+  "type_ok": true,
+  "true_rows": [
+   124,
+   157
+  ],
+  "no_position": false
+ },
+ {
+  "video": "deletion_clip_07.mov",
+  "true": "deletion",
+  "mode": "sensitive",
+  "verdict": "tampered",
+  "pred": "deletion",
+  "start": 124,
+  "end": 124,
+  "conf": 0.3263,
+  "reliability": "low",
+  "rule": null,
+  "n_cands": 20,
+  "located": true,
+  "type_ok": true,
+  "true_rows": [
+   124,
+   157
+  ],
+  "no_position": false
+ },
+ {
+  "video": "deletion_clip_09.mov",
+  "true": "deletion",
+  "mode": "balanced",
+  "verdict": "tampered",
+  "pred": "insertion",
+  "start": 117,
+  "end": 142,
+  "conf": 0.3936,
+  "reliability": "low",
+  "rule": null,
+  "n_cands": 9,
+  "located": true,
+  "type_ok": false,
+  "true_rows": [
+   117
+  ],
+  "no_position": false
+ },
+ {
+  "video": "deletion_clip_09.mov",
+  "true": "deletion",
+  "mode": "sensitive",
+  "verdict": "tampered",
+  "pred": "insertion",
+  "start": 117,
+  "end": 142,
+  "conf": 0.3936,
+  "reliability": "low",
+  "rule": null,
+  "n_cands": 9,
+  "located": true,
+  "type_ok": false,
+  "true_rows": [
+   117
+  ],
+  "no_position": false
+ },
+ {
+  "video": "deletion_clip_17.mov",
+  "true": "deletion",
+  "mode": "balanced",
+  "verdict": "tampered",
+  "pred": "deletion",
+  "start": 141,
+  "end": 141,
+  "conf": 0.4058,
+  "reliability": "low",
+  "rule": null,
+  "n_cands": 20,
+  "located": false,
+  "type_ok": true,
+  "true_rows": [
+   178
+  ],
+  "no_position": false
+ },
+ {
+  "video": "deletion_clip_17.mov",
+  "true": "deletion",
+  "mode": "sensitive",
+  "verdict": "tampered",
+  "pred": "deletion",
+  "start": 141,
+  "end": 141,
+  "conf": 0.4058,
+  "reliability": "low",
+  "rule": null,
+  "n_cands": 20,
+  "located": false,
+  "type_ok": true,
+  "true_rows": [
+   178
+  ],
+  "no_position": false
+ },
+ {
+  "video": "duplication_clip_01.mov",
+  "true": "duplication",
+  "mode": "balanced",
+  "verdict": "tampered",
+  "pred": "duplication",
+  "start": 150,
+  "end": 195,
+  "conf": 0.3116,
+  "reliability": "low",
+  "rule": null,
+  "n_cands": 6,
+  "located": false,
+  "type_ok": true,
+  "true_rows": [
+   123,
+   168
+  ],
+  "no_position": false
+ },
+ {
+  "video": "duplication_clip_01.mov",
+  "true": "duplication",
+  "mode": "sensitive",
+  "verdict": "tampered",
+  "pred": "duplication",
+  "start": 150,
+  "end": 195,
+  "conf": 0.3116,
+  "reliability": "low",
+  "rule": null,
+  "n_cands": 6,
+  "located": false,
+  "type_ok": true,
+  "true_rows": [
+   123,
+   168
+  ],
+  "no_position": false
+ },
+ {
+  "video": "duplication_clip_04.mov",
+  "true": "duplication",
+  "mode": "balanced",
+  "verdict": "tampered",
+  "pred": "duplication",
+  "start": 203,
+  "end": 249,
+  "conf": 0.3599,
+  "reliability": "low",
+  "rule": null,
+  "n_cands": 10,
+  "located": true,
+  "type_ok": true,
+  "true_rows": [
+   203,
+   248
+  ],
+  "no_position": false
+ },
+ {
+  "video": "duplication_clip_04.mov",
+  "true": "duplication",
+  "mode": "sensitive",
+  "verdict": "tampered",
+  "pred": "duplication",
+  "start": 203,
+  "end": 249,
+  "conf": 0.3599,
+  "reliability": "low",
+  "rule": null,
+  "n_cands": 10,
+  "located": true,
+  "type_ok": true,
+  "true_rows": [
+   203,
+   248
+  ],
+  "no_position": false
+ },
+ {
+  "video": "duplication_clip_07.mov",
+  "true": "duplication",
+  "mode": "balanced",
+  "verdict": "tampered",
+  "pred": "deletion",
+  "start": 147,
+  "end": 147,
+  "conf": 0.3798,
+  "reliability": "low",
+  "rule": null,
+  "n_cands": 23,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [
+   202,
+   247
+  ],
+  "no_position": false
+ },
+ {
+  "video": "duplication_clip_07.mov",
+  "true": "duplication",
+  "mode": "sensitive",
+  "verdict": "tampered",
+  "pred": "deletion",
+  "start": 147,
+  "end": 147,
+  "conf": 0.3798,
+  "reliability": "low",
+  "rule": null,
+  "n_cands": 23,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [
+   202,
+   247
+  ],
+  "no_position": false
+ },
+ {
+  "video": "duplication_clip_08.mov",
+  "true": "duplication",
+  "mode": "balanced",
+  "verdict": "authentic",
+  "pred": "authentic",
+  "start": -1,
+  "end": -1,
+  "conf": null,
+  "reliability": "n/a",
+  "rule": null,
+  "n_cands": 24,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [
+   166,
+   211
+  ],
+  "no_position": false
+ },
+ {
+  "video": "duplication_clip_08.mov",
+  "true": "duplication",
+  "mode": "sensitive",
+  "verdict": "authentic",
+  "pred": "authentic",
+  "start": -1,
+  "end": -1,
+  "conf": null,
+  "reliability": "n/a",
+  "rule": null,
+  "n_cands": 24,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [
+   166,
+   211
+  ],
+  "no_position": false
+ },
+ {
+  "video": "duplication_clip_15.mov",
+  "true": "duplication",
+  "mode": "balanced",
+  "verdict": "tampered",
+  "pred": "duplication",
+  "start": 212,
+  "end": 257,
+  "conf": 0.2468,
+  "reliability": "low",
+  "rule": null,
+  "n_cands": 13,
+  "located": true,
+  "type_ok": true,
+  "true_rows": [
+   212,
+   257
+  ],
+  "no_position": false
+ },
+ {
+  "video": "duplication_clip_15.mov",
+  "true": "duplication",
+  "mode": "sensitive",
+  "verdict": "tampered",
+  "pred": "duplication",
+  "start": 212,
+  "end": 257,
+  "conf": 0.2468,
+  "reliability": "low",
+  "rule": null,
+  "n_cands": 13,
+  "located": true,
+  "type_ok": true,
+  "true_rows": [
+   212,
+   257
+  ],
+  "no_position": false
+ },
+ {
+  "video": "duplication_clip_17.mov",
+  "true": "duplication",
+  "mode": "balanced",
+  "verdict": "tampered",
+  "pred": "deletion",
+  "start": 141,
+  "end": 141,
+  "conf": 0.3868,
+  "reliability": "low",
+  "rule": null,
+  "n_cands": 23,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [
+   223,
+   268
+  ],
+  "no_position": false
+ },
+ {
+  "video": "duplication_clip_17.mov",
+  "true": "duplication",
+  "mode": "sensitive",
+  "verdict": "tampered",
+  "pred": "deletion",
+  "start": 141,
+  "end": 141,
+  "conf": 0.3868,
+  "reliability": "low",
+  "rule": null,
+  "n_cands": 23,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [
+   223,
+   268
+  ],
+  "no_position": false
+ },
+ {
+  "video": "duplication_clip_19.mov",
+  "true": "duplication",
+  "mode": "balanced",
+  "verdict": "tampered",
+  "pred": "duplication",
+  "start": 245,
+  "end": 290,
+  "conf": 0.2444,
+  "reliability": "low",
+  "rule": null,
+  "n_cands": 10,
+  "located": true,
+  "type_ok": true,
+  "true_rows": [
+   202,
+   247
+  ],
+  "no_position": false
+ },
+ {
+  "video": "duplication_clip_19.mov",
+  "true": "duplication",
+  "mode": "sensitive",
+  "verdict": "tampered",
+  "pred": "duplication",
+  "start": 245,
+  "end": 290,
+  "conf": 0.2444,
+  "reliability": "low",
+  "rule": null,
+  "n_cands": 10,
+  "located": true,
+  "type_ok": true,
+  "true_rows": [
+   202,
+   247
+  ],
+  "no_position": false
+ },
+ {
+  "video": "insertion_clip_05.mov",
+  "true": "insertion",
+  "mode": "balanced",
+  "verdict": "tampered",
+  "pred": "scene_cut",
+  "start": 226,
+  "end": 226,
+  "conf": 0.9267,
+  "reliability": "high",
+  "rule": null,
+  "n_cands": 15,
+  "located": true,
+  "type_ok": false,
+  "true_rows": [
+   226,
+   276
+  ],
+  "no_position": false
+ },
+ {
+  "video": "insertion_clip_05.mov",
+  "true": "insertion",
+  "mode": "sensitive",
+  "verdict": "tampered",
+  "pred": "scene_cut",
+  "start": 226,
+  "end": 226,
+  "conf": 0.9267,
+  "reliability": "high",
+  "rule": null,
+  "n_cands": 15,
+  "located": true,
+  "type_ok": false,
+  "true_rows": [
+   226,
+   276
+  ],
+  "no_position": false
+ },
+ {
+  "video": "insertion_clip_07.mov",
+  "true": "insertion",
+  "mode": "balanced",
+  "verdict": "tampered",
+  "pred": "scene_cut",
+  "start": 236,
+  "end": 236,
+  "conf": 0.7667,
+  "reliability": "high",
+  "rule": null,
+  "n_cands": 24,
+  "located": true,
+  "type_ok": false,
+  "true_rows": [
+   236,
+   286
+  ],
+  "no_position": false
+ },
+ {
+  "video": "insertion_clip_07.mov",
+  "true": "insertion",
+  "mode": "sensitive",
+  "verdict": "tampered",
+  "pred": "scene_cut",
+  "start": 236,
+  "end": 236,
+  "conf": 0.7667,
+  "reliability": "high",
+  "rule": null,
+  "n_cands": 24,
+  "located": true,
+  "type_ok": false,
+  "true_rows": [
+   236,
+   286
+  ],
+  "no_position": false
+ },
+ {
+  "video": "insertion_clip_08.mov",
+  "true": "insertion",
+  "mode": "balanced",
+  "verdict": "tampered",
+  "pred": "scene_cut",
+  "start": 183,
+  "end": 183,
+  "conf": 0.7733,
+  "reliability": "high",
+  "rule": null,
+  "n_cands": 23,
+  "located": true,
+  "type_ok": false,
+  "true_rows": [
+   183,
+   233
+  ],
+  "no_position": false
+ },
+ {
+  "video": "insertion_clip_08.mov",
+  "true": "insertion",
+  "mode": "sensitive",
+  "verdict": "tampered",
+  "pred": "scene_cut",
+  "start": 183,
+  "end": 183,
+  "conf": 0.7733,
+  "reliability": "high",
+  "rule": null,
+  "n_cands": 23,
+  "located": true,
+  "type_ok": false,
+  "true_rows": [
+   183,
+   233
+  ],
+  "no_position": false
+ },
+ {
+  "video": "insertion_clip_12.mov",
+  "true": "insertion",
+  "mode": "balanced",
+  "verdict": "tampered",
+  "pred": "insertion",
+  "start": 299,
+  "end": 324,
+  "conf": 0.7467,
+  "reliability": "high",
+  "rule": null,
+  "n_cands": 14,
+  "located": true,
+  "type_ok": true,
+  "true_rows": [
+   249,
+   299
+  ],
+  "no_position": false
+ },
+ {
+  "video": "insertion_clip_12.mov",
+  "true": "insertion",
+  "mode": "sensitive",
+  "verdict": "tampered",
+  "pred": "insertion",
+  "start": 299,
+  "end": 324,
+  "conf": 0.7467,
+  "reliability": "high",
+  "rule": null,
+  "n_cands": 14,
+  "located": true,
+  "type_ok": true,
+  "true_rows": [
+   249,
+   299
+  ],
+  "no_position": false
+ },
+ {
+  "video": "insertion_clip_16.mov",
+  "true": "insertion",
+  "mode": "balanced",
+  "verdict": "tampered",
+  "pred": "scene_cut",
+  "start": 209,
+  "end": 209,
+  "conf": 0.7867,
+  "reliability": "high",
+  "rule": null,
+  "n_cands": 13,
+  "located": true,
+  "type_ok": false,
+  "true_rows": [
+   209,
+   259
+  ],
+  "no_position": false
+ },
+ {
+  "video": "insertion_clip_16.mov",
+  "true": "insertion",
+  "mode": "sensitive",
+  "verdict": "tampered",
+  "pred": "scene_cut",
+  "start": 209,
+  "end": 209,
+  "conf": 0.7867,
+  "reliability": "high",
+  "rule": null,
+  "n_cands": 13,
+  "located": true,
+  "type_ok": false,
+  "true_rows": [
+   209,
+   259
+  ],
+  "no_position": false
+ },
+ {
+  "video": "insertion_clip_17.mov",
+  "true": "insertion",
+  "mode": "balanced",
+  "verdict": "tampered",
+  "pred": "scene_cut",
+  "start": 268,
+  "end": 268,
+  "conf": 0.9333,
+  "reliability": "high",
+  "rule": null,
+  "n_cands": 22,
+  "located": true,
+  "type_ok": false,
+  "true_rows": [
+   268,
+   318
+  ],
+  "no_position": false
+ },
+ {
+  "video": "insertion_clip_17.mov",
+  "true": "insertion",
+  "mode": "sensitive",
+  "verdict": "tampered",
+  "pred": "scene_cut",
+  "start": 268,
+  "end": 268,
+  "conf": 0.9333,
+  "reliability": "high",
+  "rule": null,
+  "n_cands": 22,
+  "located": true,
+  "type_ok": false,
+  "true_rows": [
+   268,
+   318
+  ],
+  "no_position": false
+ },
+ {
+  "video": "insertion_clip_18.mov",
+  "true": "insertion",
+  "mode": "balanced",
+  "verdict": "tampered",
+  "pred": "scene_cut",
+  "start": 239,
+  "end": 239,
+  "conf": 0.7467,
+  "reliability": "high",
+  "rule": null,
+  "n_cands": 5,
+  "located": true,
+  "type_ok": false,
+  "true_rows": [
+   239,
+   289
+  ],
+  "no_position": false
+ },
+ {
+  "video": "insertion_clip_18.mov",
+  "true": "insertion",
+  "mode": "sensitive",
+  "verdict": "tampered",
+  "pred": "scene_cut",
+  "start": 239,
+  "end": 239,
+  "conf": 0.7467,
+  "reliability": "high",
+  "rule": null,
+  "n_cands": 5,
+  "located": true,
+  "type_ok": false,
+  "true_rows": [
+   239,
+   289
+  ],
+  "no_position": false
+ },
+ {
+  "video": "clip1_deletion.mp4",
+  "true": "deletion",
+  "mode": "balanced",
+  "verdict": "authentic",
+  "pred": "authentic",
+  "start": -1,
+  "end": -1,
+  "conf": null,
+  "reliability": "n/a",
+  "rule": null,
+  "n_cands": 1,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [
+   23
+  ],
+  "no_position": false
+ },
+ {
+  "video": "clip1_deletion.mp4",
+  "true": "deletion",
+  "mode": "sensitive",
+  "verdict": "authentic",
+  "pred": "authentic",
+  "start": -1,
+  "end": -1,
+  "conf": null,
+  "reliability": "n/a",
+  "rule": null,
+  "n_cands": 1,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [
+   23
+  ],
+  "no_position": false
+ },
+ {
+  "video": "clip2_deletion.mp4",
+  "true": "deletion",
+  "mode": "balanced",
+  "verdict": "authentic",
+  "pred": "authentic",
+  "start": -1,
+  "end": -1,
+  "conf": null,
+  "reliability": "n/a",
+  "rule": null,
+  "n_cands": 5,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [],
+  "no_position": true
+ },
+ {
+  "video": "clip2_deletion.mp4",
+  "true": "deletion",
+  "mode": "sensitive",
+  "verdict": "authentic",
+  "pred": "authentic",
+  "start": -1,
+  "end": -1,
+  "conf": null,
+  "reliability": "n/a",
+  "rule": null,
+  "n_cands": 5,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [],
+  "no_position": true
+ },
+ {
+  "video": "clip3_deletion.mp4",
+  "true": "deletion",
+  "mode": "balanced",
+  "verdict": "authentic",
+  "pred": "authentic",
+  "start": -1,
+  "end": -1,
+  "conf": null,
+  "reliability": "n/a",
+  "rule": null,
+  "n_cands": 1,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [
+   39
+  ],
+  "no_position": false
+ },
+ {
+  "video": "clip3_deletion.mp4",
+  "true": "deletion",
+  "mode": "sensitive",
+  "verdict": "authentic",
+  "pred": "authentic",
+  "start": -1,
+  "end": -1,
+  "conf": null,
+  "reliability": "n/a",
+  "rule": null,
+  "n_cands": 1,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [
+   39
+  ],
+  "no_position": false
+ },
+ {
+  "video": "clip4_deletion.mp4",
+  "true": "deletion",
+  "mode": "balanced",
+  "verdict": "authentic",
+  "pred": "authentic",
+  "start": -1,
+  "end": -1,
+  "conf": null,
+  "reliability": "n/a",
+  "rule": null,
+  "n_cands": 2,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [
+   33
+  ],
+  "no_position": false
+ },
+ {
+  "video": "clip4_deletion.mp4",
+  "true": "deletion",
+  "mode": "sensitive",
+  "verdict": "authentic",
+  "pred": "authentic",
+  "start": -1,
+  "end": -1,
+  "conf": null,
+  "reliability": "n/a",
+  "rule": null,
+  "n_cands": 2,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [
+   33
+  ],
+  "no_position": false
+ },
+ {
+  "video": "clip5_deletion.mp4",
+  "true": "deletion",
+  "mode": "balanced",
+  "verdict": "authentic",
+  "pred": "authentic",
+  "start": -1,
+  "end": -1,
+  "conf": null,
+  "reliability": "n/a",
+  "rule": null,
+  "n_cands": 0,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [
+   23
+  ],
+  "no_position": false
+ },
+ {
+  "video": "clip5_deletion.mp4",
+  "true": "deletion",
+  "mode": "sensitive",
+  "verdict": "authentic",
+  "pred": "authentic",
+  "start": -1,
+  "end": -1,
+  "conf": null,
+  "reliability": "n/a",
+  "rule": null,
+  "n_cands": 0,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [
+   23
+  ],
+  "no_position": false
+ },
+ {
+  "video": "clip6_deletion.mp4",
+  "true": "deletion",
+  "mode": "balanced",
+  "verdict": "authentic",
+  "pred": "authentic",
+  "start": -1,
+  "end": -1,
+  "conf": null,
+  "reliability": "n/a",
+  "rule": null,
+  "n_cands": 4,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [
+   41
+  ],
+  "no_position": false
+ },
+ {
+  "video": "clip6_deletion.mp4",
+  "true": "deletion",
+  "mode": "sensitive",
+  "verdict": "authentic",
+  "pred": "authentic",
+  "start": -1,
+  "end": -1,
+  "conf": null,
+  "reliability": "n/a",
+  "rule": null,
+  "n_cands": 4,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [
+   41
+  ],
+  "no_position": false
+ },
+ {
+  "video": "clip7_deletion.mp4",
+  "true": "deletion",
+  "mode": "balanced",
+  "verdict": "authentic",
+  "pred": "authentic",
+  "start": -1,
+  "end": -1,
+  "conf": null,
+  "reliability": "n/a",
+  "rule": null,
+  "n_cands": 3,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [
+   21
+  ],
+  "no_position": false
+ },
+ {
+  "video": "clip7_deletion.mp4",
+  "true": "deletion",
+  "mode": "sensitive",
+  "verdict": "authentic",
+  "pred": "authentic",
+  "start": -1,
+  "end": -1,
+  "conf": null,
+  "reliability": "n/a",
+  "rule": null,
+  "n_cands": 3,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [
+   21
+  ],
+  "no_position": false
+ },
+ {
+  "video": "clip8_deletion.mp4",
+  "true": "deletion",
+  "mode": "balanced",
+  "verdict": "authentic",
+  "pred": "authentic",
+  "start": -1,
+  "end": -1,
+  "conf": null,
+  "reliability": "n/a",
+  "rule": null,
+  "n_cands": 3,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [
+   25
+  ],
+  "no_position": false
+ },
+ {
+  "video": "clip8_deletion.mp4",
+  "true": "deletion",
+  "mode": "sensitive",
+  "verdict": "authentic",
+  "pred": "authentic",
+  "start": -1,
+  "end": -1,
+  "conf": null,
+  "reliability": "n/a",
+  "rule": null,
+  "n_cands": 3,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [
+   25
+  ],
+  "no_position": false
+ },
+ {
+  "video": "clip9_deletion.mp4",
+  "true": "deletion",
+  "mode": "balanced",
+  "verdict": "authentic",
+  "pred": "authentic",
+  "start": -1,
+  "end": -1,
+  "conf": null,
+  "reliability": "n/a",
+  "rule": null,
+  "n_cands": 2,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [
+   61
+  ],
+  "no_position": false
+ },
+ {
+  "video": "clip9_deletion.mp4",
+  "true": "deletion",
+  "mode": "sensitive",
+  "verdict": "authentic",
+  "pred": "authentic",
+  "start": -1,
+  "end": -1,
+  "conf": null,
+  "reliability": "n/a",
+  "rule": null,
+  "n_cands": 2,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [
+   61
+  ],
+  "no_position": false
+ },
+ {
+  "video": "clip10_deletion.mp4",
+  "true": "deletion",
+  "mode": "balanced",
+  "verdict": "authentic",
+  "pred": "authentic",
+  "start": -1,
+  "end": -1,
+  "conf": null,
+  "reliability": "n/a",
+  "rule": null,
+  "n_cands": 1,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [
+   23
+  ],
+  "no_position": false
+ },
+ {
+  "video": "clip10_deletion.mp4",
+  "true": "deletion",
+  "mode": "sensitive",
+  "verdict": "authentic",
+  "pred": "authentic",
+  "start": -1,
+  "end": -1,
+  "conf": null,
+  "reliability": "n/a",
+  "rule": null,
+  "n_cands": 1,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [
+   23
+  ],
+  "no_position": false
+ },
+ {
+  "video": "clip11_deletion.mp4",
+  "true": "deletion",
+  "mode": "balanced",
+  "verdict": "authentic",
+  "pred": "authentic",
+  "start": -1,
+  "end": -1,
+  "conf": null,
+  "reliability": "n/a",
+  "rule": null,
+  "n_cands": 2,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [
+   47
+  ],
+  "no_position": false
+ },
+ {
+  "video": "clip11_deletion.mp4",
+  "true": "deletion",
+  "mode": "sensitive",
+  "verdict": "authentic",
+  "pred": "authentic",
+  "start": -1,
+  "end": -1,
+  "conf": null,
+  "reliability": "n/a",
+  "rule": null,
+  "n_cands": 2,
+  "located": false,
+  "type_ok": false,
+  "true_rows": [
+   47
+  ],
+  "no_position": false
+ }
+]

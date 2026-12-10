@@ -1,0 +1,550 @@
+{
+  "csvted_scenes_count": 90,
+  "viffd_clean_train_scenes_count": 55,
+  "leaked_scenes_excluded": [
+    "baby 3",
+    "anwar walk 2"
+  ],
+  "viffd_test_scenes_count": 10,
+  "scene_to_fold_csvted": {
+    "Aquarium01": 1,
+    "CCTV Customer Shoes": 1,
+    "Waterfall 02": 1,
+    "Street Night View 02": 1,
+    "Lake Side 03": 1,
+    "Standing": 1,
+    "Bicycle 01": 1,
+    "Train Track 01": 1,
+    "Professor Hands 01": 1,
+    "Street Night View 01": 1,
+    "CCTV RoadTurn 02": 1,
+    "Street View": 1,
+    "CCTV Blue Bus": 1,
+    "CCTV Delivery boy": 1,
+    "Canal View": 1,
+    "RedBuilding 01": 1,
+    "Train Track 05": 1,
+    "CCTV Red Car 02": 1,
+    "Bicycle Lane 01": 2,
+    "Lake View 03": 2,
+    "Aqarium01": 2,
+    "Man_Crossing": 2,
+    "Park 03": 2,
+    "Signal 03": 2,
+    "Signal 05": 2,
+    "Turn 02": 2,
+    "Passing man 02": 2,
+    "Turn 03": 2,
+    "Door Opening": 2,
+    "Bus Stop 03": 2,
+    "Water 02": 2,
+    "Signal 04": 2,
+    "Uni Road01": 2,
+    "Street view 04": 3,
+    "Highway 03": 3,
+    "UTurn 02": 3,
+    "CCTV Customer Footage": 3,
+    "Turn 01": 3,
+    "CCTV Moving Dogs": 3,
+    "Bicycle Lane 02": 3,
+    "Flying Birds": 3,
+    "CCTV Street Footage": 3,
+    "Pegions 01": 3,
+    "Slides": 3,
+    "Office View": 3,
+    "Children": 3,
+    "Waterfall 03": 3,
+    "Real Varifocal Bullet": 3,
+    "CCTV Moving Cycle": 3,
+    "Bicycle 02": 3,
+    "Oil Tanker": 4,
+    "Signal 01": 4,
+    "original": 4,
+    "CCTV Moving Person": 4,
+    "Road Crossing 03": 4,
+    "Queen Street 02": 4,
+    "Train Track 03": 4,
+    "UTurn 03": 4,
+    "CCTV Moving Bikes": 4,
+    "Train Track 02": 4,
+    "CCTV Bikes in Fog": 4,
+    "Moving Vehicle": 4,
+    "Customer Dealing": 4,
+    "Water Glass": 4,
+    "RedBuilding 02": 4,
+    "Laces_knot": 4,
+    "Pegions 02": 4,
+    "Black Car": 4,
+    "CCTV Moving Vehicles": 4,
+    "Aquarium02": 4,
+    "Passing man 01": 5,
+    "Moving Fish 02": 5,
+    "Standing Person": 5,
+    "Park 02": 5,
+    "White Car": 5,
+    "Shop Banners": 5,
+    "Traffic": 5,
+    "Calling Person": 5,
+    "Swings 03": 5,
+    "Traffic 01": 5,
+    "Moving Fish 01": 5,
+    "Professor Hands 02": 5,
+    "Lake View 01": 5,
+    "Queen Street 01": 5,
+    "Street view 01": 5,
+    "Water 01": 5,
+    "CCTV RoadTurn02": 5,
+    "Water 06": 5,
+    "RedBuilding 03": 5,
+    "Picture": 5
+  },
+  "scene_to_fold_viffd_train": {
+    "alas walk1": 1,
+    "alimi exercise1": 2,
+    "alimi exercise2": 3,
+    "alimi exercise3": 4,
+    "alimi exercise4": 5,
+    "alimi walk1": 1,
+    "alimi walk2": 2,
+    "anwar walk1": 3,
+    "baby 1": 4,
+    "baby ball1": 5,
+    "baby ball2": 1,
+    "baby man": 2,
+    "baby man2": 3,
+    "baby run2": 4,
+    "badminton1": 5,
+    "badminton2": 1,
+    "bag with sky": 2,
+    "ball 1": 3,
+    "ball on grass1": 4,
+    "ball on grass2": 5,
+    "bic 1": 1,
+    "bic 2": 2,
+    "bic 4": 3,
+    "bic 5": 4,
+    "bic 6": 5,
+    "bic 7": 1,
+    "bicycles1": 2,
+    "car 1": 3,
+    "car1": 4,
+    "children run1": 5,
+    "dance 1": 1,
+    "dance 2": 2,
+    "dance 3": 3,
+    "desk1": 4,
+    "football1": 5,
+    "football2": 1,
+    "football3": 2,
+    "football4": 3,
+    "fuwen exercise": 4,
+    "fuwen walk1": 5,
+    "fuwwen walk2": 1,
+    "garden1": 2,
+    "girl": 3,
+    "girl run1": 4,
+    "girl walk1": 5,
+    "grass1": 1,
+    "group of people1": 2,
+    "haiyong 3": 3,
+    "haiyong ball1": 4,
+    "haiyong ball5": 5,
+    "haiyong run1": 1,
+    "haiyong walk1": 2,
+    "haiyong1": 3,
+    "haiyong4": 4,
+    "hau walk1": 5
+  },
+  "viffd_test_scenes": [
+    "anwar walk 2",
+    "baby 3",
+    "cannon ixus 230 hs outdoor day tripod light boy walk1 (10)",
+    "cannon ixus 230 hs outdoor day tripod light boy walk1 (16)",
+    "canon ixus 230 hs indoor day tripod light ball1 (2)",
+    "canon ixus 230 hs indoor day tripod out light (4)",
+    "copy 1 - 175 to 175 end salman run3_1",
+    "copy 1-100 to 101 end haiyong walk2",
+    "copy 1-100-to 101 end nemo ball4_1",
+    "copy 100-125 to 126-151 nemo ball4_1"
+  ],
+  "scenes_per_fold": {
+    "Fold_1": [
+      "Aquarium01",
+      "Bicycle 01",
+      "CCTV Blue Bus",
+      "CCTV Customer Shoes",
+      "CCTV Delivery boy",
+      "CCTV Red Car 02",
+      "CCTV RoadTurn 02",
+      "Canal View",
+      "Lake Side 03",
+      "Professor Hands 01",
+      "RedBuilding 01",
+      "Standing",
+      "Street Night View 01",
+      "Street Night View 02",
+      "Street View",
+      "Train Track 01",
+      "Train Track 05",
+      "Waterfall 02",
+      "viffd_alas walk1",
+      "viffd_alimi walk1",
+      "viffd_baby ball2",
+      "viffd_badminton2",
+      "viffd_bic 1",
+      "viffd_bic 7",
+      "viffd_dance 1",
+      "viffd_football2",
+      "viffd_fuwwen walk2",
+      "viffd_grass1",
+      "viffd_haiyong run1"
+    ],
+    "Fold_2": [
+      "Aqarium01",
+      "Bicycle Lane 01",
+      "Bus Stop 03",
+      "Door Opening",
+      "Lake View 03",
+      "Man_Crossing",
+      "Park 03",
+      "Passing man 02",
+      "Signal 03",
+      "Signal 04",
+      "Signal 05",
+      "Turn 02",
+      "Turn 03",
+      "Uni Road01",
+      "Water 02",
+      "viffd_alimi exercise1",
+      "viffd_alimi walk2",
+      "viffd_baby man",
+      "viffd_bag with sky",
+      "viffd_bic 2",
+      "viffd_bicycles1",
+      "viffd_dance 2",
+      "viffd_football3",
+      "viffd_garden1",
+      "viffd_group of people1",
+      "viffd_haiyong walk1"
+    ],
+    "Fold_3": [
+      "Bicycle 02",
+      "Bicycle Lane 02",
+      "CCTV Customer Footage",
+      "CCTV Moving Cycle",
+      "CCTV Moving Dogs",
+      "CCTV Street Footage",
+      "Children",
+      "Flying Birds",
+      "Highway 03",
+      "Office View",
+      "Pegions 01",
+      "Real Varifocal Bullet",
+      "Slides",
+      "Street view 04",
+      "Turn 01",
+      "UTurn 02",
+      "Waterfall 03",
+      "viffd_alimi exercise2",
+      "viffd_anwar walk1",
+      "viffd_baby man2",
+      "viffd_ball 1",
+      "viffd_bic 4",
+      "viffd_car 1",
+      "viffd_dance 3",
+      "viffd_football4",
+      "viffd_girl",
+      "viffd_haiyong 3",
+      "viffd_haiyong1"
+    ],
+    "Fold_4": [
+      "Aquarium02",
+      "Black Car",
+      "CCTV Bikes in Fog",
+      "CCTV Moving Bikes",
+      "CCTV Moving Person",
+      "CCTV Moving Vehicles",
+      "Customer Dealing",
+      "Laces_knot",
+      "Moving Vehicle",
+      "Oil Tanker",
+      "Pegions 02",
+      "Queen Street 02",
+      "RedBuilding 02",
+      "Road Crossing 03",
+      "Signal 01",
+      "Train Track 02",
+      "Train Track 03",
+      "UTurn 03",
+      "Water Glass",
+      "original",
+      "viffd_alimi exercise3",
+      "viffd_baby 1",
+      "viffd_baby run2",
+      "viffd_ball on grass1",
+      "viffd_bic 5",
+      "viffd_car1",
+      "viffd_desk1",
+      "viffd_fuwen exercise",
+      "viffd_girl run1",
+      "viffd_haiyong ball1",
+      "viffd_haiyong4"
+    ],
+    "Fold_5": [
+      "CCTV RoadTurn02",
+      "Calling Person",
+      "Lake View 01",
+      "Moving Fish 01",
+      "Moving Fish 02",
+      "Park 02",
+      "Passing man 01",
+      "Picture",
+      "Professor Hands 02",
+      "Queen Street 01",
+      "RedBuilding 03",
+      "Shop Banners",
+      "Standing Person",
+      "Street view 01",
+      "Swings 03",
+      "Traffic",
+      "Traffic 01",
+      "Water 01",
+      "Water 06",
+      "White Car",
+      "viffd_alimi exercise4",
+      "viffd_baby ball1",
+      "viffd_badminton1",
+      "viffd_ball on grass2",
+      "viffd_bic 6",
+      "viffd_children run1",
+      "viffd_football1",
+      "viffd_fuwen walk1",
+      "viffd_girl walk1",
+      "viffd_haiyong ball5",
+      "viffd_hau walk1"
+    ]
+  },
+  "viffd_clean_scenes_status": "assumed clean, unverified",
+  "viffd_train_scenes_status": {
+    "alas walk1": {
+      "fold": 1,
+      "status": "assumed clean, unverified"
+    },
+    "alimi exercise1": {
+      "fold": 2,
+      "status": "assumed clean, unverified"
+    },
+    "alimi exercise2": {
+      "fold": 3,
+      "status": "assumed clean, unverified"
+    },
+    "alimi exercise3": {
+      "fold": 4,
+      "status": "assumed clean, unverified"
+    },
+    "alimi exercise4": {
+      "fold": 5,
+      "status": "assumed clean, unverified"
+    },
+    "alimi walk1": {
+      "fold": 1,
+      "status": "assumed clean, unverified"
+    },
+    "alimi walk2": {
+      "fold": 2,
+      "status": "assumed clean, unverified"
+    },
+    "anwar walk1": {
+      "fold": 3,
+      "status": "assumed clean, unverified"
+    },
+    "baby 1": {
+      "fold": 4,
+      "status": "assumed clean, unverified"
+    },
+    "baby ball1": {
+      "fold": 5,
+      "status": "assumed clean, unverified"
+    },
+    "baby ball2": {
+      "fold": 1,
+      "status": "assumed clean, unverified"
+    },
+    "baby man": {
+      "fold": 2,
+      "status": "assumed clean, unverified"
+    },
+    "baby man2": {
+      "fold": 3,
+      "status": "assumed clean, unverified"
+    },
+    "baby run2": {
+      "fold": 4,
+      "status": "assumed clean, unverified"
+    },
+    "badminton1": {
+      "fold": 5,
+      "status": "assumed clean, unverified"
+    },
+    "badminton2": {
+      "fold": 1,
+      "status": "assumed clean, unverified"
+    },
+    "bag with sky": {
+      "fold": 2,
+      "status": "assumed clean, unverified"
+    },
+    "ball 1": {
+      "fold": 3,
+      "status": "assumed clean, unverified"
+    },
+    "ball on grass1": {
+      "fold": 4,
+      "status": "assumed clean, unverified"
+    },
+    "ball on grass2": {
+      "fold": 5,
+      "status": "assumed clean, unverified"
+    },
+    "bic 1": {
+      "fold": 1,
+      "status": "assumed clean, unverified"
+    },
+    "bic 2": {
+      "fold": 2,
+      "status": "assumed clean, unverified"
+    },
+    "bic 4": {
+      "fold": 3,
+      "status": "assumed clean, unverified"
+    },
+    "bic 5": {
+      "fold": 4,
+      "status": "assumed clean, unverified"
+    },
+    "bic 6": {
+      "fold": 5,
+      "status": "assumed clean, unverified"
+    },
+    "bic 7": {
+      "fold": 1,
+      "status": "assumed clean, unverified"
+    },
+    "bicycles1": {
+      "fold": 2,
+      "status": "assumed clean, unverified"
+    },
+    "car 1": {
+      "fold": 3,
+      "status": "assumed clean, unverified"
+    },
+    "car1": {
+      "fold": 4,
+      "status": "assumed clean, unverified"
+    },
+    "children run1": {
+      "fold": 5,
+      "status": "assumed clean, unverified"
+    },
+    "dance 1": {
+      "fold": 1,
+      "status": "assumed clean, unverified"
+    },
+    "dance 2": {
+      "fold": 2,
+      "status": "assumed clean, unverified"
+    },
+    "dance 3": {
+      "fold": 3,
+      "status": "assumed clean, unverified"
+    },
+    "desk1": {
+      "fold": 4,
+      "status": "assumed clean, unverified"
+    },
+    "football1": {
+      "fold": 5,
+      "status": "assumed clean, unverified"
+    },
+    "football2": {
+      "fold": 1,
+      "status": "assumed clean, unverified"
+    },
+    "football3": {
+      "fold": 2,
+      "status": "assumed clean, unverified"
+    },
+    "football4": {
+      "fold": 3,
+      "status": "assumed clean, unverified"
+    },
+    "fuwen exercise": {
+      "fold": 4,
+      "status": "assumed clean, unverified"
+    },
+    "fuwen walk1": {
+      "fold": 5,
+      "status": "assumed clean, unverified"
+    },
+    "fuwwen walk2": {
+      "fold": 1,
+      "status": "assumed clean, unverified"
+    },
+    "garden1": {
+      "fold": 2,
+      "status": "assumed clean, unverified"
+    },
+    "girl": {
+      "fold": 3,
+      "status": "assumed clean, unverified"
+    },
+    "girl run1": {
+      "fold": 4,
+      "status": "assumed clean, unverified"
+    },
+    "girl walk1": {
+      "fold": 5,
+      "status": "assumed clean, unverified"
+    },
+    "grass1": {
+      "fold": 1,
+      "status": "assumed clean, unverified"
+    },
+    "group of people1": {
+      "fold": 2,
+      "status": "assumed clean, unverified"
+    },
+    "haiyong 3": {
+      "fold": 3,
+      "status": "assumed clean, unverified"
+    },
+    "haiyong ball1": {
+      "fold": 4,
+      "status": "assumed clean, unverified"
+    },
+    "haiyong ball5": {
+      "fold": 5,
+      "status": "assumed clean, unverified"
+    },
+    "haiyong run1": {
+      "fold": 1,
+      "status": "assumed clean, unverified"
+    },
+    "haiyong walk1": {
+      "fold": 2,
+      "status": "assumed clean, unverified"
+    },
+    "haiyong1": {
+      "fold": 3,
+      "status": "assumed clean, unverified"
+    },
+    "haiyong4": {
+      "fold": 4,
+      "status": "assumed clean, unverified"
+    },
+    "hau walk1": {
+      "fold": 5,
+      "status": "assumed clean, unverified"
+    }
+  }
+}

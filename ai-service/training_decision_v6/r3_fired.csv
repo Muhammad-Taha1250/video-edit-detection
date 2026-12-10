@@ -1,0 +1,8 @@
+video,true,start,end,r1_pred
+STFDup10_16_IPB_28.mp4,duplication,150,179,duplication
+STFDup10_32_IP_28.mp4,duplication,99,123,duplication
+STFDup10_h264_16_IP_40.mp4,duplication,138,180,duplication
+STFDup15_h264_16_IP_40.mp4,duplication,173,198,duplication
+STFDup3_h264_16_IP_40.mp4,duplication,135,159,duplication
+STFDup5_16_IP_28.mp4,duplication,162,185,duplication
+STFDup5_32_IP_28.mp4,duplication,162,185,duplication

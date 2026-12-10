@@ -1,0 +1,80 @@
+{
+  "corrupted_files_count": 0,
+  "exact_duplicates_count": 0,
+  "exact_duplicates": {},
+  "length_stats_by_class": {
+    "deletion": {
+      "count": 280,
+      "frame_min": 25,
+      "frame_max": 935,
+      "frame_median": 223.5,
+      "frame_p1": 56.58,
+      "frame_p99": 893.1499999999996,
+      "duration_min": 1.0,
+      "duration_max": 31.167,
+      "duration_median": 8.3265,
+      "duration_p1": 3.05986,
+      "duration_p99": 29.77199999999999
+    },
+    "duplication": {
+      "count": 311,
+      "frame_min": 109,
+      "frame_max": 2266,
+      "frame_median": 265.0,
+      "frame_p1": 118.0,
+      "frame_p99": 1099.8,
+      "duration_min": 6.448,
+      "duration_max": 75.533,
+      "duration_median": 10.619,
+      "duration_p1": 7.6964999999999995,
+      "duration_p99": 36.6603
+    },
+    "insertion": {
+      "count": 20,
+      "frame_min": 373,
+      "frame_max": 1103,
+      "frame_median": 807.0,
+      "frame_p1": 387.06,
+      "frame_p99": 1091.98,
+      "duration_min": 12.433,
+      "duration_max": 36.767,
+      "duration_median": 26.9,
+      "duration_p1": 12.90173,
+      "duration_p99": 36.39954
+    }
+  },
+  "clean_windows_summary_by_class": {
+    "deletion": {
+      "total_videos": 280,
+      "videos_with_at_least_1_window": 261,
+      "total_clean_frames": 63925,
+      "total_video_frames": 81328,
+      "clean_frames_pct": 78.6,
+      "total_clean_windows_T32_S8": 6377
+    },
+    "duplication": {
+      "total_videos": 311,
+      "videos_with_at_least_1_window": 306,
+      "total_clean_frames": 73136,
+      "total_video_frames": 112527,
+      "clean_frames_pct": 64.99,
+      "total_clean_windows_T32_S8": 7409
+    },
+    "insertion": {
+      "total_videos": 20,
+      "videos_with_at_least_1_window": 20,
+      "total_clean_frames": 9046,
+      "total_video_frames": 15370,
+      "clean_frames_pct": 58.85,
+      "total_clean_windows_T32_S8": 1028
+    }
+  },
+  "clean_windows_overall": {
+    "total_videos": 611,
+    "videos_with_at_least_1_window": 587,
+    "total_clean_frames": 146107,
+    "total_video_frames": 209225,
+    "clean_frames_pct": 69.83,
+    "total_clean_windows_T32_S8": 14814
+  }
+}

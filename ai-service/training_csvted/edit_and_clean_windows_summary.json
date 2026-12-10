@@ -1,0 +1,76 @@
+{
+  "by_set": {
+    "EOP-Frame-Deletion": {
+      "videos": 20,
+      "total_frames": 6876,
+      "clean_frames": 5658,
+      "clean_windows": 587,
+      "edit_windows": 73,
+      "total_possible_windows": 793
+    },
+    "EOP-Frame-Duplication": {
+      "videos": 20,
+      "total_frames": 16483,
+      "clean_frames": 10291,
+      "clean_windows": 1175,
+      "edit_windows": 696,
+      "total_possible_windows": 1993
+    },
+    "EOP-Frame-Insertion": {
+      "videos": 20,
+      "total_frames": 15370,
+      "clean_frames": 9046,
+      "clean_windows": 1028,
+      "edit_windows": 710,
+      "total_possible_windows": 1851
+    },
+    "Frame-Deletion": {
+      "videos": 260,
+      "total_frames": 74452,
+      "clean_frames": 58267,
+      "clean_windows": 5790,
+      "edit_windows": 965,
+      "total_possible_windows": 8414
+    },
+    "Frame-Duplication": {
+      "videos": 291,
+      "total_frames": 96044,
+      "clean_frames": 62845,
+      "clean_windows": 6234,
+      "edit_windows": 2959,
+      "total_possible_windows": 11008
+    }
+  },
+  "by_class": {
+    "deletion": {
+      "videos": 280,
+      "total_frames": 81328,
+      "clean_frames": 63925,
+      "clean_windows": 6377,
+      "edit_windows": 1038,
+      "total_possible_windows": 9207
+    },
+    "duplication": {
+      "videos": 311,
+      "total_frames": 112527,
+      "clean_frames": 73136,
+      "clean_windows": 7409,
+      "edit_windows": 3655,
+      "total_possible_windows": 13001
+    },
+    "insertion": {
+      "videos": 20,
+      "total_frames": 15370,
+      "clean_frames": 9046,
+      "clean_windows": 1028,
+      "edit_windows": 710,
+      "total_possible_windows": 1851
+    }
+  },
+  "overall": {
+    "videos": 611,
+    "edit_windows": 5403,
+    "clean_windows_mined": 14814,
+    "total_possible_windows": 24059
+  }
+}

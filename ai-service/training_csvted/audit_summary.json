@@ -1,0 +1,11 @@
+{
+  "total_csv_rows": 904,
+  "total_extracted_videos": 611,
+  "videos_matched_to_csv": 611,
+  "videos_without_csv": 0,
+  "csv_rows_without_video": 293,
+  "csv_without_video_breakdown": {
+    "Frame-Insertion": 293
+  },
+  "total_mismatches": 75
+}

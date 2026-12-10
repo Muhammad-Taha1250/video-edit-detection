@@ -1,0 +1,125 @@
+{
+  "by_set": {
+    "EOP-Frame-Deletion": {
+      "videos": 20,
+      "total_edit_windows": 73,
+      "junction_windows": 73,
+      "entry_only": 0,
+      "exit_only": 0,
+      "both_junctions": 73,
+      "interior_windows": 0
+    },
+    "EOP-Frame-Duplication": {
+      "videos": 20,
+      "total_edit_windows": 696,
+      "junction_windows": 150,
+      "entry_only": 75,
+      "exit_only": 75,
+      "both_junctions": 0,
+      "interior_windows": 546
+    },
+    "EOP-Frame-Insertion": {
+      "videos": 20,
+      "total_edit_windows": 710,
+      "junction_windows": 140,
+      "entry_only": 70,
+      "exit_only": 70,
+      "both_junctions": 0,
+      "interior_windows": 570
+    },
+    "Frame-Deletion": {
+      "videos": 260,
+      "total_edit_windows": 965,
+      "junction_windows": 965,
+      "entry_only": 0,
+      "exit_only": 0,
+      "both_junctions": 965,
+      "interior_windows": 0
+    },
+    "Frame-Duplication": {
+      "videos": 291,
+      "total_edit_windows": 2959,
+      "junction_windows": 1971,
+      "entry_only": 950,
+      "exit_only": 863,
+      "both_junctions": 158,
+      "interior_windows": 988
+    }
+  },
+  "by_class": {
+    "deletion": {
+      "videos": 280,
+      "total_edit_windows": 1038,
+      "junction_windows": 1038,
+      "entry_only": 0,
+      "exit_only": 0,
+      "both_junctions": 1038,
+      "interior_windows": 0
+    },
+    "duplication": {
+      "videos": 311,
+      "total_edit_windows": 3655,
+      "junction_windows": 2121,
+      "entry_only": 1025,
+      "exit_only": 938,
+      "both_junctions": 158,
+      "interior_windows": 1534
+    },
+    "insertion": {
+      "videos": 20,
+      "total_edit_windows": 710,
+      "junction_windows": 140,
+      "entry_only": 70,
+      "exit_only": 70,
+      "both_junctions": 0,
+      "interior_windows": 570
+    }
+  },
+  "short_vs_eop": {
+    "deletion_eop": {
+      "videos": 20,
+      "total_edit_windows": 73,
+      "junction_windows": 73,
+      "entry_only": 0,
+      "exit_only": 0,
+      "both_junctions": 73,
+      "interior_windows": 0
+    },
+    "duplication_eop": {
+      "videos": 20,
+      "total_edit_windows": 696,
+      "junction_windows": 150,
+      "entry_only": 75,
+      "exit_only": 75,
+      "both_junctions": 0,
+      "interior_windows": 546
+    },
+    "insertion_eop": {
+      "videos": 20,
+      "total_edit_windows": 710,
+      "junction_windows": 140,
+      "entry_only": 70,
+      "exit_only": 70,
+      "both_junctions": 0,
+      "interior_windows": 570
+    },
+    "deletion_short": {
+      "videos": 260,
+      "total_edit_windows": 965,
+      "junction_windows": 965,
+      "entry_only": 0,
+      "exit_only": 0,
+      "both_junctions": 965,
+      "interior_windows": 0
+    },
+    "duplication_short": {
+      "videos": 291,
+      "total_edit_windows": 2959,
+      "junction_windows": 1971,
+      "entry_only": 950,
+      "exit_only": 863,
+      "both_junctions": 158,
+      "interior_windows": 988
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "n_windows_variant_A": 32411,
+  "n_windows_variant_B": 34779,
+  "rf_inner_200_sec": 31.61,
+  "rf_inner_400_sec": 56.59,
+  "rf_outer_200_sec": 43.02,
+  "cnn_5ep_sec": 7.07,
+  "est_1_outer_fold_full_grid_min": 18.36,
+  "est_1_rf_variant_5folds_full_grid_min": 92.64,
+  "est_3_rf_variants_full_grid_min": 277.93,
+  "est_cnn_6fits_min": 4.24,
+  "est_total_f2_full_grid_plus_cnn_min": 285.17
+}

@@ -1,0 +1,90 @@
+{
+  "clips": [
+    {
+      "file": "insertion_clip_16.mov",
+      "video_id": 92,
+      "status": "completed",
+      "error": null,
+      "pred_type": "insertion",
+      "confidence": 0.9331,
+      "reliability": "high",
+      "span": "209..259 (6.967s..8.633s)",
+      "seconds": 17.22,
+      "message": null,
+      "n_events": 1,
+      "n_candidates": 11
+    },
+    {
+      "file": "duplication_clip_08.mov",
+      "video_id": 93,
+      "status": "completed",
+      "error": null,
+      "pred_type": "duplication",
+      "confidence": 0.1271,
+      "reliability": "low",
+      "span": "166..210 (5.533s..7s)",
+      "seconds": 13.24,
+      "message": null,
+      "n_events": 1,
+      "n_candidates": 22
+    },
+    {
+      "file": "IMG_0754.MOV",
+      "video_id": 94,
+      "status": "completed",
+      "error": null,
+      "pred_type": "insertion",
+      "confidence": 0.5567,
+      "reliability": "high",
+      "span": "104..151 (3.467s..5.033s)",
+      "seconds": 26.62,
+      "message": null,
+      "n_events": 1,
+      "n_candidates": 6
+    },
+    {
+      "file": "src_08.MP4",
+      "video_id": 95,
+      "status": "completed",
+      "error": null,
+      "pred_type": "authentic",
+      "confidence": null,
+      "reliability": "n/a",
+      "span": "none",
+      "seconds": 3.58,
+      "message": "No edit found at the current sensitivity",
+      "n_events": 0,
+      "n_candidates": 0
+    },
+    {
+      "file": "clip1_deletion.mp4",
+      "video_id": 96,
+      "status": "completed",
+      "error": null,
+      "pred_type": "authentic",
+      "confidence": null,
+      "reliability": "n/a",
+      "span": "none",
+      "seconds": 2.57,
+      "message": "No edit found at the current sensitivity",
+      "n_events": 0,
+      "n_candidates": 1
+    }
+  ],
+  "pdfs": [
+    {
+      "file": "insertion_clip_16.mov",
+      "video_id": 92,
+      "http": "200",
+      "bytes": 55728,
+      "is_pdf": true
+    },
+    {
+      "file": "src_08.MP4",
+      "video_id": 95,
+      "http": "200",
+      "bytes": 6918,
+      "is_pdf": true
+    }
+  ]
+}

@@ -39,26 +39,32 @@ function ProgressRing({ value, size = 72, strokeWidth = 6, color = "var(--primar
 
 // ── Step indicator ────────────────────────────────────────────────────────────
 const STEPS = [
-  { key: "uploading",   label: "Uploading",  short: "Upload" },
-  { key: "processing",  label: "Decoding",   short: "Decode" },
-  { key: "detecting",   label: "Detecting",  short: "Detect" },
-  { key: "completed",   label: "Report Ready", short: "Done"  },
+  { key: "uploading",   label: "Uploading",    short: "Upload" },
+  { key: "processing",  label: "Decoding",     short: "Decode" },
+  { key: "detecting",   label: "AI Detecting", short: "Detect" },
+  { key: "completed",   label: "Report Ready", short: "Done"   },
 ];
 
 type FlowStatus = "idle" | "uploading" | "processing" | "completed" | "failed";
 
-function getStepIndex(status: FlowStatus): number {
+function getStepIndex(status: FlowStatus, progress: number): number {
   switch (status) {
-    case "uploading":  return 0;
-    case "processing": return 1;
-    case "completed":  return 3;
-    default:           return -1;
+    case "uploading":
+      return 0;
+    case "processing":
+      if (progress < 25) return 1; // Decode phase
+      if (progress < 95) return 2; // AI detection & cadence phase
+      return 3;                    // Done phase
+    case "completed":
+      return 3;
+    default:
+      return -1;
   }
 }
 
-function StepIndicator({ status }: { status: FlowStatus }) {
+function StepIndicator({ status, progress }: { status: FlowStatus; progress: number }) {
   const reduced = usePrefersReducedMotion();
-  const activeIdx = getStepIndex(status);
+  const activeIdx = getStepIndex(status, progress);
 
   return (
     <div className="flex items-center gap-0 w-full" role="list" aria-label="Upload progress steps">
@@ -112,7 +118,10 @@ function FileCard({
 }: {
   file: File; status: FlowStatus; onRemove: () => void;
 }) {
-  const isBusy = status === "uploading" || status === "processing";
+  // Renamed from isBusy → fileCardBusy to avoid a Safari TDZ collision
+  // when two const declarations share the same name in different closures
+  // of the same module (Safari evaluates module-level bindings differently).
+  const fileCardBusy = status === "uploading" || status === "processing";
   return (
     <div
       className="flex items-center gap-4 p-4 rounded-xl border border-border bg-muted/40
@@ -141,7 +150,7 @@ function FileCard({
         </p>
       </div>
 
-      {!isBusy && (
+      {!fileCardBusy && (
         <Button
           variant="ghost"
           size="icon"
@@ -168,16 +177,64 @@ export function UploadPage() {
   const [status, setStatus] = useState<FlowStatus>("idle");
   const [uploadProgress, setUploadProgress] = useState(0);
   const [processingProgress, setProcessingProgress] = useState(0);
+  const [displayProgress, setDisplayProgress] = useState(0);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [dragActive, setDragActive] = useState(false);
   const pollTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const progressTickerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const isBusy = status === "uploading" || status === "processing";
-  const curProgress = status === "uploading" ? uploadProgress : processingProgress;
+  const curProgress = status === "uploading" ? uploadProgress : displayProgress;
 
   useEffect(() => {
-    return () => { if (pollTimerRef.current) clearInterval(pollTimerRef.current); };
+    return () => {
+      if (pollTimerRef.current) clearInterval(pollTimerRef.current);
+      if (progressTickerRef.current) clearInterval(progressTickerRef.current);
+    };
   }, []);
+
+  // Smooth progressive ticker during AI processing
+  useEffect(() => {
+    if (status !== "processing") {
+      if (progressTickerRef.current) {
+        clearInterval(progressTickerRef.current);
+        progressTickerRef.current = null;
+      }
+      return;
+    }
+
+    progressTickerRef.current = setInterval(() => {
+      setDisplayProgress((prev) => {
+        // If backend reported high progress (>=95) or finished, accelerate to catch up
+        if (processingProgress >= 95) {
+          if (prev < processingProgress) {
+            return Math.min(processingProgress, prev + 2);
+          }
+          return prev;
+        }
+
+        // If backend progress jumped ahead, smoothly catch up
+        if (processingProgress > prev) {
+          return prev + 1;
+        }
+
+        // While AI is extracting 27 features and running cascade (typically 30-50s),
+        // smoothly increment 1% at a time up to 94% so the user sees steady, continuous progress
+        if (prev < 94) {
+          return prev + 1;
+        }
+
+        return prev;
+      });
+    }, 450);
+
+    return () => {
+      if (progressTickerRef.current) {
+        clearInterval(progressTickerRef.current);
+        progressTickerRef.current = null;
+      }
+    };
+  }, [status, processingProgress]);
 
   const validateFile = (file: File): boolean => {
     const ext = file.name.slice(file.name.lastIndexOf(".")).toLowerCase();
@@ -249,12 +306,13 @@ export function UploadPage() {
 
   const removeFile = () => {
     if (pollTimerRef.current) { clearInterval(pollTimerRef.current); pollTimerRef.current = null; }
+    if (progressTickerRef.current) { clearInterval(progressTickerRef.current); progressTickerRef.current = null; }
     setSelectedFile(null); setStatus("idle");
-    setUploadProgress(0); setProcessingProgress(0); setErrorMessage(null);
+    setUploadProgress(0); setProcessingProgress(0); setDisplayProgress(0); setErrorMessage(null);
   };
 
   const startPolling = (videoId: number) => {
-    setStatus("processing"); setProcessingProgress(5);
+    setStatus("processing"); setProcessingProgress(5); setDisplayProgress(5);
     if (pollTimerRef.current) clearInterval(pollTimerRef.current);
 
     pollTimerRef.current = setInterval(async () => {
@@ -263,11 +321,21 @@ export function UploadPage() {
         if (res.progress !== undefined) setProcessingProgress(res.progress);
         if (res.status === "completed") {
           clearInterval(pollTimerRef.current!);
-          setStatus("completed"); setProcessingProgress(100);
+          if (progressTickerRef.current) {
+            clearInterval(progressTickerRef.current);
+            progressTickerRef.current = null;
+          }
+          setStatus("completed");
+          setProcessingProgress(100);
+          setDisplayProgress(100);
           toast.success("Analysis complete! Loading results…");
           setTimeout(() => navigate(`/analysis/${videoId}`), 600);
         } else if (res.status === "failed") {
           clearInterval(pollTimerRef.current!);
+          if (progressTickerRef.current) {
+            clearInterval(progressTickerRef.current);
+            progressTickerRef.current = null;
+          }
           setStatus("failed");
           const msg = res.error || "Video analysis failed in AI Service.";
           setErrorMessage(msg); toast.error(msg);
@@ -284,7 +352,7 @@ export function UploadPage() {
       return;
     }
     if (!selectedFile) { toast.error("Please select a video file"); return; }
-    setStatus("uploading"); setUploadProgress(0); setProcessingProgress(0); setErrorMessage(null);
+    setStatus("uploading"); setUploadProgress(0); setProcessingProgress(0); setDisplayProgress(0); setErrorMessage(null);
     try {
       const response = await uploadVideo(
         selectedFile,
@@ -433,7 +501,7 @@ export function UploadPage() {
               className="animate-slide-up-fade"
               style={{ animationDuration: "180ms" }}
             >
-              <StepIndicator status={status} />
+              <StepIndicator status={status} progress={curProgress} />
             </div>
           )}
 
@@ -452,8 +520,16 @@ export function UploadPage() {
               <p className="text-sm text-muted-foreground flex items-center gap-2">
                 {status === "uploading" ? (
                   <><Loader2 className="size-4 animate-spin text-primary" /> Sending file to server…</>
+                ) : curProgress < 25 ? (
+                  <><Loader2 className="size-4 animate-spin text-primary" /> Decoding video frames &amp; keyframes…</>
+                ) : curProgress < 65 ? (
+                  <><Cpu className="size-4 text-primary animate-pulse" /> Extracting 27 frame-pair features (optical flow, SSIM, pHash)…</>
+                ) : curProgress < 90 ? (
+                  <><Cpu className="size-4 text-primary animate-pulse" /> Running two-stage AI detection cascade…</>
+                ) : curProgress < 98 ? (
+                  <><Cpu className="size-4 text-primary animate-pulse" /> Verifying cadence &amp; periodic frame anomalies…</>
                 ) : (
-                  <><Cpu className="size-4 text-primary" /> Extracting 27 frame features and classifying edit boundaries</>
+                  <><CheckCircle className="size-4 text-primary" /> Finalizing report &amp; evidence artifacts…</>
                 )}
               </p>
             </div>
@@ -505,7 +581,7 @@ export function UploadPage() {
                 {status === "uploading" ? (
                   <><Loader2 className="size-4 mr-2 animate-spin" />Uploading… ({uploadProgress}%)</>
                 ) : status === "processing" ? (
-                  <><Loader2 className="size-4 mr-2 animate-spin" />Analyzing… ({processingProgress}%)</>
+                  <><Loader2 className="size-4 mr-2 animate-spin" />Analyzing… ({curProgress}%)</>
                 ) : (
                   <><Upload className="size-4 mr-2" />Upload &amp; Analyze</>
                 )}

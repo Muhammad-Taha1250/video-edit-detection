@@ -1,0 +1,76 @@
+path,fold,scene,class,sub_type,frame_count,fps,crf,start,end
+synthetic_dataset/synth_fold1_clean_1_crf18.mp4,1,Professor Hands 01,original,clean_standardized,80,30.0,18,0,0
+synthetic_dataset/synth_fold1_clean_2_crf23.mp4,1,Aquarium01,original,clean_standardized,61,30.0,23,0,0
+synthetic_dataset/synth_fold1_clean_3_crf28.mp4,1,RedBuilding 01,original,clean_standardized,79,30.0,28,0,0
+synthetic_dataset/synth_fold1_framedrop_single_crf18.mp4,1,Aquarium01,frame_drop,drop_single,60,30.0,18,40,40
+synthetic_dataset/synth_fold1_framedrop_periodic_crf23.mp4,1,RedBuilding 01,frame_drop,drop_periodic,74,30.0,23,30,50
+synthetic_dataset/synth_fold1_framedrop_burst_crf28.mp4,1,Train Track 01,frame_drop,drop_burst,86,30.0,28,40,43
+synthetic_dataset/synth_fold1_scenecut_1_crf18.mp4,1,Professor Hands 01_Aquarium01,scene_cut,scene_cut,80,30.0,18,40,41
+synthetic_dataset/synth_fold1_scenecut_2_crf23.mp4,1,Aquarium01_RedBuilding 01,scene_cut,scene_cut,80,30.0,23,40,41
+synthetic_dataset/synth_fold1_scenecut_3_crf28.mp4,1,RedBuilding 01_Train Track 01,scene_cut,scene_cut,80,30.0,28,40,41
+synthetic_dataset/synth_fold1_insertion_len8_crf18.mp4,1,Professor Hands 01_Aquarium01,insertion,short_insertion_8,78,30.0,18,36,43
+synthetic_dataset/synth_fold1_insertion_len15_crf23.mp4,1,Aquarium01_RedBuilding 01,insertion,short_insertion_15,76,30.0,23,36,50
+synthetic_dataset/synth_fold1_insertion_len24_crf28.mp4,1,RedBuilding 01_Train Track 01,insertion,short_insertion_24,94,30.0,28,36,59
+synthetic_dataset/synth_fold1_deletion_len3_crf18.mp4,1,RedBuilding 01,deletion,short_deletion_3,76,30.0,18,36,38
+synthetic_dataset/synth_fold1_deletion_len10_crf23.mp4,1,Train Track 01,deletion,short_deletion_10,80,30.0,23,36,45
+synthetic_dataset/synth_fold1_deletion_len20_crf28.mp4,1,Professor Hands 01,deletion,short_deletion_20,80,30.0,28,36,55
+synthetic_dataset/synth_fold2_clean_1_crf18.mp4,2,Man_Crossing,original,clean_standardized,65,30.0,18,0,0
+synthetic_dataset/synth_fold2_clean_2_crf23.mp4,2,Water 02,original,clean_standardized,80,30.0,23,0,0
+synthetic_dataset/synth_fold2_clean_3_crf28.mp4,2,Man_Crossing,original,clean_standardized,80,30.0,28,0,0
+synthetic_dataset/synth_fold2_framedrop_single_crf18.mp4,2,Water 02,frame_drop,drop_single,89,30.0,18,40,40
+synthetic_dataset/synth_fold2_framedrop_periodic_crf23.mp4,2,Man_Crossing,frame_drop,drop_periodic,85,30.0,23,30,50
+synthetic_dataset/synth_fold2_framedrop_burst_crf28.mp4,2,Bicycle Lane 01,frame_drop,drop_burst,86,30.0,28,40,43
+synthetic_dataset/synth_fold2_scenecut_1_crf18.mp4,2,Man_Crossing_Water 02,scene_cut,scene_cut,80,30.0,18,40,41
+synthetic_dataset/synth_fold2_scenecut_2_crf23.mp4,2,Water 02_Man_Crossing,scene_cut,scene_cut,80,30.0,23,40,41
+synthetic_dataset/synth_fold2_scenecut_3_crf28.mp4,2,Man_Crossing_Bicycle Lane 01,scene_cut,scene_cut,80,30.0,28,40,41
+synthetic_dataset/synth_fold2_insertion_len8_crf18.mp4,2,Man_Crossing_Water 02,insertion,short_insertion_8,73,30.0,18,36,43
+synthetic_dataset/synth_fold2_insertion_len15_crf23.mp4,2,Water 02_Man_Crossing,insertion,short_insertion_15,85,30.0,23,36,50
+synthetic_dataset/synth_fold2_insertion_len24_crf28.mp4,2,Man_Crossing_Bicycle Lane 01,insertion,short_insertion_24,94,30.0,28,36,59
+synthetic_dataset/synth_fold2_deletion_len3_crf18.mp4,2,Man_Crossing,deletion,short_deletion_3,80,30.0,18,36,38
+synthetic_dataset/synth_fold2_deletion_len10_crf23.mp4,2,Bicycle Lane 01,deletion,short_deletion_10,80,30.0,23,36,45
+synthetic_dataset/synth_fold2_deletion_len20_crf28.mp4,2,Park 03,deletion,short_deletion_20,80,30.0,28,36,55
+synthetic_dataset/synth_fold3_clean_1_crf18.mp4,3,Waterfall 03,original,clean_standardized,71,30.0,18,0,0
+synthetic_dataset/synth_fold3_clean_2_crf23.mp4,3,Bicycle 02,original,clean_standardized,80,30.0,23,0,0
+synthetic_dataset/synth_fold3_clean_3_crf28.mp4,3,Waterfall 03,original,clean_standardized,80,30.0,28,0,0
+synthetic_dataset/synth_fold3_framedrop_single_crf18.mp4,3,Bicycle 02,frame_drop,drop_single,83,30.0,18,40,40
+synthetic_dataset/synth_fold3_framedrop_periodic_crf23.mp4,3,Waterfall 03,frame_drop,drop_periodic,84,30.0,23,30,50
+synthetic_dataset/synth_fold3_framedrop_burst_crf28.mp4,3,Real Varifocal Bullet,frame_drop,drop_burst,86,30.0,28,40,43
+synthetic_dataset/synth_fold3_scenecut_1_crf18.mp4,3,Waterfall 03_Bicycle 02,scene_cut,scene_cut,80,30.0,18,40,41
+synthetic_dataset/synth_fold3_scenecut_2_crf23.mp4,3,Bicycle 02_Waterfall 03,scene_cut,scene_cut,80,30.0,23,40,41
+synthetic_dataset/synth_fold3_scenecut_3_crf28.mp4,3,Waterfall 03_Real Varifocal Bullet,scene_cut,scene_cut,80,30.0,28,40,41
+synthetic_dataset/synth_fold3_insertion_len8_crf18.mp4,3,Waterfall 03_Bicycle 02,insertion,short_insertion_8,78,30.0,18,36,43
+synthetic_dataset/synth_fold3_insertion_len15_crf23.mp4,3,Bicycle 02_Waterfall 03,insertion,short_insertion_15,85,30.0,23,36,50
+synthetic_dataset/synth_fold3_insertion_len24_crf28.mp4,3,Waterfall 03_Real Varifocal Bullet,insertion,short_insertion_24,94,30.0,28,36,59
+synthetic_dataset/synth_fold3_deletion_len3_crf18.mp4,3,Waterfall 03,deletion,short_deletion_3,80,30.0,18,36,38
+synthetic_dataset/synth_fold3_deletion_len10_crf23.mp4,3,Real Varifocal Bullet,deletion,short_deletion_10,80,30.0,23,36,45
+synthetic_dataset/synth_fold3_deletion_len20_crf28.mp4,3,UTurn 02,deletion,short_deletion_20,80,30.0,28,36,55
+synthetic_dataset/synth_fold4_clean_1_crf18.mp4,4,UTurn 03,original,clean_standardized,80,30.0,18,0,0
+synthetic_dataset/synth_fold4_clean_2_crf23.mp4,4,CCTV Moving Bikes,original,clean_standardized,80,30.0,23,0,0
+synthetic_dataset/synth_fold4_clean_3_crf28.mp4,4,Road Crossing 03,original,clean_standardized,80,30.0,28,0,0
+synthetic_dataset/synth_fold4_framedrop_single_crf18.mp4,4,CCTV Moving Bikes,frame_drop,drop_single,89,30.0,18,40,40
+synthetic_dataset/synth_fold4_framedrop_periodic_crf23.mp4,4,Road Crossing 03,frame_drop,drop_periodic,85,30.0,23,30,50
+synthetic_dataset/synth_fold4_framedrop_burst_crf28.mp4,4,Train Track 02,frame_drop,drop_burst,86,30.0,28,40,43
+synthetic_dataset/synth_fold4_scenecut_1_crf18.mp4,4,UTurn 03_CCTV Moving Bikes,scene_cut,scene_cut,80,30.0,18,40,41
+synthetic_dataset/synth_fold4_scenecut_2_crf23.mp4,4,CCTV Moving Bikes_Road Crossing 03,scene_cut,scene_cut,80,30.0,23,40,41
+synthetic_dataset/synth_fold4_scenecut_3_crf28.mp4,4,Road Crossing 03_Train Track 02,scene_cut,scene_cut,80,30.0,28,40,41
+synthetic_dataset/synth_fold4_insertion_len8_crf18.mp4,4,UTurn 03_CCTV Moving Bikes,insertion,short_insertion_8,78,30.0,18,36,43
+synthetic_dataset/synth_fold4_insertion_len15_crf23.mp4,4,CCTV Moving Bikes_Road Crossing 03,insertion,short_insertion_15,85,30.0,23,36,50
+synthetic_dataset/synth_fold4_insertion_len24_crf28.mp4,4,Road Crossing 03_Train Track 02,insertion,short_insertion_24,94,30.0,28,36,59
+synthetic_dataset/synth_fold4_deletion_len3_crf18.mp4,4,Road Crossing 03,deletion,short_deletion_3,80,30.0,18,36,38
+synthetic_dataset/synth_fold4_deletion_len10_crf23.mp4,4,Train Track 02,deletion,short_deletion_10,80,30.0,23,36,45
+synthetic_dataset/synth_fold4_deletion_len20_crf28.mp4,4,Laces_knot,deletion,short_deletion_20,80,30.0,28,36,55
+synthetic_dataset/synth_fold5_clean_1_crf18.mp4,5,Professor Hands 02,original,clean_standardized,80,30.0,18,0,0
+synthetic_dataset/synth_fold5_clean_2_crf23.mp4,5,Traffic,original,clean_standardized,80,25.0,23,0,0
+synthetic_dataset/synth_fold5_clean_3_crf28.mp4,5,Professor Hands 02,original,clean_standardized,80,30.0,28,0,0
+synthetic_dataset/synth_fold5_framedrop_single_crf18.mp4,5,Traffic,frame_drop,drop_single,89,25.0,18,40,40
+synthetic_dataset/synth_fold5_framedrop_periodic_crf23.mp4,5,Professor Hands 02,frame_drop,drop_periodic,85,30.0,23,30,50
+synthetic_dataset/synth_fold5_framedrop_burst_crf28.mp4,5,Picture,frame_drop,drop_burst,86,30.0,28,40,43
+synthetic_dataset/synth_fold5_scenecut_1_crf18.mp4,5,Professor Hands 02_Traffic,scene_cut,scene_cut,80,30.0,18,40,41
+synthetic_dataset/synth_fold5_scenecut_2_crf23.mp4,5,Traffic_Professor Hands 02,scene_cut,scene_cut,80,25.0,23,40,41
+synthetic_dataset/synth_fold5_scenecut_3_crf28.mp4,5,Professor Hands 02_Picture,scene_cut,scene_cut,80,30.0,28,40,41
+synthetic_dataset/synth_fold5_insertion_len8_crf18.mp4,5,Professor Hands 02_Traffic,insertion,short_insertion_8,78,30.0,18,36,43
+synthetic_dataset/synth_fold5_insertion_len15_crf23.mp4,5,Traffic_Professor Hands 02,insertion,short_insertion_15,85,25.0,23,36,50
+synthetic_dataset/synth_fold5_insertion_len24_crf28.mp4,5,Professor Hands 02_Picture,insertion,short_insertion_24,94,30.0,28,36,59
+synthetic_dataset/synth_fold5_deletion_len3_crf18.mp4,5,Professor Hands 02,deletion,short_deletion_3,80,30.0,18,36,38
+synthetic_dataset/synth_fold5_deletion_len10_crf23.mp4,5,Picture,deletion,short_deletion_10,80,30.0,23,36,45
+synthetic_dataset/synth_fold5_deletion_len20_crf28.mp4,5,RedBuilding 03,deletion,short_deletion_20,80,30.0,28,36,55

@@ -1,0 +1,226 @@
+{
+  "total_clips": 1000,
+  "fps_mix": {
+    "original": {
+      "30fps": 79,
+      "other": 13,
+      "25fps": 108
+    },
+    "deletion": {
+      "30fps": 79,
+      "other": 13,
+      "25fps": 108
+    },
+    "insertion": {
+      "30fps": 79,
+      "other": 13,
+      "25fps": 108
+    },
+    "scene_cut": {
+      "30fps": 79,
+      "other": 13,
+      "25fps": 108
+    },
+    "frame_drop": {
+      "30fps": 79,
+      "other": 13,
+      "25fps": 108
+    }
+  },
+  "source_mix": {
+    "original": {
+      "CSVTED": 100,
+      "VIFFD": 100
+    },
+    "deletion": {
+      "CSVTED": 100,
+      "VIFFD": 100
+    },
+    "insertion": {
+      "CSVTED": 100,
+      "VIFFD": 100
+    },
+    "scene_cut": {
+      "CSVTED": 100,
+      "VIFFD": 100
+    },
+    "frame_drop": {
+      "CSVTED": 100,
+      "VIFFD": 100
+    }
+  },
+  "scene_usage": {
+    "original": {
+      "mean": 2.86,
+      "max": 3
+    },
+    "deletion": {
+      "mean": 2.86,
+      "max": 3
+    },
+    "insertion": {
+      "mean": 2.86,
+      "max": 3
+    },
+    "scene_cut": {
+      "mean": 2.86,
+      "max": 3
+    },
+    "frame_drop": {
+      "mean": 2.86,
+      "max": 3
+    }
+  },
+  "overall_window_counts": {
+    "original": {
+      "clean": 3157
+    },
+    "deletion": {
+      "clean": 1070,
+      "buffer_ignore": 1276,
+      "edit": 799
+    },
+    "insertion": {
+      "buffer_ignore": 1172,
+      "edit": 1297,
+      "clean": 649
+    },
+    "scene_cut": {
+      "buffer_ignore": 1386,
+      "edit": 800,
+      "clean": 963
+    },
+    "frame_drop": {
+      "edit": 1230,
+      "buffer_ignore": 1054,
+      "clean": 828
+    }
+  },
+  "per_fold_counts": {
+    "1": {
+      "original": {
+        "clean": 679
+      },
+      "deletion": {
+        "clean": 250,
+        "buffer_ignore": 253,
+        "edit": 160
+      },
+      "insertion": {
+        "buffer_ignore": 230,
+        "edit": 246,
+        "clean": 161
+      },
+      "scene_cut": {
+        "buffer_ignore": 279,
+        "edit": 160,
+        "clean": 199
+      },
+      "frame_drop": {
+        "edit": 250,
+        "buffer_ignore": 221,
+        "clean": 178
+      }
+    },
+    "2": {
+      "original": {
+        "clean": 631
+      },
+      "deletion": {
+        "edit": 160,
+        "buffer_ignore": 268,
+        "clean": 179
+      },
+      "insertion": {
+        "buffer_ignore": 225,
+        "edit": 259,
+        "clean": 118
+      },
+      "scene_cut": {
+        "clean": 178,
+        "buffer_ignore": 288,
+        "edit": 160
+      },
+      "frame_drop": {
+        "buffer_ignore": 212,
+        "edit": 247,
+        "clean": 156
+      }
+    },
+    "3": {
+      "original": {
+        "clean": 651
+      },
+      "deletion": {
+        "clean": 236,
+        "buffer_ignore": 258,
+        "edit": 160
+      },
+      "insertion": {
+        "clean": 126,
+        "buffer_ignore": 247,
+        "edit": 269
+      },
+      "scene_cut": {
+        "clean": 221,
+        "buffer_ignore": 278,
+        "edit": 160
+      },
+      "frame_drop": {
+        "buffer_ignore": 216,
+        "edit": 246,
+        "clean": 190
+      }
+    },
+    "4": {
+      "original": {
+        "clean": 577
+      },
+      "deletion": {
+        "buffer_ignore": 240,
+        "edit": 159,
+        "clean": 189
+      },
+      "insertion": {
+        "buffer_ignore": 229,
+        "edit": 263,
+        "clean": 89
+      },
+      "scene_cut": {
+        "clean": 165,
+        "buffer_ignore": 269,
+        "edit": 160
+      },
+      "frame_drop": {
+        "buffer_ignore": 194,
+        "edit": 244,
+        "clean": 146
+      }
+    },
+    "5": {
+      "original": {
+        "clean": 619
+      },
+      "deletion": {
+        "buffer_ignore": 257,
+        "edit": 160,
+        "clean": 216
+      },
+      "insertion": {
+        "clean": 155,
+        "buffer_ignore": 241,
+        "edit": 260
+      },
+      "scene_cut": {
+        "clean": 200,
+        "buffer_ignore": 272,
+        "edit": 160
+      },
+      "frame_drop": {
+        "buffer_ignore": 211,
+        "edit": 243,
+        "clean": 158
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "cross_dataset_check": {
+    "external_videos_checked": 343,
+    "csvted_videos_checked": 611,
+    "min_hamming_distance": 5,
+    "mean_hamming_distance": 31.81,
+    "matches_found": [],
+    "leakage_detected": false,
+    "conclusion": "No cross-dataset content overlap or source leakage between CSVTED and VIFFD or DRIVE_SET."
+  },
+  "decode_benchmark": {
+    "videos": [
+      {
+        "video": "010_Dup_062_071_Shop Banners.mp4",
+        "resolution": "1280x720",
+        "video_fps": 13.57,
+        "frames": 109,
+        "elapsed_sec": 0.5985,
+        "decode_fps": 182.1
+      },
+      {
+        "video": "EOP_Del_046_119_Picture.AVI",
+        "resolution": "1280x720",
+        "video_fps": 30.0,
+        "frames": 194,
+        "elapsed_sec": 1.0069,
+        "decode_fps": 192.7
+      },
+      {
+        "video": "EOP_Del_018_185_Water Glass.mp4",
+        "resolution": "640x480",
+        "video_fps": 25.0,
+        "frames": 25,
+        "elapsed_sec": 0.063,
+        "decode_fps": 396.6
+      },
+      {
+        "video": "EOP_Del_022_279_Water 02.mp4",
+        "resolution": "1080x1920",
+        "video_fps": 30.0,
+        "frames": 92,
+        "elapsed_sec": 1.0828,
+        "decode_fps": 85.0
+      },
+      {
+        "video": "008_Del_020_027_CCTV Bikes in Fog.mp4",
+        "resolution": "1280x720",
+        "video_fps": 14.88,
+        "frames": 140,
+        "elapsed_sec": 0.8019,
+        "decode_fps": 174.6
+      }
+    ],
+    "total_benchmark_frames": 560,
+    "total_benchmark_time_sec": 3.553,
+    "average_decode_fps": 157.6
+  },
+  "estimation_27_features": {
+    "total_dataset_frames": 209225,
+    "total_dataset_playback_hours": 2.14,
+    "pure_decode_minutes": 22.1,
+    "single_worker_cpu_hours": 2.91,
+    "multi_worker_8cores_minutes": 29.1,
+    "gpu_accelerated_minutes": 11.6
+  }
+}

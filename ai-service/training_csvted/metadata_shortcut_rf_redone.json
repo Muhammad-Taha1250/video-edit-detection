@@ -1,0 +1,75 @@
+{
+  "three_class": {
+    "n_samples": 611,
+    "majority_prior_pct": 50.9,
+    "majority_class": "duplication",
+    "balanced_chance_pct": 33.33,
+    "overall_accuracy_pct": 39.77,
+    "balanced_accuracy_pct": 55.94,
+    "per_class_recall": {
+      "deletion": 7.86,
+      "duplication": 64.95,
+      "insertion": 95.0
+    },
+    "feature_importances": {
+      "fps": 0.6352,
+      "width": 0.184,
+      "height": 0.1324,
+      "container": 0.0483
+    },
+    "confusion_matrix": [
+      [
+        22,
+        126,
+        132
+      ],
+      [
+        22,
+        202,
+        87
+      ],
+      [
+        1,
+        0,
+        19
+      ]
+    ],
+    "classes": [
+      "deletion",
+      "duplication",
+      "insertion"
+    ]
+  },
+  "two_class_del_vs_dup": {
+    "n_samples": 591,
+    "majority_prior_pct": 52.62,
+    "majority_class": "duplication",
+    "balanced_chance_pct": 50.0,
+    "overall_accuracy_pct": 59.56,
+    "balanced_accuracy_pct": 59.72,
+    "per_class_recall": {
+      "deletion": 62.86,
+      "duplication": 56.59
+    },
+    "feature_importances": {
+      "fps": 0.5402,
+      "width": 0.1749,
+      "height": 0.2108,
+      "container": 0.0741
+    },
+    "confusion_matrix": [
+      [
+        176,
+        104
+      ],
+      [
+        135,
+        176
+      ]
+    ],
+    "classes": [
+      "deletion",
+      "duplication"
+    ]
+  }
+}

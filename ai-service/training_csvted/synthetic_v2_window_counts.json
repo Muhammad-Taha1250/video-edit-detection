@@ -1,0 +1,156 @@
+{
+  "per_fold": {
+    "fold_1": {
+      "original": {
+        "clean": 857
+      },
+      "deletion": {
+        "buffer_ignore": 290,
+        "edit": 160,
+        "clean": 417
+      },
+      "insertion": {
+        "buffer_ignore": 285,
+        "edit": 231,
+        "clean": 343
+      },
+      "scene_cut": {
+        "clean": 402,
+        "buffer_ignore": 309,
+        "edit": 160
+      },
+      "frame_drop": {
+        "clean": 382,
+        "buffer_ignore": 252,
+        "edit": 223
+      }
+    },
+    "fold_2": {
+      "original": {
+        "clean": 854
+      },
+      "deletion": {
+        "clean": 410,
+        "buffer_ignore": 294,
+        "edit": 160
+      },
+      "insertion": {
+        "buffer_ignore": 292,
+        "edit": 236,
+        "clean": 337
+      },
+      "scene_cut": {
+        "clean": 372,
+        "buffer_ignore": 311,
+        "edit": 160
+      },
+      "frame_drop": {
+        "clean": 343,
+        "buffer_ignore": 264,
+        "edit": 242
+      }
+    },
+    "fold_3": {
+      "original": {
+        "clean": 858
+      },
+      "deletion": {
+        "buffer_ignore": 290,
+        "edit": 160,
+        "clean": 398
+      },
+      "insertion": {
+        "buffer_ignore": 289,
+        "edit": 236,
+        "clean": 333
+      },
+      "scene_cut": {
+        "clean": 396,
+        "buffer_ignore": 312,
+        "edit": 160
+      },
+      "frame_drop": {
+        "clean": 350,
+        "buffer_ignore": 264,
+        "edit": 235
+      }
+    },
+    "fold_4": {
+      "original": {
+        "clean": 862
+      },
+      "deletion": {
+        "clean": 409,
+        "buffer_ignore": 299,
+        "edit": 160
+      },
+      "insertion": {
+        "buffer_ignore": 284,
+        "edit": 232,
+        "clean": 332
+      },
+      "scene_cut": {
+        "clean": 399,
+        "buffer_ignore": 308,
+        "edit": 160
+      },
+      "frame_drop": {
+        "clean": 345,
+        "buffer_ignore": 274,
+        "edit": 240
+      }
+    },
+    "fold_5": {
+      "original": {
+        "clean": 858
+      },
+      "deletion": {
+        "buffer_ignore": 281,
+        "edit": 160,
+        "clean": 401
+      },
+      "insertion": {
+        "clean": 341,
+        "buffer_ignore": 295,
+        "edit": 232
+      },
+      "scene_cut": {
+        "clean": 358,
+        "buffer_ignore": 313,
+        "edit": 160
+      },
+      "frame_drop": {
+        "clean": 334,
+        "buffer_ignore": 270,
+        "edit": 240
+      }
+    }
+  },
+  "overall_totals": {
+    "original": {
+      "clean": 4289
+    },
+    "deletion": {
+      "buffer_ignore": 1454,
+      "edit": 800,
+      "clean": 2035
+    },
+    "insertion": {
+      "buffer_ignore": 1445,
+      "edit": 1167,
+      "clean": 1686
+    },
+    "scene_cut": {
+      "clean": 1927,
+      "buffer_ignore": 1553,
+      "edit": 800
+    },
+    "frame_drop": {
+      "clean": 1754,
+      "buffer_ignore": 1324,
+      "edit": 1180
+    }
+  },
+  "total_clips": 1000,
+  "clips_per_class_per_fold": 40
+}

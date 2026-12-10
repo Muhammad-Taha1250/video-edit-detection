@@ -1,0 +1,150 @@
+{
+  "real_distributions": {
+    "deletion": {
+      "count": 280,
+      "fps_min_med_max": [
+        13.571,
+        30.0,
+        30.017
+      ],
+      "top_resolutions": {
+        "640x480": 11,
+        "1080x1920": 12,
+        "1280x720": 76,
+        "1920x1080": 173,
+        "640x360": 8
+      },
+      "frames_min_med_max": [
+        25,
+        223,
+        935
+      ]
+    },
+    "duplication": {
+      "count": 311,
+      "fps_min_med_max": [
+        13.571,
+        29.534,
+        30.017
+      ],
+      "top_resolutions": {
+        "1080x1920": 9,
+        "1920x1080": 136,
+        "240x320": 1,
+        "640x360": 10,
+        "640x480": 19,
+        "1280x720": 136
+      },
+      "frames_min_med_max": [
+        109,
+        265,
+        2266
+      ]
+    },
+    "insertion": {
+      "count": 20,
+      "fps_min_med_max": [
+        30.0,
+        30.0,
+        30.0
+      ],
+      "top_resolutions": {
+        "1080x1920": 1,
+        "1920x1080": 19
+      },
+      "frames_min_med_max": [
+        373,
+        807,
+        1103
+      ]
+    }
+  },
+  "synthetic_distributions": {
+    "deletion": {
+      "count": 15,
+      "fps_min_med_max": [
+        30.0,
+        30.0,
+        30.0
+      ],
+      "resolution": "320-res standard",
+      "frames_min_med_max": [
+        76,
+        80,
+        80
+      ]
+    },
+    "frame_drop": {
+      "count": 15,
+      "fps_min_med_max": [
+        25.0,
+        30.0,
+        30.0
+      ],
+      "resolution": "320-res standard",
+      "frames_min_med_max": [
+        60,
+        86,
+        89
+      ]
+    },
+    "insertion": {
+      "count": 15,
+      "fps_min_med_max": [
+        25.0,
+        30.0,
+        30.0
+      ],
+      "resolution": "320-res standard",
+      "frames_min_med_max": [
+        73,
+        85,
+        94
+      ]
+    },
+    "original": {
+      "count": 15,
+      "fps_min_med_max": [
+        25.0,
+        30.0,
+        30.0
+      ],
+      "resolution": "320-res standard",
+      "frames_min_med_max": [
+        61,
+        80,
+        80
+      ]
+    },
+    "scene_cut": {
+      "count": 15,
+      "fps_min_med_max": [
+        25.0,
+        30.0,
+        30.0
+      ],
+      "resolution": "320-res standard",
+      "frames_min_med_max": [
+        80,
+        80,
+        80
+      ]
+    }
+  },
+  "clean_real_vs_synthetic_discriminator": {
+    "n_samples": 686,
+    "majority_class": "real",
+    "majority_prior_pct": 89.07,
+    "balanced_chance_pct": 50.0,
+    "overall_accuracy_pct": 99.85,
+    "balanced_accuracy_pct": 99.92,
+    "recall_real": 99.84,
+    "recall_synthetic": 100.0,
+    "feature_importances": {
+      "fps": 0.0423,
+      "width": 0.4709,
+      "height": 0.4856,
+      "container": 0.0012
+    }
+  }
+}

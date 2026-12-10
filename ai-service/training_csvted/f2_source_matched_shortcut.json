@@ -1,0 +1,150 @@
+{
+  "CSVTED": {
+    "pool_counts": {
+      "real_clean": 16681,
+      "synth_clean": 3301
+    },
+    "balanced_sample_each": 3301,
+    "n_scenes": 90,
+    "all_27_features": {
+      "balanced_acc_pct": 65.32,
+      "std_pct": 2.92,
+      "per_fold_pct": [
+        65.68,
+        60.49,
+        67.14,
+        64.15,
+        69.14
+      ],
+      "top_features": [
+        [
+          "self_best_lag",
+          0.2922
+        ],
+        [
+          "hsv_hist_diff",
+          0.1313
+        ],
+        [
+          "self_min_dist",
+          0.0703
+        ],
+        [
+          "ssim_dist",
+          0.0398
+        ],
+        [
+          "edge_diff",
+          0.0376
+        ]
+      ]
+    },
+    "no_self_24_features": {
+      "balanced_acc_pct": 55.29,
+      "std_pct": 3.81,
+      "per_fold_pct": [
+        55.45,
+        55.24,
+        53.51,
+        50.3,
+        61.96
+      ],
+      "top_features": [
+        [
+          "hsv_hist_diff",
+          0.184
+        ],
+        [
+          "rob_hsv",
+          0.0697
+        ],
+        [
+          "edge_diff",
+          0.0638
+        ],
+        [
+          "pixel_mad",
+          0.0608
+        ],
+        [
+          "ssim_dist",
+          0.0567
+        ]
+      ]
+    }
+  },
+  "VIFFD": {
+    "pool_counts": {
+      "real_clean": 1358,
+      "synth_clean": 3366
+    },
+    "balanced_sample_each": 1358,
+    "n_scenes": 55,
+    "all_27_features": {
+      "balanced_acc_pct": 59.96,
+      "std_pct": 3.11,
+      "per_fold_pct": [
+        65.88,
+        58.84,
+        59.08,
+        56.67,
+        59.35
+      ],
+      "top_features": [
+        [
+          "self_best_lag",
+          0.1884
+        ],
+        [
+          "hsv_hist_diff",
+          0.1062
+        ],
+        [
+          "ssim_dist",
+          0.0621
+        ],
+        [
+          "flow_mag",
+          0.0513
+        ],
+        [
+          "orb_ratio",
+          0.0511
+        ]
+      ]
+    },
+    "no_self_24_features": {
+      "balanced_acc_pct": 57.42,
+      "std_pct": 2.97,
+      "per_fold_pct": [
+        62.44,
+        58.0,
+        56.78,
+        56.68,
+        53.22
+      ],
+      "top_features": [
+        [
+          "hsv_hist_diff",
+          0.1249
+        ],
+        [
+          "ssim_dist",
+          0.0681
+        ],
+        [
+          "flow_mag",
+          0.0657
+        ],
+        [
+          "orb_ratio",
+          0.0634
+        ],
+        [
+          "ctx_edge",
+          0.0567
+        ]
+      ]
+    }
+  }
+}

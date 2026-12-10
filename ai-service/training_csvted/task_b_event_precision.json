@@ -1,0 +1,16 @@
+{
+  "final_real": {
+    "total_events": 525,
+    "aligned_events": 206,
+    "event_precision_pct": 39.24,
+    "median_events_per_video": 3.0,
+    "max_events_per_video": 42
+  },
+  "final_v3": {
+    "total_events": 317,
+    "aligned_events": 142,
+    "event_precision_pct": 44.79,
+    "median_events_per_video": 1.0,
+    "max_events_per_video": 42
+  }
+}

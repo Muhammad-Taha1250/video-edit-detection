@@ -62,7 +62,7 @@
   --shadow-sm:  0 1px 3px rgba(79, 70, 229, 0.06), 0 1px 2px rgba(0,0,0,0.04);
   --shadow-md:  0 4px 12px rgba(79, 70, 229, 0.10), 0 2px 4px rgba(0,0,0,0.05);
   --shadow-lg:  0 10px 30px rgba(79, 70, 229, 0.14), 0 4px 8px rgba(0,0,0,0.06);
-  --shadow-glow: 0 0 24px rgba(99, 102, 241, 0.35);
+  --shadow-glow: 0 4px 30px rgba(99, 102, 241, 0.40), 0 0 60px rgba(129, 140, 248, 0.20);
   --shadow-card-hover: 0 8px 24px rgba(79, 70, 229, 0.16), 0 2px 8px rgba(0,0,0,0.06);
 
   /* ── Radius ──────────────────────────────────────────────── */
@@ -140,7 +140,7 @@
   --shadow-sm:  0 1px 3px rgba(0,0,0,0.3);
   --shadow-md:  0 4px 12px rgba(0,0,0,0.4);
   --shadow-lg:  0 10px 30px rgba(0,0,0,0.5);
-  --shadow-glow: 0 0 24px rgba(129, 140, 248, 0.4);
+  --shadow-glow: 0 4px 32px rgba(129, 140, 248, 0.45), 0 0 64px rgba(99, 102, 241, 0.28);
   --shadow-card-hover: 0 8px 24px rgba(129, 140, 248, 0.2);
 
   --chart-1: #818cf8;
@@ -351,21 +351,39 @@
     );
   }
 
-  /* Glow pseudo-element for border & outer glow — animates ONLY opacity */
+  /* Ambient circular glow — spreads softly in a round/circle manner behind cards & buttons */
   .card-spotlight::after {
     content: "";
     position: absolute;
-    inset: -1px;
-    border-radius: inherit;
+    top: 50%;
+    left: 50%;
+    width: 140%;
+    height: 140%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
     pointer-events: none;
-    z-index: 0;
+    z-index: -1;
     opacity: 0;
-    box-shadow: 0 0 24px rgba(99, 102, 241, 0.45), 0 12px 32px rgba(79, 70, 229, 0.18);
+    background: radial-gradient(
+      circle at center,
+      rgba(99, 102, 241, 0.32) 0%,
+      rgba(129, 140, 248, 0.16) 40%,
+      transparent 70%
+    );
+    filter: blur(28px);
+    -webkit-filter: blur(28px);
     transition: opacity var(--dur-base) var(--ease-out);
   }
 
   .dark .card-spotlight::after {
-    box-shadow: 0 0 24px rgba(129, 140, 248, 0.45), 0 12px 32px rgba(99, 102, 241, 0.25);
+    background: radial-gradient(
+      circle at center,
+      rgba(129, 140, 248, 0.36) 0%,
+      rgba(99, 102, 241, 0.18) 42%,
+      transparent 70%
+    );
+    filter: blur(32px);
+    -webkit-filter: blur(32px);
   }
 
   /* Icon scale transition */

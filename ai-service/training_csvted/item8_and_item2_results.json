@@ -1,0 +1,112 @@
+{
+  "item8_fps_shortcut": {
+    "sample_window_counts": {
+      "30fps": 783,
+      "below_30": 279
+    },
+    "full_csvted_clean_window_counts": {
+      "deletion": {
+        "30fps": 5299,
+        "below_30": 983,
+        "total": 6282
+      },
+      "duplication": {
+        "30fps": 5347,
+        "below_30": 1995,
+        "total": 7342
+      },
+      "insertion": {
+        "30fps": 1019,
+        "below_30": 0,
+        "total": 1019
+      },
+      "overall_total_clean_windows": 14643
+    },
+    "balanced_accuracy_pct": 85.29,
+    "overall_accuracy_pct": 88.51,
+    "recall_per_group": {
+      "30fps": 92.08,
+      "below_30": 78.49
+    },
+    "top_features": [
+      [
+        "hsv_hist_diff",
+        0.3145
+      ],
+      [
+        "edge_diff",
+        0.1109
+      ],
+      [
+        "pixel_mad",
+        0.0972
+      ],
+      [
+        "ctx_edge",
+        0.0811
+      ],
+      [
+        "ctx_mad",
+        0.0665
+      ]
+    ]
+  },
+  "item2_real_vs_synthetic": {
+    "partA_raw_real_vs_synthetic": {
+      "balanced_accuracy_pct": 74.39,
+      "top_features": [
+        [
+          "ctx_mad",
+          0.123
+        ],
+        [
+          "edge_diff",
+          0.1132
+        ],
+        [
+          "rob_hsv",
+          0.1124
+        ],
+        [
+          "orb_ratio",
+          0.0893
+        ],
+        [
+          "hsv_hist_diff",
+          0.0835
+        ]
+      ],
+      "n_real_windows": 1062,
+      "n_synthetic_windows": 1062
+    },
+    "partB_recompressed_real_vs_synthetic": {
+      "balanced_accuracy_pct": 44.54,
+      "top_features": [
+        [
+          "edge_diff",
+          0.0882
+        ],
+        [
+          "rob_orb",
+          0.0771
+        ],
+        [
+          "ctx_hsv",
+          0.0738
+        ],
+        [
+          "rob_phash",
+          0.0547
+        ],
+        [
+          "self_lag_run",
+          0.0546
+        ]
+      ],
+      "n_real_windows": 1062,
+      "n_synthetic_windows": 1062,
+      "drop_pct_points": 29.85,
+      "gap_closed": true
+    }
+  }
+}

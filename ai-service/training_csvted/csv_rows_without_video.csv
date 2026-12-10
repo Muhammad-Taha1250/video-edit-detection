@@ -1,0 +1,294 @@
+set,label,csv_file,video_name,start,end,stated_frames,row_index
+Frame-Insertion,insertion,Insertion.csv,010_Ins_017_026_Slides,17,26,10,1
+Frame-Insertion,insertion,Insertion.csv,010_Ins_021_029_Shop Banners,21,29,10,2
+Frame-Insertion,insertion,Insertion.csv,010_Ins_024_033_CCTV Moving Bike(E),24,33,10,3
+Frame-Insertion,insertion,Insertion.csv,010_Ins_033_042_Black Car,33,42,10,4
+Frame-Insertion,insertion,Insertion.csv,010_Ins_034_043_Office View,34,43,10,5
+Frame-Insertion,insertion,Insertion.csv,010_Ins_037_045_Children,37,45,10,6
+Frame-Insertion,insertion,Insertion.csv,010_Ins_038_047_Customer Dealing (E),38,47,10,7
+Frame-Insertion,insertion,Insertion.csv,010_Ins_038_047_Standing Person,38,47,10,8
+Frame-Insertion,insertion,Insertion.csv,010_Ins_039_048_Calling Person(M),39,48,10,9
+Frame-Insertion,insertion,Insertion.csv,010_Ins_040_049_Door Opening(N),40,49,10,10
+Frame-Insertion,insertion,Insertion.csv,010_Ins_040_049_Oil Tanker,40,49,10,11
+Frame-Insertion,insertion,Insertion.csv,010_Ins_041_050_Water Glass,41,50,10,12
+Frame-Insertion,insertion,Insertion.csv,010_Ins_042_051_Flying Birds,42,51,10,13
+Frame-Insertion,insertion,Insertion.csv,010_Ins_045_054_CCTV Moving Person(N),45,54,10,14
+Frame-Insertion,insertion,Insertion.csv,010_Ins_045_054_Picture,45,54,10,15
+Frame-Insertion,insertion,Insertion.csv,010_Ins_067_077_Canal View,67,77,10,16
+Frame-Insertion,insertion,Insertion.csv,010_Ins_075_084_Moving Vehicle (E),75,84,10,17
+Frame-Insertion,insertion,Insertion.csv,010_Ins_077_086_Street View(N),77,86,10,18
+Frame-Insertion,insertion,Insertion.csv,010_Ins_081_090_White Car,81,90,10,19
+Frame-Insertion,insertion,Insertion.csv,010_Ins_086_095_Traffic,86,95,10,20
+Frame-Insertion,insertion,Insertion.csv,015_Ins_011_025_CCTV Moving Person(N),11,25,15,21
+Frame-Insertion,insertion,Insertion.csv,015_Ins_025_039_CCTV Customer Footage(E),25,39,15,22
+Frame-Insertion,insertion,Insertion.csv,015_Ins_040_054_CCTV Customer Shoes(M),40,54,15,23
+Frame-Insertion,insertion,Insertion.csv,015_Ins_048_062_Traffic,48,62,15,24
+Frame-Insertion,insertion,Insertion.csv,015_Ins_050_064_Slides,50,64,15,25
+Frame-Insertion,insertion,Insertion.csv,015_Ins_051_065_CCTV Moving Bike(E),51,65,15,26
+Frame-Insertion,insertion,Insertion.csv,015_Ins_056_069_Shop Banners,56,69,15,27
+Frame-Insertion,insertion,Insertion.csv,015_Ins_066_079_Children,66,79,15,28
+Frame-Insertion,insertion,Insertion.csv,015_Ins_071_084_Customer Dealing (E),71,84,15,29
+Frame-Insertion,insertion,Insertion.csv,015_Ins_078_092_Black Car,78,92,15,30
+Frame-Insertion,insertion,Insertion.csv,015_Ins_081_095_Standing Person,81,95,15,31
+Frame-Insertion,insertion,Insertion.csv,015_Ins_084_098_Door Opening(N),84,98,15,32
+Frame-Insertion,insertion,Insertion.csv,015_Ins_089_103_Water Glass,89,103,15,33
+Frame-Insertion,insertion,Insertion.csv,015_Ins_090_104_Oil Tanker,90,104,15,34
+Frame-Insertion,insertion,Insertion.csv,015_Ins_093_107_Office View,93,107,15,35
+Frame-Insertion,insertion,Insertion.csv,015_Ins_104_118_Street View(N),104,118,15,36
+Frame-Insertion,insertion,Insertion.csv,015_Ins_110_124_Calling Person(M),110,124,15,37
+Frame-Insertion,insertion,Insertion.csv,015_Ins_111_125_Canal View,111,125,15,38
+Frame-Insertion,insertion,Insertion.csv,015_Ins_134_148_Picture,134,148,15,39
+Frame-Insertion,insertion,Insertion.csv,015_Ins_149_163_White Car,149,163,15,40
+Frame-Insertion,insertion,Insertion.csv,020_Ins_018_036_Shop Banners,18,36,20,41
+Frame-Insertion,insertion,Insertion.csv,020_Ins_020_039_Canal View,20,39,20,42
+Frame-Insertion,insertion,Insertion.csv,020_Ins_036_055_Customer Dealing (E),36,55,20,43
+Frame-Insertion,insertion,Insertion.csv,020_Ins_039_058_Standing Person,39,58,20,44
+Frame-Insertion,insertion,Insertion.csv,020_Ins_039_058_Water Glass,39,58,20,45
+Frame-Insertion,insertion,Insertion.csv,020_Ins_040_059_Black Car,40,59,20,46
+Frame-Insertion,insertion,Insertion.csv,020_Ins_040_059_Calling Person(M),40,59,20,47
+Frame-Insertion,insertion,Insertion.csv,020_Ins_042_061_CCTV Customer Footage(E),42,61,20,48
+Frame-Insertion,insertion,Insertion.csv,020_Ins_043_062_Moving Vehicle (E),43,62,20,49
+Frame-Insertion,insertion,Insertion.csv,020_Ins_048_067_Street View(N),48,67,20,50
+Frame-Insertion,insertion,Insertion.csv,020_Ins_054_073_CCTV Moving Person(N),54,73,20,51
+Frame-Insertion,insertion,Insertion.csv,020_Ins_067_086_Picture,67,86,20,52
+Frame-Insertion,insertion,Insertion.csv,020_Ins_074_093_White Car,74,93,20,53
+Frame-Insertion,insertion,Insertion.csv,020_Ins_087_106_CCTV Moving Bike(E),87,106,20,54
+Frame-Insertion,insertion,Insertion.csv,020_Ins_097_116_Slides,97,116,20,55
+Frame-Insertion,insertion,Insertion.csv,020_Ins_099_117_Children,99,117,20,56
+Frame-Insertion,insertion,Insertion.csv,020_Ins_102_121_Flying Birds,102,121,20,57
+Frame-Insertion,insertion,Insertion.csv,020_Ins_117_136_Traffic,117,136,20,58
+Frame-Insertion,insertion,Insertion.csv,020_Ins_133_152_Door Opening(N),133,152,20,59
+Frame-Insertion,insertion,Insertion.csv,020_Ins_135_154_Office View,135,154,20,60
+Frame-Insertion,insertion,Insertion.csv,020_Ins_148_167_Oil Tanker,148,167,20,61
+Frame-Insertion,insertion,Insertion.csv,025_Ins_023_045_Children,23,45,25,62
+Frame-Insertion,insertion,Insertion.csv,025_Ins_025_049_Slides,25,49,25,63
+Frame-Insertion,insertion,Insertion.csv,025_Ins_026_050_CCTV Customer Shoes(M),26,50,25,64
+Frame-Insertion,insertion,Insertion.csv,025_Ins_026_050_CCTV Moving Person(N),26,50,25,65
+Frame-Insertion,insertion,Insertion.csv,025_Ins_032_056_Office View,32,56,25,66
+Frame-Insertion,insertion,Insertion.csv,025_Ins_037_061_Flying Birds,37,61,25,67
+Frame-Insertion,insertion,Insertion.csv,025_Ins_061_085_Door Opening(N),61,85,25,68
+Frame-Insertion,insertion,Insertion.csv,025_Ins_065_090_CCTV Customer Footage (E),65,90,25,69
+Frame-Insertion,insertion,Insertion.csv,025_Ins_067_088_Shop Banners,67,88,25,70
+Frame-Insertion,insertion,Insertion.csv,025_Ins_068_092_Traffic,68,92,25,71
+Frame-Insertion,insertion,Insertion.csv,025_Ins_069_093_Oil Tanker,69,93,25,72
+Frame-Insertion,insertion,Insertion.csv,025_Ins_074_098_Canal View,74,98,25,73
+Frame-Insertion,insertion,Insertion.csv,025_Ins_074_098_White Car,74,98,25,74
+Frame-Insertion,insertion,Insertion.csv,025_Ins_100_124_Standing Person,100,124,25,75
+Frame-Insertion,insertion,Insertion.csv,025_Ins_107_131_Black Car,107,131,25,76
+Frame-Insertion,insertion,Insertion.csv,025_Ins_109_133_Calling Person(M),109,133,25,77
+Frame-Insertion,insertion,Insertion.csv,025_Ins_111_135_Moving Vehicle (E),111,135,25,78
+Frame-Insertion,insertion,Insertion.csv,025_Ins_113_137_Picture,113,137,25,79
+Frame-Insertion,insertion,Insertion.csv,025_Ins_113_137_Water Glass,113,137,25,80
+Frame-Insertion,insertion,Insertion.csv,025_Ins_117_142_Street View(N),117,142,25,81
+Frame-Insertion,insertion,Insertion.csv,025_Ins_175_199_Customer Dealing (E),175,199,25,82
+Frame-Insertion,insertion,Insertion.csv,030_Ins_014_043_CCTV Customer Footage (E),14,43,30,83
+Frame-Insertion,insertion,Insertion.csv,030_Ins_020_047_Shop Banners,20,47,30,84
+Frame-Insertion,insertion,Insertion.csv,030_Ins_036_065_Oil Tanker,36,65,30,85
+Frame-Insertion,insertion,Insertion.csv,030_Ins_036_065_Water Glass,36,65,30,86
+Frame-Insertion,insertion,Insertion.csv,030_Ins_044_073_Standing Person,44,73,30,87
+Frame-Insertion,insertion,Insertion.csv,030_Ins_047_076_Picture,47,76,30,88
+Frame-Insertion,insertion,Insertion.csv,030_Ins_048_075_Children,48,75,30,89
+Frame-Insertion,insertion,Insertion.csv,030_Ins_051_080_Black Car,51,80,30,90
+Frame-Insertion,insertion,Insertion.csv,030_Ins_057_086_Calling Person(M),57,86,30,91
+Frame-Insertion,insertion,Insertion.csv,030_Ins_057_086_CCTV Customer Shoes(M),57,86,30,92
+Frame-Insertion,insertion,Insertion.csv,030_Ins_067_096_CCTV Moving Bike(E),67,96,30,93
+Frame-Insertion,insertion,Insertion.csv,030_Ins_073_102_CCTV Moving Person(N),73,102,30,94
+Frame-Insertion,insertion,Insertion.csv,030_Ins_073_102_Flying Birds,73,102,30,95
+Frame-Insertion,insertion,Insertion.csv,030_Ins_075_104_Customer Dealing (E),75,104,30,96
+Frame-Insertion,insertion,Insertion.csv,030_Ins_108_138_Canal View,108,138,30,97
+Frame-Insertion,insertion,Insertion.csv,030_Ins_135_164_Traffic,135,164,30,98
+Frame-Insertion,insertion,Insertion.csv,030_Ins_137_166_Door Opening(N),137,166,30,99
+Frame-Insertion,insertion,Insertion.csv,030_Ins_158_187_Street View(N),158,187,30,100
+Frame-Insertion,insertion,Insertion.csv,030_Ins_164_193_Moving Vehicle (E),164,193,30,101
+Frame-Insertion,insertion,Insertion.csv,030_Ins_165_194_Slides,165,194,30,102
+Frame-Insertion,insertion,Insertion.csv,030_Ins_167_196_Office View,167,196,30,103
+Frame-Insertion,insertion,Insertion.csv,030_Ins_249_278_White Car,249,278,30,104
+Frame-Insertion,insertion,Insertion.csv,035_Ins_024_058_CCTV Moving Person(N),24,58,35,105
+Frame-Insertion,insertion,Insertion.csv,035_Ins_025_059_CCTV Customer Shoes(M),25,59,35,106
+Frame-Insertion,insertion,Insertion.csv,035_Ins_025_059_CCTV Moving Bike(E),25,59,35,107
+Frame-Insertion,insertion,Insertion.csv,035_Ins_034_068_Office View,34,68,35,108
+Frame-Insertion,insertion,Insertion.csv,035_Ins_037_072_Moving Vehicle (E),37,72,35,109
+Frame-Insertion,insertion,Insertion.csv,035_Ins_044_075_Shop Banners,44,75,35,110
+Frame-Insertion,insertion,Insertion.csv,035_Ins_050_084_CCTV Customer Footage(E),50,84,35,111
+Frame-Insertion,insertion,Insertion.csv,035_Ins_056_090_Slides,56,90,35,112
+Frame-Insertion,insertion,Insertion.csv,035_Ins_067_101_Traffic,67,101,35,113
+Frame-Insertion,insertion,Insertion.csv,035_Ins_082_114_Children,82,114,35,114
+Frame-Insertion,insertion,Insertion.csv,035_Ins_084_118_Calling Person(M),84,118,35,115
+Frame-Insertion,insertion,Insertion.csv,035_Ins_088_122_Water Glass,88,122,35,116
+Frame-Insertion,insertion,Insertion.csv,035_Ins_093_127_Standing Person,93,127,35,117
+Frame-Insertion,insertion,Insertion.csv,035_Ins_100_134_Street View(N),100,134,35,118
+Frame-Insertion,insertion,Insertion.csv,035_Ins_109_143_Black Car,109,143,35,119
+Frame-Insertion,insertion,Insertion.csv,035_Ins_134_168_Picture,134,168,35,120
+Frame-Insertion,insertion,Insertion.csv,035_Ins_144_178_Customer Dealing(E),144,178,35,121
+Frame-Insertion,insertion,Insertion.csv,035_Ins_159_193_Canal View,159,193,35,122
+Frame-Insertion,insertion,Insertion.csv,035_Ins_163_197_Flying Birds,163,197,35,123
+Frame-Insertion,insertion,Insertion.csv,035_Ins_167_201_Oil Tanker,167,201,35,124
+Frame-Insertion,insertion,Insertion.csv,035_Ins_179_213_Door Opening(N),179,213,35,125
+Frame-Insertion,insertion,Insertion.csv,035_Ins_185_219_White Car,185,219,35,126
+Frame-Insertion,insertion,Insertion.csv,040_Ins_009_048_CCTV Street Footage(N),9,48,40,127
+Frame-Insertion,insertion,Insertion.csv,040_Ins_021_060_Signal 04,21,60,40,128
+Frame-Insertion,insertion,Insertion.csv,040_Ins_028_067_Traffic,28,67,40,129
+Frame-Insertion,insertion,Insertion.csv,040_Ins_038_077_Standing Person,38,77,40,130
+Frame-Insertion,insertion,Insertion.csv,040_Ins_039_078_Flying Birds,39,78,40,131
+Frame-Insertion,insertion,Insertion.csv,040_Ins_039_078_Water Glass,39,78,40,132
+Frame-Insertion,insertion,Insertion.csv,040_Ins_042_081_Picture,42,81,40,133
+Frame-Insertion,insertion,Insertion.csv,040_Ins_046_086_Street View(N),46,86,40,134
+Frame-Insertion,insertion,Insertion.csv,040_Ins_047_086_Black Car,47,86,40,135
+Frame-Insertion,insertion,Insertion.csv,040_Ins_050_090_Canal View,50,90,40,136
+Frame-Insertion,insertion,Insertion.csv,040_Ins_052_088_Shop Banners,52,88,40,137
+Frame-Insertion,insertion,Insertion.csv,040_Ins_052_091_CCTV Customer Shoes(M),52,91,40,138
+Frame-Insertion,insertion,Insertion.csv,040_Ins_052_091_CCTV Moving Person(N),52,91,40,139
+Frame-Insertion,insertion,Insertion.csv,040_Ins_060_099_Door Opening(N),60,99,40,140
+Frame-Insertion,insertion,Insertion.csv,040_Ins_061_100_Office View,61,100,40,141
+Frame-Insertion,insertion,Insertion.csv,040_Ins_068_107_CCTV Moving Bike(E),68,107,40,142
+Frame-Insertion,insertion,Insertion.csv,040_Ins_071_111_CCTV Customer Footage(E),71,111,40,143
+Frame-Insertion,insertion,Insertion.csv,040_Ins_079_118_White Car,79,118,40,144
+Frame-Insertion,insertion,Insertion.csv,040_Ins_082_121_CCTV Bikes in Fog,82,121,40,145
+Frame-Insertion,insertion,Insertion.csv,040_Ins_101_140_Signal 04,101,140,40,146
+Frame-Insertion,insertion,Insertion.csv,040_Ins_127_166_Calling Person(M),127,166,40,147
+Frame-Insertion,insertion,Insertion.csv,040_Ins_141_180_Passing man 02,141,180,40,148
+Frame-Insertion,insertion,Insertion.csv,040_Ins_164_203_Slides,164,203,40,149
+Frame-Insertion,insertion,Insertion.csv,040_Ins_172_212_Moving Vehicle (E),172,212,40,150
+Frame-Insertion,insertion,Insertion.csv,040_Ins_186_225_Oil Tanker,186,225,40,151
+Frame-Insertion,insertion,Insertion.csv,040_Ins_200_239_Customer Dealing(E),200,239,40,152
+Frame-Insertion,insertion,Insertion.csv,040_Ins_451_490_Street Night View 01,451,490,40,153
+Frame-Insertion,insertion,Insertion.csv,043_Ins_717_760_Waterfall 02,717,760,43,154
+Frame-Insertion,insertion,Insertion.csv,045_Ins_019_063_Customer Dealing(E),19,63,45,155
+Frame-Insertion,insertion,Insertion.csv,045_Ins_024_068_CCTV Customer Shoes(M),24,68,45,156
+Frame-Insertion,insertion,Insertion.csv,045_Ins_025_069_CCTV Customer Footage(E),25,69,45,157
+Frame-Insertion,insertion,Insertion.csv,045_Ins_025_069_CCTV Moving Person(N),25,69,45,158
+Frame-Insertion,insertion,Insertion.csv,045_Ins_032_076_Oil Tanker,32,76,45,159
+Frame-Insertion,insertion,Insertion.csv,045_Ins_033_073_Shop Banners,33,73,45,160
+Frame-Insertion,insertion,Insertion.csv,045_Ins_041_081_Children,41,81,45,161
+Frame-Insertion,insertion,Insertion.csv,045_Ins_052_096_Calling Person(M),52,96,45,162
+Frame-Insertion,insertion,Insertion.csv,045_Ins_082_126_Water Glass,82,126,45,163
+Frame-Insertion,insertion,Insertion.csv,045_Ins_083_127_Slides,83,127,45,164
+Frame-Insertion,insertion,Insertion.csv,045_Ins_085_129_Office View,85,129,45,165
+Frame-Insertion,insertion,Insertion.csv,045_Ins_103_147_CCTV Moving Bike(E),103,147,45,166
+Frame-Insertion,insertion,Insertion.csv,045_Ins_104_148_Street View(N),104,148,45,167
+Frame-Insertion,insertion,Insertion.csv,045_Ins_108_152_Black Car,108,152,45,168
+Frame-Insertion,insertion,Insertion.csv,045_Ins_114_158_Door Opening(N),114,158,45,169
+Frame-Insertion,insertion,Insertion.csv,045_Ins_121_165_White Car,121,165,45,170
+Frame-Insertion,insertion,Insertion.csv,045_Ins_135_179_Picture,135,179,45,171
+Frame-Insertion,insertion,Insertion.csv,045_Ins_135_180_Canal View,135,180,45,172
+Frame-Insertion,insertion,Insertion.csv,045_Ins_180_224_Traffic,180,224,45,173
+Frame-Insertion,insertion,Insertion.csv,045_Ins_188_232_Standing Person,188,232,45,174
+Frame-Insertion,insertion,Insertion.csv,045_Ins_197_241_Flying Birds,197,241,45,175
+Frame-Insertion,insertion,Insertion.csv,045_Ins_200_245_Moving Vehicle (E),200,245,45,176
+Frame-Insertion,insertion,Insertion.csv,049_Ins_067_116_Professor Hands 02,67,116,49,177
+Frame-Insertion,insertion,Insertion.csv,050_Ins_011_060_Traffic,11,60,50,178
+Frame-Insertion,insertion,Insertion.csv,050_Ins_012_061_Office View,12,61,50,179
+Frame-Insertion,insertion,Insertion.csv,050_Ins_021_070_CCTV Walking Persons,21,70,50,180
+Frame-Insertion,insertion,Insertion.csv,050_Ins_023_072_Flying Birds,23,72,50,181
+Frame-Insertion,insertion,Insertion.csv,050_Ins_025_074_CCTV Moving Bike(E),25,74,50,182
+Frame-Insertion,insertion,Insertion.csv,050_Ins_037_086_Water Glass,37,86,50,183
+Frame-Insertion,insertion,Insertion.csv,050_Ins_038_087_CCTV Customer Shoes(M),38,87,50,184
+Frame-Insertion,insertion,Insertion.csv,050_Ins_040_090_Moving Vehicle (E),40,90,50,185
+Frame-Insertion,insertion,Insertion.csv,050_Ins_042_092_CCTV Customer Footage(E),42,92,50,186
+Frame-Insertion,insertion,Insertion.csv,050_Ins_044_093_Standing Person,44,93,50,187
+Frame-Insertion,insertion,Insertion.csv,050_Ins_049_098_Picture,49,98,50,188
+Frame-Insertion,insertion,Insertion.csv,050_Ins_051_100_Street View(N),51,100,50,189
+Frame-Insertion,insertion,Insertion.csv,050_Ins_054_099_Children,54,99,50,190
+Frame-Insertion,insertion,Insertion.csv,050_Ins_059_108_White Car,59,108,50,191
+Frame-Insertion,insertion,Insertion.csv,050_Ins_078_127_Canal View,78,127,50,192
+Frame-Insertion,insertion,Insertion.csv,050_Ins_087_136_CCTV Moving Person(N),87,136,50,193
+Frame-Insertion,insertion,Insertion.csv,050_Ins_133_182_CCTV Moving Vehicles(M),133,182,50,194
+Frame-Insertion,insertion,Insertion.csv,050_Ins_140_190_Slides,140,190,50,195
+Frame-Insertion,insertion,Insertion.csv,050_Ins_152_201_Customer Dealing(E),152,201,50,196
+Frame-Insertion,insertion,Insertion.csv,050_Ins_153_202_Black Car,153,202,50,197
+Frame-Insertion,insertion,Insertion.csv,050_Ins_163_212_Door Opening(N),163,212,50,198
+Frame-Insertion,insertion,Insertion.csv,050_Ins_168_217_Calling Person(M),168,217,50,199
+Frame-Insertion,insertion,Insertion.csv,050_Ins_181_230_Passing man 01,181,230,50,200
+Frame-Insertion,insertion,Insertion.csv,050_Ins_186_235_Oil Tanker,186,235,50,201
+Frame-Insertion,insertion,Insertion.csv,050_Ins_204_254_Waterfall 03,204,254,50,202
+Frame-Insertion,insertion,Insertion.csv,050_Ins_331_381_Uni Road 01,331,381,50,203
+Frame-Insertion,insertion,Insertion.csv,050_Ins_351_400_Aqarium01,351,400,50,204
+Frame-Insertion,insertion,Insertion.csv,050_Ins_351_400_Aquarium01,351,400,50,205
+Frame-Insertion,insertion,Insertion.csv,050_Ins_601_650_CCTV Walking Persons,601,650,50,206
+Frame-Insertion,insertion,Insertion.csv,054_Ins_333_387_RedBuilding 01,333,387,54,207
+Frame-Insertion,insertion,Insertion.csv,060_Ins_016_075_Signal 04,16,75,60,208
+Frame-Insertion,insertion,Insertion.csv,060_Ins_021_080_Lake View 01,21,80,60,209
+Frame-Insertion,insertion,Insertion.csv,060_Ins_051_110_Lake Side 02,51,110,60,210
+Frame-Insertion,insertion,Insertion.csv,060_Ins_071_130_Passing man 02,71,130,60,211
+Frame-Insertion,insertion,Insertion.csv,060_Ins_121_180_Signal 05,121,180,60,212
+Frame-Insertion,insertion,Insertion.csv,060_Ins_271_330_CCTV Scootie 02,271,330,60,213
+Frame-Insertion,insertion,Insertion.csv,060_Ins_281_340_Signal 04,281,340,60,214
+Frame-Insertion,insertion,Insertion.csv,060_Ins_341_400_Signal 04,341,400,60,215
+Frame-Insertion,insertion,Insertion.csv,060_Ins_461_520_Street Night View 01,461,520,60,216
+Frame-Insertion,insertion,Insertion.csv,068_Ins_367_435_Train Track 02,367,435,68,217
+Frame-Insertion,insertion,Insertion.csv,070_Ins_068_137_Signal 04,68,137,70,218
+Frame-Insertion,insertion,Insertion.csv,070_Ins_071_140_Lake View 01,71,140,70,219
+Frame-Insertion,insertion,Insertion.csv,070_Ins_081_150_Lake Side 02,81,150,70,220
+Frame-Insertion,insertion,Insertion.csv,070_Ins_301_370_CCTV Scootie 02,301,370,70,221
+Frame-Insertion,insertion,Insertion.csv,070_Ins_501_570_Bicycle 01,501,570,70,222
+Frame-Insertion,insertion,Insertion.csv,080_Ins_091_170_Passing man 02,91,170,80,223
+Frame-Insertion,insertion,Insertion.csv,080_Ins_255_335_Laces_knot,255,335,80,224
+Frame-Insertion,insertion,Insertion.csv,080_Ins_301_380_Lake View 01,301,380,80,225
+Frame-Insertion,insertion,Insertion.csv,080_Ins_311_390_Lake Side 02,311,390,80,226
+Frame-Insertion,insertion,Insertion.csv,080_Ins_491_570_Street Night View 01,491,570,80,227
+Frame-Insertion,insertion,Insertion.csv,080_Ins_511_590_Highway 03,511,590,80,228
+Frame-Insertion,insertion,Insertion.csv,085_Ins_296_381_RedBuilding 02,296,381,85,229
+Frame-Insertion,insertion,Insertion.csv,090_Ins_161_250_Signal 05,161,250,90,230
+Frame-Insertion,insertion,Insertion.csv,090_Ins_301_390_Bus Stop 02,301,390,90,231
+Frame-Insertion,insertion,Insertion.csv,090_Ins_311_400_Bicycle 01,311,400,90,232
+Frame-Insertion,insertion,Insertion.csv,090_Ins_311_400_Pegions 01,311,400,90,233
+Frame-Insertion,insertion,Insertion.csv,090_Ins_431_520_Highway 03,431,520,90,234
+Frame-Insertion,insertion,Insertion.csv,090_Ins_621_710_CCTV RoadTurn 02,621,710,90,235
+Frame-Insertion,insertion,Insertion.csv,090_Ins_652_742_Professor Hands 01,652,742,90,236
+Frame-Insertion,insertion,Insertion.csv,100_Ins_151_250_Passing man 02,151,250,100,237
+Frame-Insertion,insertion,Insertion.csv,100_Ins_191_290_Road Repairing 04,191,290,100,238
+Frame-Insertion,insertion,Insertion.csv,100_Ins_221_320_Lake View 01,221,320,100,239
+Frame-Insertion,insertion,Insertion.csv,100_Ins_227_326_Signal 04,227,326,100,240
+Frame-Insertion,insertion,Insertion.csv,100_Ins_481_580_Street Night View 01,481,580,100,241
+Frame-Insertion,insertion,Insertion.csv,100_Ins_531_631_Park,531,631,100,242
+Frame-Insertion,insertion,Insertion.csv,100_Ins_671_770_Road Repairing 01,671,770,100,243
+Frame-Insertion,insertion,Insertion.csv,110_Ins_111_220_Road Repairing 04,111,220,110,244
+Frame-Insertion,insertion,Insertion.csv,110_Ins_121_230_Moving Vehicles 01,121,230,110,245
+Frame-Insertion,insertion,Insertion.csv,110_Ins_141_250_Lake Side 02,141,250,110,246
+Frame-Insertion,insertion,Insertion.csv,110_Ins_151_260_Lake View 01,151,260,110,247
+Frame-Insertion,insertion,Insertion.csv,110_Ins_221_330_Lake Side 02,221,330,110,248
+Frame-Insertion,insertion,Insertion.csv,110_Ins_431_540_Bus Stop 03,431,540,110,249
+Frame-Insertion,insertion,Insertion.csv,119_Ins_202_321_RedBuilding 02,202,321,119,250
+Frame-Insertion,insertion,Insertion.csv,120_Ins_071_190_Passing man 02,71,190,120,251
+Frame-Insertion,insertion,Insertion.csv,120_Ins_281_400_Lake Side 02,281,400,120,252
+Frame-Insertion,insertion,Insertion.csv,120_Ins_411_530_Moving Fish 01,411,530,120,253
+Frame-Insertion,insertion,Insertion.csv,120_Ins_471_590_Street Night View 01,471,590,120,254
+Frame-Insertion,insertion,Insertion.csv,120_Ins_561_680_CCTV RoadTurn 02,561,680,120,255
+Frame-Insertion,insertion,Insertion.csv,120_Ins_561_680_Moving Fish 01,561,680,120,256
+Frame-Insertion,insertion,Insertion.csv,120_Ins_601_720_CCTV Moving Dogs,601,720,120,257
+Frame-Insertion,insertion,Insertion.csv,130_Ins_161_290_Moving Vehicles 01,161,290,130,258
+Frame-Insertion,insertion,Insertion.csv,130_Ins_171_300_Moving Vehicles 01,171,300,130,259
+Frame-Insertion,insertion,Insertion.csv,130_Ins_361_490_Park 02,361,490,130,260
+Frame-Insertion,insertion,Insertion.csv,130_Ins_371_500_Man_Crossing,371,500,130,261
+Frame-Insertion,insertion,Insertion.csv,130_Ins_651_780_Swings 03,651,780,130,262
+Frame-Insertion,insertion,Insertion.csv,140_Ins_072_212_Water 01,72,212,140,263
+Frame-Insertion,insertion,Insertion.csv,140_Ins_081_220_Passing man 02,81,220,140,264
+Frame-Insertion,insertion,Insertion.csv,140_Ins_101_240_Passing man 01,101,240,140,265
+Frame-Insertion,insertion,Insertion.csv,140_Ins_151_290_Passing man 01,151,290,140,266
+Frame-Insertion,insertion,Insertion.csv,140_Ins_181_320_Lake Side 01,181,320,140,267
+Frame-Insertion,insertion,Insertion.csv,140_Ins_181_320_Passing man 01,181,320,140,268
+Frame-Insertion,insertion,Insertion.csv,140_Ins_201_340_Road Crossing 01,201,340,140,269
+Frame-Insertion,insertion,Insertion.csv,140_Ins_231_370_Lake Side 01,231,370,140,270
+Frame-Insertion,insertion,Insertion.csv,140_Ins_461_600_Street Night View 01,461,600,140,271
+Frame-Insertion,insertion,Insertion.csv,150_Ins_111_260_Moving Vehicles 01,111,260,150,272
+Frame-Insertion,insertion,Insertion.csv,150_Ins_256_406_UTurn 03,256,406,150,273
+Frame-Insertion,insertion,Insertion.csv,150_Ins_531_680_Road Repairing 01,531,680,150,274
+Frame-Insertion,insertion,Insertion.csv,160_Ins_031_190_Passing man 02,31,190,160,275
+Frame-Insertion,insertion,Insertion.csv,160_Ins_053_213_Train Track 02,53,213,160,276
+Frame-Insertion,insertion,Insertion.csv,160_Ins_281_440_Lake View 01,281,440,160,277
+Frame-Insertion,insertion,Insertion.csv,160_Ins_311_470_Road Crossing 01,311,470,160,278
+Frame-Insertion,insertion,Insertion.csv,160_Ins_461_620_Street Night View 01,461,620,160,279
+Frame-Insertion,insertion,Insertion.csv,180_Ins_061_240_Passing man 02,61,240,180,280
+Frame-Insertion,insertion,Insertion.csv,180_Ins_201_380_Street Night View 01,201,380,180,281
+Frame-Insertion,insertion,Insertion.csv,190_Ins_304_494_UTurn 02,304,494,190,282
+Frame-Insertion,insertion,Insertion.csv,200_Ins_211_410_Passing man 02,211,410,200,283
+Frame-Insertion,insertion,Insertion.csv,200_Ins_211_410_Signal 04,211,410,200,284
+Frame-Insertion,insertion,Insertion.csv,200_Ins_231_430_Street Night View 01,231,430,200,285
+Frame-Insertion,insertion,Insertion.csv,220_Ins_341_560_CCTV Moving Dogs,341,560,220,286
+Frame-Insertion,insertion,Insertion.csv,222_Ins_097_319_CCTV RoadTurn02,97,319,222,287
+Frame-Insertion,insertion,Insertion.csv,230_Ins_138_368_Professor Hands 01,138,368,230,288
+Frame-Insertion,insertion,Insertion.csv,230_Ins_171_400_Pegions 01,171,400,230,289
+Frame-Insertion,insertion,Insertion.csv,255_Ins_280_535_Man_Crossing,280,535,255,290
+Frame-Insertion,insertion,Insertion.csv,270_Ins_291_560_Signal 04,291,560,270,291
+Frame-Insertion,insertion,Insertion.csv,300_Ins_191_491_Water 02,191,491,300,292
+Frame-Insertion,insertion,Insertion.csv,499_Ins_144_643_Aqarium01,144,643,499,293

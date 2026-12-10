@@ -1,0 +1,79 @@
+{
+  "total_clips": 200,
+  "elapsed_minutes": 8.66,
+  "est_total_minutes": 6.9,
+  "top5_cpu_snapshot": [
+    {
+      "pid": "1802",
+      "cpu_pct": 81.2,
+      "comm": "/Applications/Antigravity IDE.app/Contents/Frameworks/Antigravity IDE Helper (Renderer).app/Contents/MacOS/Antigravity IDE Helper (Renderer)"
+    },
+    {
+      "pid": "1836",
+      "cpu_pct": 54.8,
+      "comm": "/Applications/Antigravity IDE.app/Contents/Frameworks/Antigravity IDE Helper (Plugin).app/Contents/MacOS/Antigravity IDE Helper (Plugin)"
+    },
+    {
+      "pid": "7165",
+      "cpu_pct": 53.8,
+      "comm": "/usr/local/Cellar/python@3.11/3.11.18/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python"
+    },
+    {
+      "pid": "7166",
+      "cpu_pct": 50.4,
+      "comm": "/usr/local/Cellar/python@3.11/3.11.18/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python"
+    },
+    {
+      "pid": "7163",
+      "cpu_pct": 47.7,
+      "comm": "/usr/local/Cellar/python@3.11/3.11.18/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python"
+    }
+  ],
+  "fps_mix": {
+    "30fps": 86,
+    "other": 8,
+    "25fps": 106
+  },
+  "source_mix": {
+    "CSVTED": 100,
+    "VIFFD": 100
+  },
+  "window_counts_by_fold": {
+    "fold_1": {
+      "clean": 259,
+      "buffer_ignore": 194,
+      "duplication": 251,
+      "interior_ignore": 43
+    },
+    "fold_2": {
+      "clean": 202,
+      "buffer_ignore": 214,
+      "duplication": 263,
+      "interior_ignore": 34
+    },
+    "fold_3": {
+      "clean": 222,
+      "buffer_ignore": 194,
+      "duplication": 258,
+      "interior_ignore": 57
+    },
+    "fold_4": {
+      "clean": 195,
+      "buffer_ignore": 196,
+      "duplication": 259,
+      "interior_ignore": 50
+    },
+    "fold_5": {
+      "buffer_ignore": 183,
+      "duplication": 260,
+      "interior_ignore": 37,
+      "clean": 199
+    }
+  },
+  "window_counts_total": {
+    "duplication": 1291,
+    "interior_ignore": 221,
+    "buffer_ignore": 981,
+    "clean": 1077
+  }
+}

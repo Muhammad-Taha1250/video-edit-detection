@@ -1,0 +1,86 @@
+{
+  "n_clean_windows": 5888,
+  "majority_class": "duplication",
+  "majority_prior_pct": 43.92,
+  "balanced_chance_pct": 33.33,
+  "overall_accuracy_pct": 53.91,
+  "balanced_accuracy_pct": 54.74,
+  "per_class_recall": {
+    "deletion": 47.89,
+    "duplication": 57.08,
+    "insertion": 59.24
+  },
+  "top_5_features": [
+    [
+      "orb_ratio",
+      0.1153
+    ],
+    [
+      "edge_diff",
+      0.1075
+    ],
+    [
+      "pixel_mad",
+      0.1008
+    ],
+    [
+      "hsv_hist_diff",
+      0.0863
+    ],
+    [
+      "ssim_dist",
+      0.0686
+    ]
+  ],
+  "all_feature_importances": {
+    "hsv_hist_diff": 0.0863,
+    "ssim_dist": 0.0686,
+    "pixel_mad": 0.1008,
+    "edge_diff": 0.1075,
+    "phash_dist": 0.0161,
+    "flow_mag": 0.0546,
+    "orb_ratio": 0.1153,
+    "ctx_hsv": 0.0113,
+    "ctx_ssim": 0.0409,
+    "ctx_mad": 0.0403,
+    "ctx_edge": 0.0213,
+    "ctx_phash": 0.0032,
+    "ctx_flow": 0.0491,
+    "ctx_orb": 0.0069,
+    "rob_hsv": 0.0166,
+    "rob_ssim": 0.0625,
+    "rob_mad": 0.023,
+    "rob_edge": 0.0153,
+    "rob_phash": 0.0076,
+    "rob_flow": 0.0382,
+    "rob_orb": 0.035,
+    "step_flow": 0.0056,
+    "step_mad": 0.0082,
+    "step_phash": 0.0015,
+    "self_min_dist": 0.0259,
+    "self_best_lag": 0.0294,
+    "self_lag_run": 0.0091
+  },
+  "confusion_matrix": [
+    [
+      1089,
+      698,
+      487
+    ],
+    [
+      593,
+      1476,
+      517
+    ],
+    [
+      229,
+      190,
+      609
+    ]
+  ],
+  "classes": [
+    "deletion",
+    "duplication",
+    "insertion"
+  ]
+}

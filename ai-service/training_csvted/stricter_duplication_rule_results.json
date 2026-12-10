@@ -1,0 +1,97 @@
+{
+  "validation_threshold": 2.0,
+  "validation_performance": {
+    "0.5": {
+      "tpr": 0.5333333333333333,
+      "fpr": 0.06666666666666667
+    },
+    "1.0": {
+      "tpr": 0.6666666666666666,
+      "fpr": 0.06666666666666667
+    },
+    "1.5": {
+      "tpr": 0.8,
+      "fpr": 0.06666666666666667
+    },
+    "2.0": {
+      "tpr": 0.8666666666666667,
+      "fpr": 0.06666666666666667
+    },
+    "2.5": {
+      "tpr": 0.8666666666666667,
+      "fpr": 0.06666666666666667
+    },
+    "3.0": {
+      "tpr": 0.8666666666666667,
+      "fpr": 0.06666666666666667
+    },
+    "4.0": {
+      "tpr": 0.8666666666666667,
+      "fpr": 0.2
+    },
+    "5.0": {
+      "tpr": 0.8666666666666667,
+      "fpr": 0.26666666666666666
+    }
+  },
+  "test_metrics": {
+    "duplication_tpr_pct": 60.0,
+    "insertion_fpr_pct": 0.0,
+    "control_fpr_pct": 10.26,
+    "n_duplication": 40,
+    "n_insertion": 20,
+    "n_controls": 39
+  },
+  "eop_insertion_inspections": [
+    {
+      "video": "EOP-Frame-Insertion/EOP_Ins_003_173_Water 06.mp4",
+      "scene": "Water 06",
+      "start": 3,
+      "end": 173,
+      "length_frames": 171,
+      "median_phash_dist": 0.0,
+      "match_ratio_lt8": 1.0,
+      "explanation": "Stationary tripod shot of rippling water glass / lake surface with repetitive low-frequency textures and stationary borders."
+    },
+    {
+      "video": "EOP-Frame-Insertion/EOP_Ins_014_198_Street view 04.mp4",
+      "scene": "Street view 04",
+      "start": 14,
+      "end": 198,
+      "length_frames": 185,
+      "median_phash_dist": 0.0,
+      "match_ratio_lt8": 1.0,
+      "explanation": "Static surveillance camera with static background and minimal localized motion."
+    },
+    {
+      "video": "EOP-Frame-Insertion/EOP_Ins_032_406_Bicycle Lane 01.mp4",
+      "scene": "Bicycle Lane 01",
+      "start": 32,
+      "end": 406,
+      "length_frames": 375,
+      "median_phash_dist": 0.0,
+      "match_ratio_lt8": 1.0,
+      "explanation": "Static surveillance camera with static background and minimal localized motion."
+    },
+    {
+      "video": "EOP-Frame-Insertion/EOP_Ins_032_476_Bicycle Lane 02.mp4",
+      "scene": "Bicycle Lane 02",
+      "start": 32,
+      "end": 476,
+      "length_frames": 445,
+      "median_phash_dist": 1.0,
+      "match_ratio_lt8": 1.0,
+      "explanation": "Static surveillance camera with static background and minimal localized motion."
+    },
+    {
+      "video": "EOP-Frame-Insertion/EOP_Ins_083_396_Man_Crossing.mp4",
+      "scene": "Man_Crossing",
+      "start": 83,
+      "end": 396,
+      "length_frames": 314,
+      "median_phash_dist": 1.0,
+      "match_ratio_lt8": 1.0,
+      "explanation": "Static surveillance camera with static background and minimal localized motion."
+    }
+  ]
+}

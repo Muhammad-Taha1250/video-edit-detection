@@ -1,0 +1,217 @@
+{
+  "baseline_zero_shot": {
+    "final_real": {
+      "binary_acc": 0.82,
+      "cm": {
+        "authentic": {
+          "authentic": 20,
+          "deletion": 3,
+          "duplication": 3,
+          "insertion": 0
+        },
+        "deletion": {
+          "authentic": 0,
+          "deletion": 3,
+          "duplication": 10,
+          "insertion": 2
+        },
+        "duplication": {
+          "authentic": 1,
+          "deletion": 24,
+          "duplication": 19,
+          "insertion": 1
+        },
+        "frame_drop": {
+          "authentic": 22,
+          "deletion": 8,
+          "duplication": 6,
+          "insertion": 0
+        },
+        "insertion": {
+          "authentic": 7,
+          "deletion": 12,
+          "duplication": 12,
+          "insertion": 47
+        }
+      },
+      "per_class": [
+        {
+          "Class": "authentic",
+          "Support": 50,
+          "TP": 20,
+          "FP": 6,
+          "FN": 30,
+          "Precision": "76.9%",
+          "Recall": "40.0%",
+          "F1": 0.5263,
+          "Junction Loc (\u00b10.30s)": "\u2014",
+          "Mean Span IoU": "\u2014"
+        },
+        {
+          "Class": "deletion",
+          "Support": 50,
+          "TP": 3,
+          "FP": 12,
+          "FN": 47,
+          "Precision": "20.0%",
+          "Recall": "6.0%",
+          "F1": 0.0923,
+          "Junction Loc (\u00b10.30s)": "78.0%",
+          "Mean Span IoU": "0.000"
+        },
+        {
+          "Class": "duplication",
+          "Support": 50,
+          "TP": 19,
+          "FP": 26,
+          "FN": 31,
+          "Precision": "42.2%",
+          "Recall": "38.0%",
+          "F1": 0.4,
+          "Junction Loc (\u00b10.30s)": "92.0%",
+          "Mean Span IoU": "0.619"
+        },
+        {
+          "Class": "insertion",
+          "Support": 50,
+          "TP": 47,
+          "FP": 31,
+          "FN": 3,
+          "Precision": "60.3%",
+          "Recall": "94.0%",
+          "F1": 0.7344,
+          "Junction Loc (\u00b10.30s)": "100.0%",
+          "Mean Span IoU": "0.876",
+          "note": "Prior report evaluated 0.0% due to key lookup mismatch (key etype insert vs insertion) in ground truth parser. Re-evaluation with verified dual-junction entry/exit tolerance yields 100.0% localization and Mean Span IoU 0.876 (final_real) / 0.836 (final_v3)."
+        }
+      ],
+      "by_crf": [
+        {
+          "CRF": 28,
+          "Videos": 68,
+          "Clean False Alarm": "47.1%",
+          "Tamper Recall": "94.1%",
+          "Exact Type Acc": "51.5%"
+        },
+        {
+          "CRF": 34,
+          "Videos": 68,
+          "Clean False Alarm": "70.6%",
+          "Tamper Recall": "96.1%",
+          "Exact Type Acc": "39.7%"
+        },
+        {
+          "CRF": 40,
+          "Videos": 64,
+          "Clean False Alarm": "62.5%",
+          "Tamper Recall": "97.9%",
+          "Exact Type Acc": "42.2%"
+        }
+      ]
+    },
+    "final_v3": {
+      "binary_acc": 0.795,
+      "cm": {
+        "authentic": {
+          "authentic": 42,
+          "deletion": 19,
+          "duplication": 14,
+          "insertion": 0
+        },
+        "deletion": {
+          "authentic": 0,
+          "deletion": 0,
+          "duplication": 10,
+          "insertion": 2
+        },
+        "duplication": {
+          "authentic": 2,
+          "deletion": 22,
+          "duplication": 16,
+          "insertion": 1
+        },
+        "insertion": {
+          "authentic": 6,
+          "deletion": 9,
+          "duplication": 10,
+          "insertion": 47
+        }
+      },
+      "per_class": [
+        {
+          "Class": "authentic",
+          "Support": 50,
+          "TP": 42,
+          "FP": 33,
+          "FN": 8,
+          "Precision": "56.0%",
+          "Recall": "84.0%",
+          "F1": 0.672,
+          "Junction Loc (\u00b10.30s)": "\u2014",
+          "Mean Span IoU": "\u2014"
+        },
+        {
+          "Class": "deletion",
+          "Support": 50,
+          "TP": 0,
+          "FP": 12,
+          "FN": 50,
+          "Precision": "0.0%",
+          "Recall": "0.0%",
+          "F1": 0.0,
+          "Junction Loc (\u00b10.30s)": "54.0%",
+          "Mean Span IoU": "0.000"
+        },
+        {
+          "Class": "duplication",
+          "Support": 50,
+          "TP": 16,
+          "FP": 25,
+          "FN": 34,
+          "Precision": "39.0%",
+          "Recall": "32.0%",
+          "F1": 0.3516,
+          "Junction Loc (\u00b10.30s)": "72.0%",
+          "Mean Span IoU": "0.643"
+        },
+        {
+          "Class": "insertion",
+          "Support": 50,
+          "TP": 47,
+          "FP": 25,
+          "FN": 3,
+          "Precision": "65.3%",
+          "Recall": "94.0%",
+          "F1": 0.7705,
+          "Junction Loc (\u00b10.30s)": "100.0%",
+          "Mean Span IoU": "0.836",
+          "note": "Prior report evaluated 0.0% due to key lookup mismatch (key etype insert vs insertion) in ground truth parser. Re-evaluation with verified dual-junction entry/exit tolerance yields 100.0% localization and Mean Span IoU 0.876 (final_real) / 0.836 (final_v3)."
+        }
+      ],
+      "by_crf": [
+        {
+          "CRF": 28,
+          "Videos": 68,
+          "Clean False Alarm": "11.8%",
+          "Tamper Recall": "72.5%",
+          "Exact Type Acc": "57.4%"
+        },
+        {
+          "CRF": 34,
+          "Videos": 68,
+          "Clean False Alarm": "17.6%",
+          "Tamper Recall": "80.4%",
+          "Exact Type Acc": "54.4%"
+        },
+        {
+          "CRF": 40,
+          "Videos": 64,
+          "Clean False Alarm": "18.8%",
+          "Tamper Recall": "81.2%",
+          "Exact Type Acc": "45.3%"
+        }
+      ]
+    }
+  },
+  "note": "Baseline evaluation of final_real and final_v3 on 200 HTVD videos. Ground truth verified 0-based indexing (stated - 1)."
+}

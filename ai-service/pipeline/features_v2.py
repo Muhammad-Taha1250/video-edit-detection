@@ -422,6 +422,325 @@ def extract_features_v2(
     return out
 
 
+def _compute_single_frame_state(frame_320: np.ndarray, orb) -> tuple:
+    """Computes lightweight per-frame representations for streaming pair extraction."""
+    gray = cv2.cvtColor(frame_320, cv2.COLOR_BGR2GRAY)
+    frame_f32 = frame_320.astype(np.float32)
+    hsv_hist = _calc_hsv_hist_single(frame_320)
+    edges = cv2.Canny(gray, 50, 150).astype(np.float32)
+    phash = _dct_phash_uint64_from_gray(gray)
+    kps, des = orb.detectAndCompute(gray, None)
+    return (gray, frame_f32, hsv_hist, edges, phash, kps, des)
+
+
+def _compute_pair_from_states(prev_st: tuple, curr_st: tuple, bf, win: int) -> list[float]:
+    """Computes the 7 Day-2 raw features between two consecutive frame states."""
+    ga, fa, ha, ea, pa, kpa, da = prev_st
+    gb, fb, hb, eb, pb, kpb, db = curr_st
+
+    hsv_diff = float(np.sum(np.abs(ha - hb)))
+    ssim_val = _ssim(ga, gb, win_size=win, data_range=255)
+    ssim_dist = float(1.0 - ssim_val)
+    pixel_mad = float(np.mean(np.abs(fa - fb)))
+    edge_diff = float(np.mean(np.abs(ea - eb)))
+    phash_dist = float(int(pa ^ pb).bit_count())
+
+    flow = cv2.calcOpticalFlowFarneback(
+        ga, gb, None, pyr_scale=0.5, levels=3, winsize=15,
+        iterations=3, poly_n=5, poly_sigma=1.1, flags=0
+    )
+    mag = np.sqrt(flow[..., 0] ** 2 + flow[..., 1] ** 2)
+    flow_mag = float(mag.mean())
+
+    if da is None or db is None or len(da) < 2 or len(db) < 2:
+        orb_ratio = 0.0
+    else:
+        matches = bf.match(da, db)
+        total = max(len(kpa), len(kpb))
+        orb_ratio = float(len(matches) / total) if total > 0 else 0.0
+
+    return [hsv_diff, ssim_dist, pixel_mad, edge_diff, phash_dist, flow_mag, orb_ratio]
+
+
+def stream_extract_features_v2(
+    video_path: str | Path,
+    target_fps: float = 30.0,
+    downscale_w: int = 640,
+    downscale_h: int = 360,
+    progress_cb=None,
+) -> tuple[np.ndarray, float, int, float, int]:
+    """
+    Streams video frames downscaled to 640x360 (max) at 30 fps via ffmpeg rawvideo pipe,
+    extracting the 27 temporal features one frame at a time without buffering raw frames in RAM.
+    Returns: (feats_mat, orig_fps, orig_total, orig_duration, n_analyzed_frames)
+    """
+    import subprocess
+
+    video_path = Path(video_path)
+    cap = cv2.VideoCapture(str(video_path))
+    if not cap.isOpened():
+        raise ValueError(f"OpenCV could not open video: {video_path}")
+    orig_fps = float(cap.get(cv2.CAP_PROP_FPS) or 30.0)
+    orig_total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+    cap.release()
+    orig_duration = float(orig_total / orig_fps) if orig_fps > 0 else 0.0
+
+    stride = max(1, int(round(orig_fps / target_fps)))
+    if stride == 1:
+        vf = f"scale={downscale_w}:{downscale_h}:force_original_aspect_ratio=decrease,fps={target_fps}"
+    else:
+        vf = f"scale={downscale_w}:{downscale_h}:force_original_aspect_ratio=decrease"
+
+    candidate_hw_args = (
+        [["-hwaccel", "videotoolbox"], []]
+        if os.environ.get("USE_HWACCEL") == "1"
+        else [[]]
+    )
+
+    cv2.setNumThreads(1)
+    orb = cv2.ORB_create(nfeatures=200)
+    bf = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True)
+
+    raw_rows: list[list[float]] = []
+    frame_hashes: list[int] = []
+    n_analyzed = 0
+    streamed_ok = False
+
+    for hw_args in candidate_hw_args:
+        try:
+            probe_cmd = (
+                ["ffmpeg", "-v", "error"]
+                + hw_args
+                + ["-i", str(video_path), "-vf", vf, "-vframes", "1", "-f", "image2", "-vcodec", "png", "-"]
+            )
+            png_bytes = subprocess.check_output(probe_cmd, stderr=subprocess.PIPE)
+            first_frame = cv2.imdecode(np.frombuffer(png_bytes, np.uint8), cv2.IMREAD_COLOR)
+            if first_frame is None:
+                continue
+            cur_h, cur_w = first_frame.shape[:2]
+            frame_size = cur_h * cur_w * 3
+
+            read_cmd = (
+                ["ffmpeg", "-v", "error"]
+                + hw_args
+                + ["-i", str(video_path), "-vf", vf, "-f", "rawvideo", "-pix_fmt", "bgr24", "-"]
+            )
+            pipe = subprocess.Popen(read_cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, bufsize=max(frame_size * 4, 1024 * 1024))
+
+            prev_state = None
+            win = 7
+            frame_idx = 0
+            raw_rows = []
+            frame_hashes = []
+            n_analyzed = 0
+
+            while True:
+                buf = pipe.stdout.read(frame_size)
+                if len(buf) < frame_size:
+                    break
+                if stride > 1 and (frame_idx % stride != 0):
+                    frame_idx += 1
+                    continue
+                frame_idx += 1
+
+                frame_360 = np.frombuffer(buf, dtype=np.uint8).reshape((cur_h, cur_w, 3))
+                frame_320 = _resize_frame(frame_360)
+                curr_state = _compute_single_frame_state(frame_320, orb)
+
+                if prev_state is None:
+                    min_dim = min(curr_state[0].shape)
+                    win = max(3, min(7, min_dim if min_dim % 2 == 1 else min_dim - 1))
+                else:
+                    raw_rows.append(_compute_pair_from_states(prev_state, curr_state, bf, win))
+
+                frame_hashes.append(curr_state[4])
+                prev_state = curr_state
+                n_analyzed += 1
+
+                if progress_cb is not None and n_analyzed % 60 == 0:
+                    est_total = max(n_analyzed, int(round(orig_duration * target_fps)))
+                    pct = min(58, 10 + int(48 * n_analyzed / max(1, est_total)))
+                    progress_cb(pct, f"Streaming feature extraction ({n_analyzed} frames)...")
+
+            pipe.stdout.close()
+            try:
+                pipe.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                pipe.kill()
+                pipe.wait()
+
+            if n_analyzed >= 2:
+                streamed_ok = True
+                break
+        except Exception:
+            continue
+
+    if not streamed_ok:
+        # OpenCV streaming fallback (also 1 frame in RAM at a time)
+        cap = cv2.VideoCapture(str(video_path))
+        if not cap.isOpened():
+            raise ValueError(f"Could not open video: {video_path}")
+        prev_state = None
+        win = 7
+        frame_idx = 0
+        raw_rows = []
+        frame_hashes = []
+        n_analyzed = 0
+        while True:
+            ok, raw = cap.read()
+            if not ok:
+                break
+            if stride > 1 and (frame_idx % stride != 0):
+                frame_idx += 1
+                continue
+            frame_idx += 1
+            h, w = raw.shape[:2]
+            scale = min(downscale_w / max(1, w), downscale_h / max(1, h), 1.0)
+            if scale < 1.0:
+                raw = cv2.resize(
+                    raw,
+                    (max(2, int(round(w * scale / 2) * 2)), max(2, int(round(h * scale / 2) * 2))),
+                    interpolation=cv2.INTER_AREA,
+                )
+            frame_320 = _resize_frame(raw)
+            curr_state = _compute_single_frame_state(frame_320, orb)
+            if prev_state is None:
+                min_dim = min(curr_state[0].shape)
+                win = max(3, min(7, min_dim if min_dim % 2 == 1 else min_dim - 1))
+            else:
+                raw_rows.append(_compute_pair_from_states(prev_state, curr_state, bf, win))
+            frame_hashes.append(curr_state[4])
+            prev_state = curr_state
+            n_analyzed += 1
+        cap.release()
+
+    if len(raw_rows) == 0:
+        return np.zeros((0, N_FEAT_V2), dtype=np.float32), orig_fps, orig_total, orig_duration, n_analyzed
+
+    raw_feats = np.array(raw_rows, dtype=np.float32)
+    ctx_feats = np.zeros_like(raw_feats)
+    for col in range(7):
+        ctx_feats[:, col] = _rolling_median_context(raw_feats[:, col])
+
+    rob_feats = np.zeros_like(raw_feats)
+    for col in range(7):
+        rob_feats[:, col] = _robust_norm(raw_feats[:, col])
+
+    step_flow = _long_step_feature(raw_feats[:, 5], w=15)
+    step_mad = _long_step_feature(raw_feats[:, 2], w=15)
+    step_phash = _long_step_feature(raw_feats[:, 4], w=15)
+    step_feats = np.column_stack([step_flow, step_mad, step_phash]).astype(np.float32)
+
+    min_dists, best_lags, lag_runs = _self_similarity(frame_hashes)
+    self_feats = np.column_stack([min_dists, best_lags, lag_runs]).astype(np.float32)
+
+    feats_mat = np.concatenate([raw_feats, ctx_feats, rob_feats, step_feats, self_feats], axis=1).astype(np.float32)
+    return feats_mat, orig_fps, orig_total, orig_duration, n_analyzed
+
+
+def extract_specific_frames_640x360(
+    video_path: str | Path,
+    frame_indices: list[int],
+    out_dir: Path,
+    job_id: str,
+    target_fps: float = 30.0,
+    downscale_w: int = 640,
+    downscale_h: int = 360,
+) -> list[str]:
+    """
+    Streams only long enough to save the requested frame indices (downscaled to <=640x360)
+    as JPEG thumbnails, keeping memory minimal.
+    """
+    import subprocess
+
+    target_set = sorted({int(i) for i in frame_indices if i >= 0})
+    if not target_set:
+        return []
+    max_target = max(target_set)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    saved_urls: list[str] = []
+
+    cap = cv2.VideoCapture(str(video_path))
+    orig_fps = float(cap.get(cv2.CAP_PROP_FPS) or 30.0) if cap.isOpened() else 30.0
+    if cap.isOpened():
+        cap.release()
+    stride = max(1, int(round(orig_fps / target_fps)))
+    vf = (
+        f"scale={downscale_w}:{downscale_h}:force_original_aspect_ratio=decrease,fps={target_fps}"
+        if stride == 1
+        else f"scale={downscale_w}:{downscale_h}:force_original_aspect_ratio=decrease"
+    )
+
+    try:
+        probe_cmd = [
+            "ffmpeg", "-v", "error", "-i", str(video_path),
+            "-vf", vf, "-vframes", "1", "-f", "image2", "-vcodec", "png", "-"
+        ]
+        png_bytes = subprocess.check_output(probe_cmd, stderr=subprocess.PIPE)
+        first_frame = cv2.imdecode(np.frombuffer(png_bytes, np.uint8), cv2.IMREAD_COLOR)
+        if first_frame is None:
+            raise RuntimeError("Empty probe")
+        cur_h, cur_w = first_frame.shape[:2]
+        frame_size = cur_h * cur_w * 3
+
+        read_cmd = [
+            "ffmpeg", "-v", "error", "-i", str(video_path),
+            "-vf", vf, "-f", "rawvideo", "-pix_fmt", "bgr24", "-"
+        ]
+        pipe = subprocess.Popen(read_cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        raw_idx = 0
+        kept_idx = 0
+        target_lookup = set(target_set)
+        while kept_idx <= max_target:
+            buf = pipe.stdout.read(frame_size)
+            if len(buf) < frame_size:
+                break
+            if stride > 1 and (raw_idx % stride != 0):
+                raw_idx += 1
+                continue
+            raw_idx += 1
+            if kept_idx in target_lookup:
+                frame = np.frombuffer(buf, dtype=np.uint8).reshape((cur_h, cur_w, 3))
+                fname = f"frame_{kept_idx:04d}.jpg"
+                cv2.imwrite(str(out_dir / fname), frame)
+                saved_urls.append(f"/frames/{job_id}/{fname}")
+            kept_idx += 1
+        pipe.stdout.close()
+        pipe.kill()
+        pipe.wait()
+        return saved_urls
+    except Exception:
+        cap = cv2.VideoCapture(str(video_path))
+        if not cap.isOpened():
+            return []
+        raw_idx = 0
+        kept_idx = 0
+        target_lookup = set(target_set)
+        while kept_idx <= max_target:
+            ok, frame = cap.read()
+            if not ok:
+                break
+            if stride > 1 and (raw_idx % stride != 0):
+                raw_idx += 1
+                continue
+            raw_idx += 1
+            if kept_idx in target_lookup:
+                h, w = frame.shape[:2]
+                scale = min(downscale_w / max(1, w), downscale_h / max(1, h), 1.0)
+                if scale < 1.0:
+                    frame = cv2.resize(
+                        frame,
+                        (max(2, int(round(w * scale / 2) * 2)), max(2, int(round(h * scale / 2) * 2))),
+                        interpolation=cv2.INTER_AREA,
+                    )
+                fname = f"frame_{kept_idx:04d}.jpg"
+                cv2.imwrite(str(out_dir / fname), frame)
+                saved_urls.append(f"/frames/{job_id}/{fname}")
+            kept_idx += 1
+        cap.release()
+        return saved_urls
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         print("Usage: python -m pipeline.features_v2 <video_path>")

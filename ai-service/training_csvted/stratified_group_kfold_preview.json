@@ -1,0 +1,127 @@
+[
+  {
+    "fold": 1,
+    "total_scenes": 18,
+    "total_videos": 100,
+    "classes": {
+      "deletion": {
+        "scenes": 15,
+        "videos": 46,
+        "edit_windows": 175,
+        "clean_windows": 1259
+      },
+      "duplication": {
+        "scenes": 14,
+        "videos": 49,
+        "edit_windows": 787,
+        "clean_windows": 1678
+      },
+      "insertion": {
+        "scenes": 5,
+        "videos": 5,
+        "edit_windows": 210,
+        "clean_windows": 262
+      }
+    }
+  },
+  {
+    "fold": 2,
+    "total_scenes": 15,
+    "total_videos": 84,
+    "classes": {
+      "deletion": {
+        "scenes": 12,
+        "videos": 46,
+        "edit_windows": 172,
+        "clean_windows": 1228
+      },
+      "duplication": {
+        "scenes": 8,
+        "videos": 33,
+        "edit_windows": 518,
+        "clean_windows": 997
+      },
+      "insertion": {
+        "scenes": 5,
+        "videos": 5,
+        "edit_windows": 206,
+        "clean_windows": 308
+      }
+    }
+  },
+  {
+    "fold": 3,
+    "total_scenes": 17,
+    "total_videos": 113,
+    "classes": {
+      "deletion": {
+        "scenes": 13,
+        "videos": 47,
+        "edit_windows": 169,
+        "clean_windows": 987
+      },
+      "duplication": {
+        "scenes": 11,
+        "videos": 62,
+        "edit_windows": 565,
+        "clean_windows": 1125
+      },
+      "insertion": {
+        "scenes": 4,
+        "videos": 4,
+        "edit_windows": 139,
+        "clean_windows": 262
+      }
+    }
+  },
+  {
+    "fold": 4,
+    "total_scenes": 20,
+    "total_videos": 162,
+    "classes": {
+      "deletion": {
+        "scenes": 19,
+        "videos": 68,
+        "edit_windows": 252,
+        "clean_windows": 1386
+      },
+      "duplication": {
+        "scenes": 16,
+        "videos": 90,
+        "edit_windows": 970,
+        "clean_windows": 1712
+      },
+      "insertion": {
+        "scenes": 4,
+        "videos": 4,
+        "edit_windows": 110,
+        "clean_windows": 150
+      }
+    }
+  },
+  {
+    "fold": 5,
+    "total_scenes": 20,
+    "total_videos": 152,
+    "classes": {
+      "deletion": {
+        "scenes": 19,
+        "videos": 73,
+        "edit_windows": 270,
+        "clean_windows": 1517
+      },
+      "duplication": {
+        "scenes": 14,
+        "videos": 77,
+        "edit_windows": 815,
+        "clean_windows": 1897
+      },
+      "insertion": {
+        "scenes": 2,
+        "videos": 2,
+        "edit_windows": 45,
+        "clean_windows": 46
+      }
+    }
+  }
+]

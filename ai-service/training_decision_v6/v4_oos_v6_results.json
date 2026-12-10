@@ -1,0 +1,241 @@
+{
+  "n_total": 15,
+  "overall_edit_type": {
+    "duplication": 5,
+    "insertion": 5,
+    "deletion": 2,
+    "authentic": 3
+  },
+  "overall_raw_edit_type": {
+    "duplication": 5,
+    "insertion": 5,
+    "deletion": 2,
+    "authentic": 3
+  },
+  "by_group_edit_type": {
+    "dimmed": {
+      "insertion": 3
+    },
+    "center_reverse": {
+      "duplication": 4,
+      "insertion": 2,
+      "deletion": 1
+    },
+    "reversion_whole": {
+      "authentic": 3,
+      "duplication": 1,
+      "deletion": 1
+    }
+  },
+  "by_group_raw_edit_type": {
+    "dimmed": {
+      "insertion": 3
+    },
+    "center_reverse": {
+      "duplication": 4,
+      "insertion": 2,
+      "deletion": 1
+    },
+    "reversion_whole": {
+      "authentic": 3,
+      "duplication": 1,
+      "deletion": 1
+    }
+  },
+  "per_clip": [
+    {
+      "file": "center_reverse_clip_03.mov",
+      "group": "center_reverse",
+      "verdict": "tampered",
+      "edit_type": "duplication",
+      "raw_edit_type": "duplication",
+      "confidence": 0.4864,
+      "reliability": "low",
+      "start_frame": 239,
+      "end_frame": 357,
+      "rule": null
+    },
+    {
+      "file": "center_reverse_clip_09.mov",
+      "group": "center_reverse",
+      "verdict": "tampered",
+      "edit_type": "insertion",
+      "raw_edit_type": "insertion",
+      "confidence": 0.5533,
+      "reliability": "high",
+      "start_frame": 105,
+      "end_frame": 130,
+      "rule": null
+    },
+    {
+      "file": "center_reverse_clip_10.mov",
+      "group": "center_reverse",
+      "verdict": "tampered",
+      "edit_type": "insertion",
+      "raw_edit_type": "insertion",
+      "confidence": 0.5333,
+      "reliability": "high",
+      "start_frame": 119,
+      "end_frame": 144,
+      "rule": null
+    },
+    {
+      "file": "center_reverse_clip_12.mov",
+      "group": "center_reverse",
+      "verdict": "tampered",
+      "edit_type": "duplication",
+      "raw_edit_type": "duplication",
+      "confidence": 0.3145,
+      "reliability": "low",
+      "start_frame": 239,
+      "end_frame": 357,
+      "rule": null
+    },
+    {
+      "file": "center_reverse_clip_15.mov",
+      "group": "center_reverse",
+      "verdict": "tampered",
+      "edit_type": "duplication",
+      "raw_edit_type": "duplication",
+      "confidence": 0.3679,
+      "reliability": "low",
+      "start_frame": 239,
+      "end_frame": 359,
+      "rule": null
+    },
+    {
+      "file": "center_reverse_clip_17.mov",
+      "group": "center_reverse",
+      "verdict": "tampered",
+      "edit_type": "deletion",
+      "raw_edit_type": "deletion",
+      "confidence": 0.4449,
+      "reliability": "low",
+      "start_frame": 141,
+      "end_frame": 141,
+      "rule": null
+    },
+    {
+      "file": "center_reverse_clip_18.mov",
+      "group": "center_reverse",
+      "verdict": "tampered",
+      "edit_type": "duplication",
+      "raw_edit_type": "duplication",
+      "confidence": 0.4267,
+      "reliability": "low",
+      "start_frame": 239,
+      "end_frame": 359,
+      "rule": null
+    },
+    {
+      "file": "dimmed_clip_01.mov",
+      "group": "dimmed",
+      "verdict": "tampered",
+      "edit_type": "insertion",
+      "raw_edit_type": "insertion",
+      "confidence": 0.3466,
+      "reliability": "low",
+      "start_frame": 257,
+      "end_frame": 282,
+      "rule": null
+    },
+    {
+      "file": "dimmed_clip_02.mov",
+      "group": "dimmed",
+      "verdict": "tampered",
+      "edit_type": "insertion",
+      "raw_edit_type": "insertion",
+      "confidence": 0.5533,
+      "reliability": "high",
+      "start_frame": 181,
+      "end_frame": 206,
+      "rule": null
+    },
+    {
+      "file": "dimmed_clip_03.mov",
+      "group": "dimmed",
+      "verdict": "tampered",
+      "edit_type": "insertion",
+      "raw_edit_type": "insertion",
+      "confidence": 0.4233,
+      "reliability": "low",
+      "start_frame": 124,
+      "end_frame": 195,
+      "rule": null
+    },
+    {
+      "file": "reversion_clip_12.mov",
+      "group": "reversion_whole",
+      "verdict": "authentic",
+      "edit_type": "authentic",
+      "raw_edit_type": "authentic",
+      "confidence": null,
+      "reliability": "n/a",
+      "start_frame": -1,
+      "end_frame": -1,
+      "rule": null
+    },
+    {
+      "file": "reversion_clip_13.mov",
+      "group": "reversion_whole",
+      "verdict": "tampered",
+      "edit_type": "duplication",
+      "raw_edit_type": "duplication",
+      "confidence": 0.2533,
+      "reliability": "low",
+      "start_frame": 479,
+      "end_frame": 539,
+      "rule": null
+    },
+    {
+      "file": "reversion_clip_15.mov",
+      "group": "reversion_whole",
+      "verdict": "authentic",
+      "edit_type": "authentic",
+      "raw_edit_type": "authentic",
+      "confidence": null,
+      "reliability": "n/a",
+      "start_frame": -1,
+      "end_frame": -1,
+      "rule": null
+    },
+    {
+      "file": "reversion_clip_17.mov",
+      "group": "reversion_whole",
+      "verdict": "tampered",
+      "edit_type": "deletion",
+      "raw_edit_type": "deletion",
+      "confidence": 0.3228,
+      "reliability": "low",
+      "start_frame": 161,
+      "end_frame": 161,
+      "rule": null
+    },
+    {
+      "file": "reversion_clip_18.mov",
+      "group": "reversion_whole",
+      "verdict": "authentic",
+      "edit_type": "authentic",
+      "raw_edit_type": "authentic",
+      "confidence": null,
+      "reliability": "n/a",
+      "start_frame": -1,
+      "end_frame": -1,
+      "rule": null
+    }
+  ],
+  "demo_uncertain_check": [
+    {
+      "file": "08_possible_edit_low_conf_clean.mp4",
+      "group": "demo_check",
+      "verdict": "tampered",
+      "edit_type": "possible_edit",
+      "raw_edit_type": "frame_drop",
+      "confidence": 0.407,
+      "reliability": "low",
+      "start_frame": 63,
+      "end_frame": 63,
+      "rule": null
+    }
+  ]
+}

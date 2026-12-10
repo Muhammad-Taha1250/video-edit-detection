@@ -1,0 +1,136 @@
+{
+  "junction_detail": {
+    "deletion_eop": {
+      "videos": 20,
+      "total_edit_windows": 73,
+      "single_or_lone_junction": 73,
+      "entry_only": 0,
+      "exit_only": 0,
+      "both_entry_exit": 0,
+      "interior_windows": 0
+    },
+    "duplication_eop": {
+      "videos": 20,
+      "total_edit_windows": 696,
+      "single_or_lone_junction": 0,
+      "entry_only": 75,
+      "exit_only": 75,
+      "both_entry_exit": 0,
+      "interior_windows": 546
+    },
+    "insertion_eop": {
+      "videos": 20,
+      "total_edit_windows": 710,
+      "single_or_lone_junction": 0,
+      "entry_only": 70,
+      "exit_only": 70,
+      "both_entry_exit": 0,
+      "interior_windows": 570
+    },
+    "deletion_short": {
+      "videos": 260,
+      "total_edit_windows": 965,
+      "single_or_lone_junction": 965,
+      "entry_only": 0,
+      "exit_only": 0,
+      "both_entry_exit": 0,
+      "interior_windows": 0
+    },
+    "duplication_short": {
+      "videos": 291,
+      "total_edit_windows": 2959,
+      "single_or_lone_junction": 0,
+      "entry_only": 950,
+      "exit_only": 863,
+      "both_entry_exit": 158,
+      "interior_windows": 988
+    }
+  },
+  "unified_stats_by_fold": {
+    "2": {
+      "deletion": 172,
+      "buffer_ignore": 598,
+      "original": 2503,
+      "duplication": 234,
+      "ignore": 451,
+      "insertion": 39
+    },
+    "1": {
+      "buffer_ignore": 677,
+      "deletion": 175,
+      "original": 3167,
+      "duplication": 352,
+      "ignore": 605,
+      "insertion": 40
+    },
+    "5": {
+      "buffer_ignore": 969,
+      "deletion": 270,
+      "original": 3427,
+      "duplication": 513,
+      "ignore": 334,
+      "insertion": 13
+    },
+    "4": {
+      "original": 3196,
+      "buffer_ignore": 1090,
+      "deletion": 252,
+      "duplication": 621,
+      "ignore": 434,
+      "insertion": 25
+    },
+    "3": {
+      "original": 2350,
+      "buffer_ignore": 679,
+      "deletion": 169,
+      "duplication": 401,
+      "ignore": 280,
+      "insertion": 23
+    }
+  },
+  "plain_stats_by_fold": {
+    "2": {
+      "deletion": 172,
+      "buffer_ignore": 598,
+      "original": 2503,
+      "duplication": 518,
+      "insertion": 206
+    },
+    "1": {
+      "buffer_ignore": 677,
+      "deletion": 175,
+      "original": 3167,
+      "duplication": 787,
+      "insertion": 210
+    },
+    "5": {
+      "buffer_ignore": 969,
+      "deletion": 270,
+      "original": 3427,
+      "duplication": 815,
+      "insertion": 45
+    },
+    "4": {
+      "original": 3196,
+      "buffer_ignore": 1090,
+      "deletion": 252,
+      "duplication": 970,
+      "insertion": 110
+    },
+    "3": {
+      "original": 2350,
+      "buffer_ignore": 679,
+      "deletion": 169,
+      "duplication": 565,
+      "insertion": 139
+    }
+  },
+  "unified_total": {
+    "buffer_ignore": 4013,
+    "deletion": 1038,
+    "original": 14643,
+    "duplication": 2121,
+    "ignore": 2104,
+    "insertion": 140
+  }
+}

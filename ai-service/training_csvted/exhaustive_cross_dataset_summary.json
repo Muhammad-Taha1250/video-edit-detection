@@ -1,0 +1,949 @@
+{
+  "csvted_videos_count": 611,
+  "external_videos_count": 1927,
+  "min_distance_distribution": {
+    "min": 5,
+    "max": 23,
+    "median": 14.0,
+    "mean": 14.16
+  },
+  "pairs_below_10_bits": [
+    {
+      "csvted_video": "EOP-Frame-Deletion/EOP_Del_047_111_Traffic.MOV",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "ball1.MOV",
+      "hamming_dist_frame0": 5,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "EOP-Frame-Deletion/EOP_Del_112_379_RedBuilding 01.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "alimi walk1.mp4",
+      "hamming_dist_frame0": 6,
+      "hamming_dist_frame30": 6,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "EOP-Frame-Deletion/EOP_Del_142_268_Professor Hands 02.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "ball on grass1.avi",
+      "hamming_dist_frame0": 6,
+      "hamming_dist_frame30": 39,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "EOP-Frame-Deletion/EOP_Del_311_376_Road Crossing 03.mp4",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A43_16_IPB_28.mp4",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 7,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "EOP-Frame-Duplication/EOP_Dup_010_319_RedBuilding 01.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "alimi walk1.mp4",
+      "hamming_dist_frame0": 6,
+      "hamming_dist_frame30": 6,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "EOP-Frame-Duplication/EOP_Dup_045_109_Traffic.MOV",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "ball1.MOV",
+      "hamming_dist_frame0": 5,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "EOP-Frame-Duplication/EOP_Dup_139_267_Professor Hands 02.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "ball on grass1.avi",
+      "hamming_dist_frame0": 6,
+      "hamming_dist_frame30": 39,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "EOP-Frame-Duplication/EOP_Dup_162_365_RedBuilding 02.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "car1.AVI",
+      "hamming_dist_frame0": 7,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "EOP-Frame-Duplication/EOP_Dup_302_424_RedBuilding 03.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "car1.AVI",
+      "hamming_dist_frame0": 7,
+      "hamming_dist_frame30": 8,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "EOP-Frame-Insertion/EOP_Ins_284_519_Bus Stop 03.mp4",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A76_16_IPB_28.mp4",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 12,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "EOP-Frame-Insertion/EOP_Ins_396_689_RedBuilding 02.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "car1.AVI",
+      "hamming_dist_frame0": 7,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "EOP-Frame-Insertion/EOP_Ins_418_521_RedBuilding 01.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "alimi walk1.mp4",
+      "hamming_dist_frame0": 6,
+      "hamming_dist_frame30": 6,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "EOP-Frame-Insertion/EOP_Ins_547_872_Uni Road01.mp4",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "STFDup5_16_IPB_28.mp4",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 8,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/008_Del_037_044_Canal View.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "haiyong1 (1).mp4",
+      "hamming_dist_frame0": 9,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/008_Del_072_079_Moving Vehicle (E).mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "bic 2.avi",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/008_Del_078_085_Flying Birds.mp4",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A52_16_IPB_28.mp4",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/009_Del_046_054_Traffic.mov",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "ball1.MOV",
+      "hamming_dist_frame0": 5,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/012_Del_099_110_Moving Vehicle (E).mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "bic 2.avi",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/013_Del_059_071_Canal View.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "haiyong1 (1).mp4",
+      "hamming_dist_frame0": 9,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/013_Del_112_124_Flying Birds.mp4",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A52_16_IPB_28.mp4",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/014_Del_066_079_Traffic.mov",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "ball1.MOV",
+      "hamming_dist_frame0": 5,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/018_Del_038_055_Canal View.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "haiyong1 (1).mp4",
+      "hamming_dist_frame0": 9,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/018_Del_051_068_Flying Birds.mp4",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A52_16_IPB_28.mp4",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/018_Del_070_087_Moving Vehicle (E).mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "bic 2.avi",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/019_Del_040_058_Traffic.mov",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "ball1.MOV",
+      "hamming_dist_frame0": 5,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/022_Del_108_129_Moving Vehicle (E).mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "bic 2.avi",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/023_Del_067_089_Canal View.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "haiyong1 (1).mp4",
+      "hamming_dist_frame0": 9,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/024_Del_057_080_Black Car.avi",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A43_16_IPB_28.mp4",
+      "hamming_dist_frame0": 7,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/024_Del_082_105_Traffic.mov",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "ball1.MOV",
+      "hamming_dist_frame0": 5,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/027_Del_094_120_Canal View.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "haiyong1 (1).mp4",
+      "hamming_dist_frame0": 9,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/029_Del_046_074_Traffic.mov",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "ball1.MOV",
+      "hamming_dist_frame0": 5,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/033_Del_048_080_Canal View.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "haiyong1 (1).mp4",
+      "hamming_dist_frame0": 9,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/034_Del_053_086_Black Car.avi",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A43_16_IPB_28.mp4",
+      "hamming_dist_frame0": 7,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/034_Del_078_111_Traffic.mov",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "ball1.MOV",
+      "hamming_dist_frame0": 5,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/034_Del_089_122_Standing Person.avi",
+      "external_dataset": "VIFFD",
+      "external_video": "bic 5.avi",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 11,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/037_Del_172_208_Flying Birds.mp4",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A52_16_IPB_28.mp4",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/038_Del_080_117_Canal View.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "haiyong1 (1).mp4",
+      "hamming_dist_frame0": 9,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/039_Del_046_084_Traffic.mov",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "ball1.MOV",
+      "hamming_dist_frame0": 5,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/039_Del_130_168_Standing Person.avi",
+      "external_dataset": "VIFFD",
+      "external_video": "bic 5.avi",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 11,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/040_Del_226_265_RedBuilding 03.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "alimi walk1.mp4",
+      "hamming_dist_frame0": 7,
+      "hamming_dist_frame30": 7,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/040_Del_231_270_RedBuilding 03.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "alimi walk1.mp4",
+      "hamming_dist_frame0": 7,
+      "hamming_dist_frame30": 7,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/042_Del_093_134_Moving Vehicle (E).mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "bic 2.avi",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/043_Del_035_077_Canal View.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "haiyong1 (1).mp4",
+      "hamming_dist_frame0": 9,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/043_Del_058_100_Flying Birds.mp4",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A52_16_IPB_28.mp4",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/044_Del_052_095_Standing Person.avi",
+      "external_dataset": "VIFFD",
+      "external_video": "bic 5.avi",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 11,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/048_Del_073_120_Canal View.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "haiyong1 (1).mp4",
+      "hamming_dist_frame0": 9,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/049_Del_039_087_Traffic.mov",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "ball1.MOV",
+      "hamming_dist_frame0": 5,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/049_Del_121_169_Standing Person.avi",
+      "external_dataset": "VIFFD",
+      "external_video": "bic 5.avi",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 11,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/050_Del_006_055_Professor Hands 02.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "ball on grass1.avi",
+      "hamming_dist_frame0": 6,
+      "hamming_dist_frame30": 39,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/070_Del_036_105_Signal 01.mp4",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A76_16_IPB_28.mp4",
+      "hamming_dist_frame0": 9,
+      "hamming_dist_frame30": 13,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/070_Del_231_300_RedBuilding 03.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "alimi walk1.mp4",
+      "hamming_dist_frame0": 7,
+      "hamming_dist_frame30": 7,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/160_Del_031_190_Professor Hands 02.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "ball on grass1.avi",
+      "hamming_dist_frame0": 6,
+      "hamming_dist_frame30": 38,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/190_Del_141_330_Train Track 03.mp4",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A88_16_IPB_28.mp4",
+      "hamming_dist_frame0": 7,
+      "hamming_dist_frame30": 7,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/200_Del_041_240_Professor Hands 02.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "ball on grass1.avi",
+      "hamming_dist_frame0": 6,
+      "hamming_dist_frame30": 39,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/210_Del_081_290_RedBuilding 02.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "car1.AVI",
+      "hamming_dist_frame0": 7,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/220_Del_081_300_RedBuilding 02.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "car1.AVI",
+      "hamming_dist_frame0": 7,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/240_Del_131_370_Train Track 03.mp4",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A88_16_IPB_28.mp4",
+      "hamming_dist_frame0": 7,
+      "hamming_dist_frame30": 7,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Deletion/410_Del_336_745_RedBuilding 01.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "alimi walk1.mp4",
+      "hamming_dist_frame0": 6,
+      "hamming_dist_frame30": 6,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/010_Dup_144_153_Canal View.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "haiyong1 (1).mp4",
+      "hamming_dist_frame0": 9,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/010_Dup_151_160_Black Car.avi",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A43_16_IPB_28.mp4",
+      "hamming_dist_frame0": 7,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/010_Dup_151_160_Traffic.mov",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "ball1.MOV",
+      "hamming_dist_frame0": 5,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/010_Dup_183_192_Flying Birds.mp4",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A52_16_IPB_28.mp4",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/010_Dup_194_203_Moving Vehicle(E).mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "bic 2.avi",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/010_Dup_201_210_Standing Person.avi",
+      "external_dataset": "VIFFD",
+      "external_video": "bic 5.avi",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 11,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/015_Dup_034_048_Flying Birds.mp4",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A52_16_IPB_28.mp4",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/015_Dup_129_143_Traffic.mov",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "ball1.MOV",
+      "hamming_dist_frame0": 5,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/015_Dup_143_157_Black Car.avi",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A43_16_IPB_28.mp4",
+      "hamming_dist_frame0": 7,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/015_Dup_158_172_Canal View.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "haiyong1 (1).mp4",
+      "hamming_dist_frame0": 9,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/015_Dup_171_185_Standing Person.avi",
+      "external_dataset": "VIFFD",
+      "external_video": "bic 5.avi",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 11,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/015_Dup_210_224_Moving Vehicle(E).mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "bic 2.avi",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/020_Dup_136_155_Canal View.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "haiyong1 (1).mp4",
+      "hamming_dist_frame0": 9,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/020_Dup_151_170_Standing Person.avi",
+      "external_dataset": "VIFFD",
+      "external_video": "bic 5.avi",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 11,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/020_Dup_176_195_Traffic.mov",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "ball1.MOV",
+      "hamming_dist_frame0": 5,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/020_Dup_181_200_Black Car.avi",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A43_16_IPB_28.mp4",
+      "hamming_dist_frame0": 7,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/020_Dup_183_202_Flying Birds.mp4",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A52_16_IPB_28.mp4",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/020_Dup_230_249_Moving Vehicle(E).mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "bic 2.avi",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/025_Dup_056_080_Flying Birds.mp4",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A52_16_IPB_28.mp4",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/025_Dup_148_172_Traffic.mov",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "ball1.MOV",
+      "hamming_dist_frame0": 5,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/025_Dup_165_189_Black Car.avi",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A43_16_IPB_28.mp4",
+      "hamming_dist_frame0": 7,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/025_Dup_174_198_Standing Person.avi",
+      "external_dataset": "VIFFD",
+      "external_video": "bic 5.avi",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 11,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/025_Dup_178_202_Canal View.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "haiyong1 (1).mp4",
+      "hamming_dist_frame0": 9,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/025_Dup_242_266_Moving Vehicle(E).mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "bic 2.avi",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/030_Dup_144_173_Canal View.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "haiyong1 (1).mp4",
+      "hamming_dist_frame0": 9,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/030_Dup_161_190_Traffic.mov",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "ball1.MOV",
+      "hamming_dist_frame0": 5,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/030_Dup_171_200_Black Car.avi",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A43_16_IPB_28.mp4",
+      "hamming_dist_frame0": 7,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/030_Dup_191_220_Standing Person.avi",
+      "external_dataset": "VIFFD",
+      "external_video": "bic 5.avi",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 11,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/030_Dup_198_227_Flying Birds.mp4",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A52_16_IPB_28.mp4",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/030_Dup_220_249_Moving Vehicle(E).mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "bic 2.avi",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/035_Dup_051_085_Flying Birds.mp4",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A52_16_IPB_28.mp4",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/035_Dup_137_172_Canal View.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "haiyong1 (1).mp4",
+      "hamming_dist_frame0": 9,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/035_Dup_156_190_Traffic.mov",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "ball1.MOV",
+      "hamming_dist_frame0": 5,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/035_Dup_169_203_Black Car.avi",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A43_16_IPB_28.mp4",
+      "hamming_dist_frame0": 7,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/035_Dup_174_208_Standing Person.avi",
+      "external_dataset": "VIFFD",
+      "external_video": "bic 5.avi",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 11,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/035_Dup_253_287_Moving Vehicle(E).mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "bic 2.avi",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/040_Dup_151_190_Traffic.mov",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "ball1.MOV",
+      "hamming_dist_frame0": 5,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/040_Dup_161_200_Black Car.avi",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A43_16_IPB_28.mp4",
+      "hamming_dist_frame0": 7,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/040_Dup_164_203_Canal View.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "haiyong1 (1).mp4",
+      "hamming_dist_frame0": 9,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/040_Dup_196_235_Standing Person.avi",
+      "external_dataset": "VIFFD",
+      "external_video": "bic 5.avi",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 11,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/040_Dup_204_244_Moving Vehicle(E).mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "bic 2.avi",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/040_Dup_213_252_Flying Birds.mp4",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A52_16_IPB_28.mp4",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/045_Dup_048_092_Flying Birds.mp4",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A52_16_IPB_28.mp4",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/045_Dup_143_187_Traffic.mov",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "ball1.MOV",
+      "hamming_dist_frame0": 5,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/045_Dup_185_229_Standing.avi",
+      "external_dataset": "VIFFD",
+      "external_video": "bic 5.avi",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 11,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/045_Dup_188_232_Canal View.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "haiyong1 (1).mp4",
+      "hamming_dist_frame0": 9,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/045_Dup_191_235_Black Car.avi",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A43_16_IPB_28.mp4",
+      "hamming_dist_frame0": 7,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/045_Dup_280_324_Moving Vehicle(E).mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "bic 2.avi",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/050_Dup_021_070_RedBuilding 02.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "car1.AVI",
+      "hamming_dist_frame0": 7,
+      "hamming_dist_frame30": 8,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/050_Dup_054_103_Flying Birds.mp4",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A52_16_IPB_28.mp4",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/050_Dup_156_205_Traffic.mov",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "ball1.MOV",
+      "hamming_dist_frame0": 5,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/050_Dup_178_227_Canal View.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "haiyong1 (1).mp4",
+      "hamming_dist_frame0": 9,
+      "hamming_dist_frame30": 10,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/050_Dup_203_252_Black Car.avi",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A43_16_IPB_28.mp4",
+      "hamming_dist_frame0": 7,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/050_Dup_218_267_Standing Person.avi",
+      "external_dataset": "VIFFD",
+      "external_video": "bic 5.avi",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 11,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/050_Dup_226_275_Moving Vehicle(E).mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "bic 2.avi",
+      "hamming_dist_frame0": 8,
+      "hamming_dist_frame30": 9,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/160_Dup_401_560_Professor Hands 02.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "ball on grass1.avi",
+      "hamming_dist_frame0": 6,
+      "hamming_dist_frame30": 39,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/190_Dup_511_700_Train Track 03.mp4",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A88_16_IPB_28.mp4",
+      "hamming_dist_frame0": 7,
+      "hamming_dist_frame30": 7,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/200_Dup_381_580_Professor Hands 02.mp4",
+      "external_dataset": "VIFFD",
+      "external_video": "ball on grass1.avi",
+      "hamming_dist_frame0": 6,
+      "hamming_dist_frame30": 39,
+      "identical_content": false
+    },
+    {
+      "csvted_video": "Frame-Duplication/240_Dup_471_710_Train Track 03.mp4",
+      "external_dataset": "DRIVE_SET",
+      "external_video": "A88_16_IPB_28.mp4",
+      "hamming_dist_frame0": 7,
+      "hamming_dist_frame30": 7,
+      "identical_content": false
+    }
+  ],
+  "leakage_detected": false
+}

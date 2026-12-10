@@ -26,11 +26,20 @@ process.on("SIGHUP", () => console.log("Express received SIGHUP"));
 process.on("SIGINT", () => console.log("Express received SIGINT"));
 
 const app = express();
-app.use(cors());
+const allowedOrigins = (process.env.CORS_ORIGIN || "")
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean);
+app.use(
+  cors({
+    origin: allowedOrigins.length > 0 ? allowedOrigins : "*",
+  })
+);
 app.use(express.json());
 
 const PORT = process.env.PORT || 4000;
-const FLASK_URL = process.env.AI_SERVICE_URL || "http://127.0.0.1:5001";
+const FLASK_URL = (process.env.AI_SERVICE_URL || "http://127.0.0.1:5001").replace(/\/$/, "");
+const IS_REMOTE_AI = !/^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/i.test(FLASK_URL);
 
 // Ensure uploads directory exists
 const UPLOADS_DIR = path.resolve("uploads");
@@ -38,12 +47,14 @@ if (!fs.existsSync(UPLOADS_DIR)) {
   fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 }
 
-// MySQL connection pool
+// MySQL connection pool (supports hosted DB port & TLS via DB_PORT / DB_SSL)
 const pool = mysql.createPool({
   host: process.env.DB_HOST || "localhost",
+  port: Number(process.env.DB_PORT || 3306),
   user: process.env.DB_USER || "root",
   password: process.env.DB_PASSWORD || "",
   database: process.env.DB_NAME || "video_edit_detection",
+  ...(process.env.DB_SSL === "true" ? { ssl: { rejectUnauthorized: false } } : {}),
   waitForConnections: true,
   connectionLimit: 10,
 });
@@ -119,6 +130,47 @@ const pool = mysql.createPool({
   }
 })();
 
+// Auto-run Migration 006: ensure created_at on videos, model_set and training_data_description on analysis_results
+(async function ensureModelAndTimeColumns() {
+  try {
+    const [vidCols] = await pool.query(`
+      SELECT COLUMN_NAME 
+      FROM INFORMATION_SCHEMA.COLUMNS 
+      WHERE TABLE_SCHEMA = DATABASE() 
+        AND TABLE_NAME = 'videos' 
+        AND COLUMN_NAME = 'created_at'
+    `);
+    if (vidCols.length === 0) {
+      console.log("[Migration 006] Adding created_at column to videos...");
+      await pool.query("ALTER TABLE videos ADD COLUMN created_at DATETIME NULL DEFAULT CURRENT_TIMESTAMP");
+      console.log("[Migration 006] Column created_at added successfully.");
+    }
+    await pool.query("UPDATE videos SET created_at = upload_date WHERE created_at IS NULL AND upload_date IS NOT NULL");
+
+    const [resCols] = await pool.query(`
+      SELECT COLUMN_NAME 
+      FROM INFORMATION_SCHEMA.COLUMNS 
+      WHERE TABLE_SCHEMA = DATABASE() 
+        AND TABLE_NAME = 'analysis_results' 
+        AND COLUMN_NAME IN ('model_set', 'training_data_description')
+    `);
+    const existing = new Set(resCols.map((c) => c.COLUMN_NAME));
+    if (!existing.has("model_set")) {
+      console.log("[Migration 006] Adding model_set column to analysis_results...");
+      await pool.query("ALTER TABLE analysis_results ADD COLUMN model_set VARCHAR(50) NULL DEFAULT NULL");
+      console.log("[Migration 006] Column model_set added successfully.");
+    }
+    if (!existing.has("training_data_description")) {
+      console.log("[Migration 006] Adding training_data_description column to analysis_results...");
+      await pool.query("ALTER TABLE analysis_results ADD COLUMN training_data_description TEXT NULL DEFAULT NULL");
+      console.log("[Migration 006] Column training_data_description added successfully.");
+    }
+    await pool.query("ALTER TABLE analysis_results MODIFY COLUMN model_name VARCHAR(100) NULL DEFAULT 'VideoEditDetect v3'");
+  } catch (err) {
+    console.warn("[Migration 006] Notice checking/adding model & time columns:", err.message);
+  }
+})();
+
 // Configure Multer storage and file filter
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
@@ -162,17 +214,35 @@ async function startAnalysisJob(videoId, filePath) {
       [videoId]
     );
 
-    // Call Flask POST /analyze
-    const analyzeResp = await axios.post(
-      `${FLASK_URL}/analyze`,
-      {
-        video_path: absolutePath,
-        job_id: String(videoId),
-      },
-      { timeout: 15000 }
-    );
+    // Call Flask POST /analyze (multipart upload for remote Render AI service; local path JSON for co-located AI)
+    let analyzeData;
+    if (IS_REMOTE_AI) {
+      const fileBuf = await fs.promises.readFile(absolutePath);
+      const form = new FormData();
+      form.append("video", new Blob([fileBuf]), path.basename(absolutePath));
+      form.append("job_id", String(videoId));
+      const fetchResp = await fetch(`${FLASK_URL}/analyze`, {
+        method: "POST",
+        body: form,
+        signal: AbortSignal.timeout(90000),
+      });
+      analyzeData = await fetchResp.json().catch(() => ({}));
+      if (!fetchResp.ok) {
+        throw new Error(analyzeData?.error || `AI service returned HTTP ${fetchResp.status}`);
+      }
+    } else {
+      const analyzeResp = await axios.post(
+        `${FLASK_URL}/analyze`,
+        {
+          video_path: absolutePath,
+          job_id: String(videoId),
+        },
+        { timeout: 15000 }
+      );
+      analyzeData = analyzeResp.data;
+    }
 
-    console.log(`[Job ${videoId}] Flask analysis initiated:`, analyzeResp.data);
+    console.log(`[Job ${videoId}] Flask analysis initiated:`, analyzeData);
 
     // Start background poller
     pollJobStatus(videoId);
@@ -261,12 +331,40 @@ function pollJobStatus(videoId) {
 // Cache for active model metadata passed from Flask analysis results
 const jobModelMeta = new Map();
 
+// Per-analysis sidecar (threshold mode + Stage 1/2 candidate list) so reports survive server restarts
+const ANALYSIS_META_DIR = path.resolve("analysis_meta");
+function writeAnalysisSidecar(videoId, result) {
+  try {
+    fs.mkdirSync(ANALYSIS_META_DIR, { recursive: true });
+    fs.writeFileSync(
+      path.join(ANALYSIS_META_DIR, `${String(videoId)}.json`),
+      JSON.stringify({
+        threshold_mode: result.threshold_mode || null,
+        thresholds: result.thresholds || null,
+        candidates: Array.isArray(result.candidates) ? result.candidates : null,
+        reliability: Array.isArray(result.events) ? result.events.map((e) => e.reliability || null) : [],
+      })
+    );
+  } catch (e) {
+    console.warn("[analysis_meta] could not write sidecar:", e.message);
+  }
+}
+function readAnalysisSidecar(videoId) {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(ANALYSIS_META_DIR, `${String(videoId)}.json`), "utf8"));
+  } catch {
+    return null;
+  }
+}
+
 async function saveCompletedJobResults(videoId, result) {
   if (!result) return;
-  if (result.model_set || result.training_data_description) {
+  writeAnalysisSidecar(videoId, result);
+  if (result.model_set || result.training_data_description || result.threshold_mode) {
     jobModelMeta.set(String(videoId), {
       model_set: result.model_set,
       training_data_description: result.training_data_description,
+      threshold_mode: result.threshold_mode || null,
     });
   }
   const conn = await pool.getConnection();
@@ -287,8 +385,8 @@ async function saveCompletedJobResults(videoId, result) {
       [fps, totalFrames, duration, JSON.stringify(cutProbs), videoId]
     );
 
-    // 2. Average confidence score (0-100)
-    let avgConfidence = 95.0;
+    // 2. Average confidence score (0-100); NULL when no edit was found (R4: no fake 95% for "authentic")
+    let avgConfidence = null;
     if (events.length > 0) {
       const sum = events.reduce((acc, ev) => acc + (ev.confidence || 0), 0);
       avgConfidence = Math.round((sum / events.length) * 1000) / 10;
@@ -296,6 +394,11 @@ async function saveCompletedJobResults(videoId, result) {
 
     // 3. Upsert analysis_results
     const cadenceJson = result.cadence ? JSON.stringify(result.cadence) : null;
+    const modelName = String(result.model_name || "VideoEditDetect v3").substring(0, 100);
+    const modelVersion = String(result.model_version || "3.0.0").substring(0, 20);
+    const modelSet = result.model_set ? String(result.model_set).substring(0, 50) : null;
+    const trainingDesc = result.training_data_description || null;
+
     const [existingRes] = await conn.query(
       "SELECT result_id FROM analysis_results WHERE video_id = ?",
       [videoId]
@@ -305,15 +408,15 @@ async function saveCompletedJobResults(videoId, result) {
       resultId = existingRes[0].result_id;
       await conn.query(
         `UPDATE analysis_results 
-         SET total_frames = ?, edits_detected = ?, confidence_score = ?, model_name = 'VideoEditDetect v3', model_version = '3.0.0', cut_probabilities = ?, cadence = ?, analysis_date = NOW()
+         SET total_frames = ?, edits_detected = ?, confidence_score = ?, model_name = ?, model_version = ?, cut_probabilities = ?, cadence = ?, model_set = ?, training_data_description = ?, analysis_date = NOW()
          WHERE result_id = ?`,
-        [totalFrames, events.length, avgConfidence, JSON.stringify(cutProbs), cadenceJson, resultId]
+        [totalFrames, events.length, avgConfidence, modelName, modelVersion, JSON.stringify(cutProbs), cadenceJson, modelSet, trainingDesc, resultId]
       );
     } else {
       const [insRes] = await conn.query(
-        `INSERT INTO analysis_results (video_id, total_frames, edits_detected, confidence_score, model_name, model_version, cut_probabilities, cadence)
-         VALUES (?, ?, ?, ?, 'VideoEditDetect v3', '3.0.0', ?, ?)`,
-        [videoId, totalFrames, events.length, avgConfidence, JSON.stringify(cutProbs), cadenceJson]
+        `INSERT INTO analysis_results (video_id, total_frames, edits_detected, confidence_score, model_name, model_version, cut_probabilities, cadence, model_set, training_data_description, analysis_date)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())`,
+        [videoId, totalFrames, events.length, avgConfidence, modelName, modelVersion, JSON.stringify(cutProbs), cadenceJson, modelSet, trainingDesc]
       );
       resultId = insRes.insertId;
     }
@@ -406,11 +509,52 @@ app.post("/api/videos/upload", (req, res) => {
     }
 
     try {
+      // 1. Validate requested_by (required: 2-80 characters, no HTML)
+      const requestedByRaw = req.body?.requested_by;
+      const requestedBy = typeof requestedByRaw === "string" ? requestedByRaw.trim() : "";
+      if (!requestedBy) {
+        if (fs.existsSync(file.path)) fs.unlinkSync(file.path);
+        return res.status(400).json({ error: "Requested by (full name) is required." });
+      }
+      if (requestedBy.length < 2 || requestedBy.length > 80) {
+        if (fs.existsSync(file.path)) fs.unlinkSync(file.path);
+        return res.status(400).json({ error: "Requested by must be between 2 and 80 characters." });
+      }
+      if (/<[a-z][\s\S]*>/i.test(requestedBy) || /[<>]/.test(requestedBy)) {
+        if (fs.existsSync(file.path)) fs.unlinkSync(file.path);
+        return res.status(400).json({ error: "Requested by cannot contain HTML tags." });
+      }
+
+      // 2. Validate case_ref (optional: 2-80 characters if present, no HTML)
+      const caseRefRaw = req.body?.case_ref;
+      let caseRef = typeof caseRefRaw === "string" ? caseRefRaw.trim() : null;
+      if (caseRef) {
+        if (caseRef.length < 2 || caseRef.length > 80) {
+          if (fs.existsSync(file.path)) fs.unlinkSync(file.path);
+          return res.status(400).json({ error: "Case reference must be between 2 and 80 characters." });
+        }
+        if (/<[a-z][\s\S]*>/i.test(caseRef) || /[<>]/.test(caseRef)) {
+          if (fs.existsSync(file.path)) fs.unlinkSync(file.path);
+          return res.status(400).json({ error: "Case reference cannot contain HTML tags." });
+        }
+      } else {
+        caseRef = null;
+      }
+
+      // 3. Compute SHA-256 hash of the saved file
+      const fileSha256 = await new Promise((resolve, reject) => {
+        const hash = crypto.createHash("sha256");
+        const stream = fs.createReadStream(file.path);
+        stream.on("data", (chunk) => hash.update(chunk));
+        stream.on("end", () => resolve(hash.digest("hex")));
+        stream.on("error", reject);
+      });
+
       const ext = path.extname(file.originalname).replace(".", "").toUpperCase();
       const [insertResult] = await pool.query(
-        `INSERT INTO videos (user_id, filename, file_size, format, file_path, status, progress)
-         VALUES (?, ?, ?, ?, ?, 'pending', 0)`,
-        [1, file.originalname, file.size, ext, file.path]
+        `INSERT INTO videos (user_id, filename, file_size, format, file_path, status, progress, requested_by, case_ref, file_sha256, created_at, upload_date)
+         VALUES (?, ?, ?, ?, ?, 'pending', 0, ?, ?, ?, NOW(), NOW())`,
+        [1, file.originalname, file.size, ext, file.path, requestedBy, caseRef, fileSha256]
       );
       const videoId = insertResult.insertId;
 
@@ -422,6 +566,9 @@ app.post("/api/videos/upload", (req, res) => {
         id: videoId,
         filename: file.originalname,
         status: "pending",
+        requested_by: requestedBy,
+        case_ref: caseRef,
+        file_sha256: fileSha256,
         message: "Video uploaded successfully. Analysis queued.",
       });
     } catch (dbErr) {
@@ -513,44 +660,12 @@ async function fetchFullResultsData(id) {
     }
   });
 
-  // Retrieve model metadata from job cache, Flask /health, or active model card
-  let meta = jobModelMeta.get(String(id));
-  if (!meta || !meta.training_data_description) {
-    try {
-      const healthResp = await axios.get(`${FLASK_URL}/health`, { timeout: 1000 });
-      if (healthResp.data) {
-        meta = {
-          model_set: healthResp.data.model_set,
-          training_data_description: healthResp.data.training_data_description,
-        };
-        jobModelMeta.set(String(id), meta);
-      }
-    } catch (e) {}
-  }
-
-  if (!meta || !meta.training_data_description) {
-    try {
-      const candidates = [
-        path.resolve("ai-service/models/final_real/model_card.json"),
-        path.resolve("../ai-service/models/final_real/model_card.json"),
-        path.resolve("ai-service/models/final_v3/model_card.json"),
-        path.resolve("../ai-service/models/final_v3/model_card.json"),
-      ];
-      for (const p of candidates) {
-        if (fs.existsSync(p)) {
-          const card = JSON.parse(fs.readFileSync(p, "utf8"));
-          meta = {
-            model_set: p.includes("final_real") ? "final_real" : "final_v3",
-            training_data_description: card.training_data_description || card.training_data,
-          };
-          break;
-        }
-      }
-    } catch (e) {}
-  }
-
-  const modelSet = meta?.model_set || "final_v3";
-  const trainingDataDesc = meta?.training_data_description || "synthetic smoke-test clips";
+  // Model metadata stored WITH THAT ANALYSIS in analysis_results.
+  // Never infer from active model card or Flask /health. If missing, null -> report prints "Not recorded".
+  const modelSet = result?.model_set || null;
+  const trainingDataDesc = result?.training_data_description || null;
+  const modelName = result?.model_name || null;
+  const modelVersion = result?.model_version || null;
 
   let cadence = null;
   if (result?.cadence) {
@@ -573,6 +688,7 @@ async function fetchFullResultsData(id) {
     } catch {}
   }
 
+  const sidecar = readAnalysisSidecar(id);
   const summary = {
     video_id: video.video_id,
     filename: video.filename,
@@ -586,13 +702,17 @@ async function fetchFullResultsData(id) {
     case_ref: video.case_ref || null,
     file_sha256: video.file_sha256 || null,
     edits_detected: result?.edits_detected ?? events.length,
-    confidence_score: result?.confidence_score ?? 0,
-    model_name: result?.model_name || "VideoEditDetect v3",
-    model_version: result?.model_version || "3.0.0",
+    confidence_score: events.length > 0 ? (result?.confidence_score ?? null) : null,
+    reliability: events.length > 0 ? (sidecar?.reliability?.[0] ?? null) : "n/a",
+    message: events.length === 0 ? "No edit found at the current sensitivity" : null,
+    model_name: modelName,
+    model_version: modelVersion,
     model_set: modelSet,
+    threshold_mode: jobModelMeta.get(String(id))?.threshold_mode || sidecar?.threshold_mode || (modelSet === "v5_twostage" ? "balanced" : null),
     training_data_description: trainingDataDesc,
-    analysis_date: result?.analysis_date || video.upload_date,
+    created_at: video.created_at || video.upload_date || null,
     upload_date: video.upload_date,
+    analysis_date: result?.analysis_date || null,
     error: video.error_message,
     cadence,
   };
@@ -609,6 +729,7 @@ async function fetchFullResultsData(id) {
     modelSet,
     trainingDataDesc,
     cadence,
+    candidates: sidecar?.candidates ?? null,
   };
 }
 
@@ -632,6 +753,7 @@ app.get("/api/videos/:id/results", async (req, res) => {
       model_set: fullData.modelSet,
       training_data_description: fullData.trainingDataDesc,
       cadence: fullData.cadence,
+      candidates: fullData.candidates,
     });
   } catch (err) {
     console.error(err);

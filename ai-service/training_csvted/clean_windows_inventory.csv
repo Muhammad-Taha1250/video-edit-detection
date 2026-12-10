@@ -1,0 +1,612 @@
+path,class,set,frame_count,start,end,total_clean_frames,clean_frame_pct,total_clean_windows
+EOP-Frame-Deletion/EOP_Del_018_185_Water Glass.mp4,deletion,EOP-Frame-Deletion,25,18,185,0,0.0,0
+EOP-Frame-Deletion/EOP_Del_022_279_Water 02.mp4,deletion,EOP-Frame-Deletion,92,22,279,39,42.39,1
+EOP-Frame-Deletion/EOP_Del_040_235_Professor Hands 01.mp4,deletion,EOP-Frame-Deletion,504,40,235,440,87.3,51
+EOP-Frame-Deletion/EOP_Del_046_119_Picture.AVI,deletion,EOP-Frame-Deletion,194,46,119,130,67.01,11
+EOP-Frame-Deletion/EOP_Del_047_111_Traffic.MOV,deletion,EOP-Frame-Deletion,124,47,111,60,48.39,2
+EOP-Frame-Deletion/EOP_Del_057_934_Waterfall 02.mp4,deletion,EOP-Frame-Deletion,532,57,934,468,87.97,52
+EOP-Frame-Deletion/EOP_Del_072_190_CCTV Blue Bus.mp4,deletion,EOP-Frame-Deletion,91,72,190,39,42.86,1
+EOP-Frame-Deletion/EOP_Del_085_395_Laces_knot.mp4,deletion,EOP-Frame-Deletion,259,85,395,195,75.29,17
+EOP-Frame-Deletion/EOP_Del_091_249_CCTV Delivery boy.mp4,deletion,EOP-Frame-Deletion,681,91,249,617,90.6,70
+EOP-Frame-Deletion/EOP_Del_092_505_Turn 01.mp4,deletion,EOP-Frame-Deletion,360,92,505,296,82.22,30
+EOP-Frame-Deletion/EOP_Del_094_498_Aquarium01.mp4,deletion,EOP-Frame-Deletion,195,94,498,131,67.18,9
+EOP-Frame-Deletion/EOP_Del_098_395_Man_Crossing.mp4,deletion,EOP-Frame-Deletion,363,98,395,299,82.37,31
+EOP-Frame-Deletion/EOP_Del_104_322_Waterfall 03.mp4,deletion,EOP-Frame-Deletion,681,104,322,617,90.6,70
+EOP-Frame-Deletion/EOP_Del_112_379_RedBuilding 01.mp4,deletion,EOP-Frame-Deletion,512,112,379,448,87.5,49
+EOP-Frame-Deletion/EOP_Del_117_459_Bicycle 02.mp4,deletion,EOP-Frame-Deletion,258,117,459,194,75.19,17
+EOP-Frame-Deletion/EOP_Del_141_253_UTurn 03.mp4,deletion,EOP-Frame-Deletion,346,141,253,282,81.5,28
+EOP-Frame-Deletion/EOP_Del_142_268_Professor Hands 02.mp4,deletion,EOP-Frame-Deletion,366,142,268,302,82.51,31
+EOP-Frame-Deletion/EOP_Del_155_500_Train Track 01.mp4,deletion,EOP-Frame-Deletion,254,155,500,190,74.8,17
+EOP-Frame-Deletion/EOP_Del_276_711_CCTV Moving Bikes.mp4,deletion,EOP-Frame-Deletion,355,276,711,291,81.97,30
+EOP-Frame-Deletion/EOP_Del_311_376_Road Crossing 03.mp4,deletion,EOP-Frame-Deletion,684,311,376,620,90.64,70
+EOP-Frame-Duplication/EOP_Dup_004_226_Professor Hands 01.mp4,duplication,EOP-Frame-Duplication,923,4,226,665,72.05,80
+EOP-Frame-Duplication/EOP_Dup_010_319_RedBuilding 01.mp4,duplication,EOP-Frame-Duplication,1090,10,319,739,67.8,89
+EOP-Frame-Duplication/EOP_Dup_029_313_Train Track 02.mp4,duplication,EOP-Frame-Duplication,1305,29,313,960,73.56,117
+EOP-Frame-Duplication/EOP_Dup_032_372_Laces_knot.mp4,duplication,EOP-Frame-Duplication,910,32,372,506,55.6,60
+EOP-Frame-Duplication/EOP_Dup_045_109_Traffic.MOV,duplication,EOP-Frame-Duplication,254,45,109,125,49.21,11
+EOP-Frame-Duplication/EOP_Dup_072_493_Aquarium01.mp4,duplication,EOP-Frame-Duplication,961,72,493,475,49.43,52
+EOP-Frame-Duplication/EOP_Dup_077_138_010_071_original.avi,duplication,EOP-Frame-Duplication,301,77,138,175,58.14,15
+EOP-Frame-Duplication/EOP_Dup_1144_1999_Waterfall 02.mp4,duplication,EOP-Frame-Duplication,2266,1144,1999,1346,59.4,161
+EOP-Frame-Duplication/EOP_Dup_122_319_Waterfall 03.mp4,duplication,EOP-Frame-Duplication,1098,122,319,836,76.14,98
+EOP-Frame-Duplication/EOP_Dup_135_238_Real Varifocal Bullet.avi,duplication,EOP-Frame-Duplication,557,135,238,389,69.84,41
+EOP-Frame-Duplication/EOP_Dup_139_267_Professor Hands 02.mp4,duplication,EOP-Frame-Duplication,634,139,267,441,69.56,48
+EOP-Frame-Duplication/EOP_Dup_162_365_RedBuilding 02.mp4,duplication,EOP-Frame-Duplication,624,162,365,356,57.05,38
+EOP-Frame-Duplication/EOP_Dup_181_331_Water Glass.mp4,duplication,EOP-Frame-Duplication,344,181,331,148,43.02,15
+EOP-Frame-Duplication/EOP_Dup_212_271_Picture.AVI,duplication,EOP-Frame-Duplication,327,212,271,203,62.08,19
+EOP-Frame-Duplication/EOP_Dup_302_424_RedBuilding 03.mp4,duplication,EOP-Frame-Duplication,510,302,424,323,63.33,33
+EOP-Frame-Duplication/EOP_Dup_316_579_Water 02.mp4,duplication,EOP-Frame-Duplication,614,316,579,286,46.58,32
+EOP-Frame-Duplication/EOP_Dup_397_707_Man_Crossing.mp4,duplication,EOP-Frame-Duplication,968,397,707,593,61.26,67
+EOP-Frame-Duplication/EOP_Dup_464_593_UTurn 02.mp4,duplication,EOP-Frame-Duplication,640,464,593,446,69.69,50
+EOP-Frame-Duplication/EOP_Dup_514_821_Train Track 01.mp4,duplication,EOP-Frame-Duplication,908,514,821,536,59.03,60
+EOP-Frame-Duplication/EOP_Dup_776_1234_CCTV Moving Bikes.mp4,duplication,EOP-Frame-Duplication,1249,776,1234,743,59.49,89
+EOP-Frame-Insertion/EOP_Ins_003_173_Water 06.mp4,insertion,EOP-Frame-Insertion,504,3,173,299,59.33,34
+EOP-Frame-Insertion/EOP_Ins_005_305_Pegions 01.mp4,insertion,EOP-Frame-Insertion,826,5,305,489,59.2,58
+EOP-Frame-Insertion/EOP_Ins_014_198_Street view 04.mp4,insertion,EOP-Frame-Insertion,845,14,198,615,72.78,73
+EOP-Frame-Insertion/EOP_Ins_028_281_Train Track 05.mp4,insertion,EOP-Frame-Insertion,674,28,281,361,53.56,42
+EOP-Frame-Insertion/EOP_Ins_032_406_Bicycle Lane 01.mp4,insertion,EOP-Frame-Insertion,975,32,406,537,55.08,64
+EOP-Frame-Insertion/EOP_Ins_032_476_Bicycle Lane 02.mp4,insertion,EOP-Frame-Insertion,1045,32,476,537,51.39,64
+EOP-Frame-Insertion/EOP_Ins_042_165_CCTV Red Car 02.mp4,insertion,EOP-Frame-Insertion,454,42,165,266,58.59,29
+EOP-Frame-Insertion/EOP_Ins_083_396_Man_Crossing.mp4,insertion,EOP-Frame-Insertion,974,83,396,596,61.19,68
+EOP-Frame-Insertion/EOP_Ins_137_302_UTurn 03.mp4,insertion,EOP-Frame-Insertion,447,137,302,217,48.55,21
+EOP-Frame-Insertion/EOP_Ins_152_302_Traffic 01.mp4,insertion,EOP-Frame-Insertion,373,152,302,158,42.36,12
+EOP-Frame-Insertion/EOP_Ins_199_446_Park 03.mp4,insertion,EOP-Frame-Insertion,788,199,446,476,60.41,52
+EOP-Frame-Insertion/EOP_Ins_284_519_Bus Stop 03.mp4,insertion,EOP-Frame-Insertion,836,284,519,536,64.11,60
+EOP-Frame-Insertion/EOP_Ins_305_458_Queen Street 02.mp4,insertion,EOP-Frame-Insertion,460,305,458,272,59.13,31
+EOP-Frame-Insertion/EOP_Ins_341_943_Lake Side 03.mp4,insertion,EOP-Frame-Insertion,1103,341,943,436,39.53,48
+EOP-Frame-Insertion/EOP_Ins_396_689_RedBuilding 02.mp4,insertion,EOP-Frame-Insertion,714,396,689,363,50.84,42
+EOP-Frame-Insertion/EOP_Ins_418_521_RedBuilding 01.mp4,insertion,EOP-Frame-Insertion,884,418,521,716,81.0,83
+EOP-Frame-Insertion/EOP_Ins_427_610_Laces_knot.mp4,insertion,EOP-Frame-Insertion,753,427,610,505,67.07,56
+EOP-Frame-Insertion/EOP_Ins_518_959_Aquarium01.mp4,insertion,EOP-Frame-Insertion,1042,518,959,536,51.44,60
+EOP-Frame-Insertion/EOP_Ins_547_872_Uni Road01.mp4,insertion,EOP-Frame-Insertion,956,547,872,566,59.21,64
+EOP-Frame-Insertion/EOP_Ins_598_714_CCTV Moving Cycle.mp4,insertion,EOP-Frame-Insertion,717,598,714,565,78.8,67
+Frame-Deletion/008_Del_020_027_CCTV Bikes in Fog.mp4,deletion,Frame-Deletion,140,20,27,89,63.57,8
+Frame-Deletion/008_Del_021_028_CCTV Customer Shoes(M).mp4,deletion,Frame-Deletion,99,21,28,47,47.47,2
+Frame-Deletion/008_Del_021_028_CCTV Moving Person(N).mp4,deletion,Frame-Deletion,112,21,28,60,53.57,4
+Frame-Deletion/008_Del_029_036_CCTV Customer Footage(E).mp4,deletion,Frame-Deletion,92,29,36,32,34.78,1
+Frame-Deletion/008_Del_031_038_Street View(N).mp4,deletion,Frame-Deletion,204,31,38,142,69.61,14
+Frame-Deletion/008_Del_037_044_Canal View.mp4,deletion,Frame-Deletion,207,37,44,143,69.08,14
+Frame-Deletion/008_Del_041_048_Slides.mp4,deletion,Frame-Deletion,209,41,48,145,69.38,14
+Frame-Deletion/008_Del_054_061_CCTV Street Footage(N).mp4,deletion,Frame-Deletion,107,54,61,43,40.19,0
+Frame-Deletion/008_Del_072_079_Moving Vehicle (E).mp4,deletion,Frame-Deletion,288,72,79,224,77.78,21
+Frame-Deletion/008_Del_078_085_Flying Birds.mp4,deletion,Frame-Deletion,241,78,85,177,73.44,15
+Frame-Deletion/009_Del_037_045_CCTV Moving Vehicles(M).mp4,deletion,Frame-Deletion,156,37,45,92,58.97,8
+Frame-Deletion/009_Del_046_054_Traffic.mov,deletion,Frame-Deletion,179,46,54,115,64.25,9
+Frame-Deletion/009_Del_052_060_Picture.avi,deletion,Frame-Deletion,247,52,60,183,74.09,17
+Frame-Deletion/009_Del_052_060_White Car.mov,deletion,Frame-Deletion,248,52,60,184,74.19,17
+Frame-Deletion/009_Del_058_066_Calling Person(M).mp4,deletion,Frame-Deletion,187,58,66,123,65.78,9
+Frame-Deletion/009_Del_064_072_Door Opening(N).mp4,deletion,Frame-Deletion,240,64,72,176,73.33,15
+Frame-Deletion/009_Del_069_077_Customer Dealing(E).mp4,deletion,Frame-Deletion,281,69,77,217,77.22,20
+Frame-Deletion/009_Del_076_084_Oil Tanker.mov,deletion,Frame-Deletion,218,76,84,154,70.64,12
+Frame-Deletion/010_Del_021_030_Shop Banners.mp4,deletion,Frame-Deletion,90,21,30,38,42.22,1
+Frame-Deletion/011_Del_034_044_Children.mp4,deletion,Frame-Deletion,114,34,44,50,43.86,3
+Frame-Deletion/012_Del_099_110_Moving Vehicle (E).mp4,deletion,Frame-Deletion,283,99,110,219,77.39,21
+Frame-Deletion/013_Del_011_023_CCTV Customer Footage(E).mp4,deletion,Frame-Deletion,87,11,23,45,51.72,2
+Frame-Deletion/013_Del_026_038_CCTV Street Footage(N).mp4,deletion,Frame-Deletion,102,26,38,45,44.12,2
+Frame-Deletion/013_Del_042_054_CCTV Customer Shoes(M).mp4,deletion,Frame-Deletion,94,42,54,30,31.91,0
+Frame-Deletion/013_Del_044_056_CCTV Moving Person(N).mp4,deletion,Frame-Deletion,107,44,56,43,40.19,1
+Frame-Deletion/013_Del_050_062_CCTV Bikes in Fog.mp4,deletion,Frame-Deletion,135,50,62,71,52.59,3
+Frame-Deletion/013_Del_050_062_Street View(N).mp4,deletion,Frame-Deletion,199,50,62,135,67.84,11
+Frame-Deletion/013_Del_059_071_Canal View.mp4,deletion,Frame-Deletion,202,59,71,138,68.32,11
+Frame-Deletion/013_Del_071_083_Slides.mp4,deletion,Frame-Deletion,204,71,83,140,68.63,10
+Frame-Deletion/013_Del_112_124_Flying Birds.mp4,deletion,Frame-Deletion,236,112,124,172,72.88,14
+Frame-Deletion/014_Del_038_051_Calling Person(M).mp4,deletion,Frame-Deletion,182,38,51,118,64.84,11
+Frame-Deletion/014_Del_049_062_Oil Tanker.mov,deletion,Frame-Deletion,213,49,62,149,69.95,13
+Frame-Deletion/014_Del_066_079_Traffic.mov,deletion,Frame-Deletion,174,66,79,110,63.22,7
+Frame-Deletion/014_Del_075_088_CCTV Moving Vehicles(M).mp4,deletion,Frame-Deletion,151,75,88,87,57.62,4
+Frame-Deletion/014_Del_098_111_Customer Dealing(E).mp4,deletion,Frame-Deletion,276,98,111,212,76.81,20
+Frame-Deletion/014_Del_100_113_White Car.mov,deletion,Frame-Deletion,243,100,113,179,73.66,16
+Frame-Deletion/014_Del_108_121_Door Opening(N).mp4,deletion,Frame-Deletion,235,108,121,171,72.77,15
+Frame-Deletion/015_Del_017_031_Children.mp4,deletion,Frame-Deletion,109,17,31,61,55.96,4
+Frame-Deletion/016_Del_036_051_Shop Banners.mp4,deletion,Frame-Deletion,86,36,51,22,25.58,0
+Frame-Deletion/016_Del_110_125_Picture.avi,deletion,Frame-Deletion,242,110,125,178,73.55,15
+Frame-Deletion/018_Del_020_037_CCTV Customer Shoes(M).mp4,deletion,Frame-Deletion,89,20,37,38,42.7,1
+Frame-Deletion/018_Del_024_041_CCTV Moving Person(N).mp4,deletion,Frame-Deletion,102,24,41,47,46.08,2
+Frame-Deletion/018_Del_029_046_CCTV Bikes in Fog.mp4,deletion,Frame-Deletion,130,29,46,70,53.85,5
+Frame-Deletion/018_Del_035_052_Slides.mp4,deletion,Frame-Deletion,199,35,52,135,67.84,13
+Frame-Deletion/018_Del_038_055_Canal View.mp4,deletion,Frame-Deletion,197,38,55,133,67.51,13
+Frame-Deletion/018_Del_039_056_CCTV Customer Footage(E).mp4,deletion,Frame-Deletion,82,39,56,18,21.95,0
+Frame-Deletion/018_Del_041_058_CCTV Street Footage(N).mp4,deletion,Frame-Deletion,97,41,58,33,34.02,0
+Frame-Deletion/018_Del_051_068_Flying Birds.mp4,deletion,Frame-Deletion,231,51,68,167,72.29,15
+Frame-Deletion/018_Del_069_086_Street View(N).mp4,deletion,Frame-Deletion,194,69,86,130,67.01,9
+Frame-Deletion/018_Del_070_087_Moving Vehicle (E).mp4,deletion,Frame-Deletion,278,70,87,214,76.98,20
+Frame-Deletion/019_Del_027_045_CCTV Moving Vehicles(M).mp4,deletion,Frame-Deletion,146,27,45,88,60.27,8
+Frame-Deletion/019_Del_040_058_Door Opening(N).mp4,deletion,Frame-Deletion,230,40,58,166,72.17,16
+Frame-Deletion/019_Del_040_058_Traffic.mov,deletion,Frame-Deletion,169,40,58,105,62.13,9
+Frame-Deletion/019_Del_061_079_White Car.mov,deletion,Frame-Deletion,238,61,79,174,73.11,15
+Frame-Deletion/019_Del_067_085_Calling Person(M).mp4,deletion,Frame-Deletion,177,67,85,113,63.84,7
+Frame-Deletion/019_Del_075_093_Picture.avi,deletion,Frame-Deletion,237,75,93,173,73.0,15
+Frame-Deletion/019_Del_117_135_Oil Tanker.mov,deletion,Frame-Deletion,208,117,135,144,69.23,11
+Frame-Deletion/019_Del_140_158_Customer Dealing(E).mp4,deletion,Frame-Deletion,271,140,158,207,76.38,19
+Frame-Deletion/022_Del_043_064_Children.mp4,deletion,Frame-Deletion,105,43,64,41,39.05,0
+Frame-Deletion/022_Del_098_119_Street View(N).mp4,deletion,Frame-Deletion,189,98,119,125,66.14,9
+Frame-Deletion/022_Del_108_129_Moving Vehicle (E).mp4,deletion,Frame-Deletion,273,108,129,209,76.56,19
+Frame-Deletion/023_Del_021_043_CCTV Customer Footage(E).mp4,deletion,Frame-Deletion,77,21,43,25,32.47,0
+Frame-Deletion/023_Del_055_077_Shop Banners.mp4,deletion,Frame-Deletion,81,55,77,22,27.16,0
+Frame-Deletion/023_Del_056_078_CCTV Bikes in Fog.mp4,deletion,Frame-Deletion,125,56,78,61,48.8,1
+Frame-Deletion/023_Del_067_089_Canal View.mp4,deletion,Frame-Deletion,192,67,89,128,66.67,9
+Frame-Deletion/023_Del_091_113_Slides.mp4,deletion,Frame-Deletion,190,91,113,126,66.32,9
+Frame-Deletion/024_Del_009_032_Shop Banners.mp4,deletion,Frame-Deletion,77,9,32,37,48.05,1
+Frame-Deletion/024_Del_035_058_Calling Person(M).mp4,deletion,Frame-Deletion,172,35,58,108,62.79,10
+Frame-Deletion/024_Del_042_065_Customer Dealing(E).mp4,deletion,Frame-Deletion,266,42,65,202,75.94,21
+Frame-Deletion/024_Del_045_068_Office View.mp4,deletion,Frame-Deletion,178,45,68,114,64.04,9
+Frame-Deletion/024_Del_057_080_Black Car.avi,deletion,Frame-Deletion,205,57,80,141,68.78,11
+Frame-Deletion/024_Del_061_084_Oil Tanker.mov,deletion,Frame-Deletion,195,61,84,131,67.18,9
+Frame-Deletion/024_Del_082_105_Traffic.mov,deletion,Frame-Deletion,164,82,105,100,60.98,6
+Frame-Deletion/024_Del_118_141_Door Opening(N).mp4,deletion,Frame-Deletion,225,118,141,161,71.56,13
+Frame-Deletion/024_Del_118_141_Picture.avi,deletion,Frame-Deletion,232,118,141,168,72.41,14
+Frame-Deletion/025_Del_083_107_CCTV Bikes in Fog.mp4,deletion,Frame-Deletion,115,83,107,51,44.35,3
+Frame-Deletion/027_Del_094_120_Canal View.mp4,deletion,Frame-Deletion,187,94,120,123,65.78,8
+Frame-Deletion/028_Del_048_075_Slides.mp4,deletion,Frame-Deletion,185,48,75,121,65.41,10
+Frame-Deletion/028_Del_056_083_Street View(N).mp4,deletion,Frame-Deletion,184,56,83,120,65.22,9
+Frame-Deletion/028_Del_058_085_Children.mp4,deletion,Frame-Deletion,100,58,85,36,36.0,0
+Frame-Deletion/029_Del_046_074_Traffic.mov,deletion,Frame-Deletion,159,46,74,95,59.75,7
+Frame-Deletion/029_Del_055_083_White Car.mov,deletion,Frame-Deletion,228,55,83,164,71.93,14
+Frame-Deletion/029_Del_114_142_Oil Tanker.mov,deletion,Frame-Deletion,190,114,142,126,66.32,9
+Frame-Deletion/030_Del_081_110_CCTV Bikes in Fog.mp4,deletion,Frame-Deletion,110,81,110,48,43.64,3
+Frame-Deletion/033_Del_048_080_Canal View.mp4,deletion,Frame-Deletion,182,48,80,118,64.84,9
+Frame-Deletion/033_Del_087_119_Slides.mp4,deletion,Frame-Deletion,184,87,119,120,65.22,8
+Frame-Deletion/034_Del_030_063_Office View.mp4,deletion,Frame-Deletion,168,30,63,107,63.69,10
+Frame-Deletion/034_Del_040_073_Oil Tanker.mov,deletion,Frame-Deletion,185,40,73,121,65.41,11
+Frame-Deletion/034_Del_053_086_Black Car.avi,deletion,Frame-Deletion,195,53,86,131,67.18,10
+Frame-Deletion/034_Del_063_096_Customer Dealing(E).mp4,deletion,Frame-Deletion,256,63,96,192,75.0,17
+Frame-Deletion/034_Del_078_111_Traffic.mov,deletion,Frame-Deletion,154,78,111,90,58.44,4
+Frame-Deletion/034_Del_089_122_Standing Person.avi,deletion,Frame-Deletion,186,89,122,122,65.59,9
+Frame-Deletion/034_Del_091_124_Picture.avi,deletion,Frame-Deletion,222,91,124,158,71.17,13
+Frame-Deletion/034_Del_130_163_Door Opening(N).mp4,deletion,Frame-Deletion,215,130,163,151,70.23,12
+Frame-Deletion/035_Del_074_108_CCTV Bikes in Fog.mp4,deletion,Frame-Deletion,105,74,108,41,39.05,2
+Frame-Deletion/036_Del_035_070_Shop Banners.mp4,deletion,Frame-Deletion,68,35,70,4,5.88,0
+Frame-Deletion/037_Del_172_208_Flying Birds.mp4,deletion,Frame-Deletion,211,172,208,147,69.67,14
+Frame-Deletion/038_Del_011_048_Slides.mp4,deletion,Frame-Deletion,175,11,48,133,76.0,13
+Frame-Deletion/038_Del_070_107_Street View(N).mp4,deletion,Frame-Deletion,174,70,107,110,63.22,7
+Frame-Deletion/038_Del_080_117_Canal View.mp4,deletion,Frame-Deletion,177,80,117,113,63.84,7
+Frame-Deletion/039_Del_008_046_Children.mp4,deletion,Frame-Deletion,86,8,46,47,54.65,2
+Frame-Deletion/039_Del_046_084_Traffic.mov,deletion,Frame-Deletion,149,46,84,85,57.05,6
+Frame-Deletion/039_Del_056_094_Oil Tanker.mov,deletion,Frame-Deletion,180,56,94,116,64.44,8
+Frame-Deletion/039_Del_061_099_Calling Person(M).mp4,deletion,Frame-Deletion,157,61,99,93,59.24,5
+Frame-Deletion/039_Del_064_102_White Car.mov,deletion,Frame-Deletion,218,64,102,154,70.64,12
+Frame-Deletion/039_Del_071_109_Door Opening(N).mp4,deletion,Frame-Deletion,210,71,109,146,69.52,11
+Frame-Deletion/039_Del_130_168_Standing Person.avi,deletion,Frame-Deletion,181,130,168,117,64.64,9
+Frame-Deletion/039_Del_148_186_Picture.avi,deletion,Frame-Deletion,217,148,186,153,70.51,12
+Frame-Deletion/040_Del_046_085_Water 01.mp4,deletion,Frame-Deletion,281,46,85,217,77.22,22
+Frame-Deletion/040_Del_072_111_CCTV Bikes in Fog.mp4,deletion,Frame-Deletion,100,72,111,39,39.0,1
+Frame-Deletion/040_Del_076_115_Passing man 02.mp4,deletion,Frame-Deletion,226,76,115,162,71.68,13
+Frame-Deletion/040_Del_091_130_CCTV Blue Bus.mp4,deletion,Frame-Deletion,170,91,130,106,62.35,7
+Frame-Deletion/040_Del_121_160_Signal 04.mp4,deletion,Frame-Deletion,360,121,160,296,82.22,31
+Frame-Deletion/040_Del_167_206_Waterfall 03.mp4,deletion,Frame-Deletion,860,167,206,796,92.56,92
+Frame-Deletion/040_Del_226_265_RedBuilding 03.mp4,deletion,Frame-Deletion,347,226,265,283,81.56,29
+Frame-Deletion/040_Del_231_270_RedBuilding 03.mp4,deletion,Frame-Deletion,347,231,270,283,81.56,28
+Frame-Deletion/040_Del_241_280_Train Track 01.mp4,deletion,Frame-Deletion,560,241,280,496,88.57,56
+Frame-Deletion/042_Del_093_134_Moving Vehicle (E).mp4,deletion,Frame-Deletion,253,93,134,189,74.7,17
+Frame-Deletion/043_Del_006_048_CCTV Customer Footage(E).mp4,deletion,Frame-Deletion,57,6,48,20,35.09,0
+Frame-Deletion/043_Del_016_058_CCTV Street Footage(N).mp4,deletion,Frame-Deletion,72,16,58,25,34.72,0
+Frame-Deletion/043_Del_035_077_Canal View.mp4,deletion,Frame-Deletion,172,35,77,108,62.79,10
+Frame-Deletion/043_Del_037_079_Street View(N).mp4,deletion,Frame-Deletion,169,37,79,105,62.13,9
+Frame-Deletion/043_Del_048_090_Shop Banners.mp4,deletion,Frame-Deletion,63,48,90,15,23.81,0
+Frame-Deletion/043_Del_058_100_Flying Birds.mp4,deletion,Frame-Deletion,206,58,100,142,68.93,11
+Frame-Deletion/043_Del_090_132_Slides.mp4,deletion,Frame-Deletion,170,90,132,106,62.35,7
+Frame-Deletion/044_Del_012_055_Shop Banners.mp4,deletion,Frame-Deletion,55,12,55,12,21.82,0
+Frame-Deletion/044_Del_041_084_Customer Dealing(E).mp4,deletion,Frame-Deletion,246,41,84,182,73.98,18
+Frame-Deletion/044_Del_052_095_Standing Person.avi,deletion,Frame-Deletion,176,52,95,112,63.64,8
+Frame-Deletion/044_Del_081_124_White Car.mov,deletion,Frame-Deletion,213,81,124,149,69.95,12
+Frame-Deletion/044_Del_126_169_Office View.mp4,deletion,Frame-Deletion,158,126,169,94,59.49,8
+Frame-Deletion/044_Del_138_181_Door Opening(N).mp4,deletion,Frame-Deletion,205,138,181,141,68.78,11
+Frame-Deletion/045_Del_081_125_CCTV Bikes in Fog.mp4,deletion,Frame-Deletion,95,81,125,48,50.53,3
+Frame-Deletion/048_Del_035_082_CCTV Bikes in Fog.mp4,deletion,Frame-Deletion,105,35,82,41,39.05,1
+Frame-Deletion/048_Del_046_093_Slides.mp4,deletion,Frame-Deletion,165,46,93,101,61.21,8
+Frame-Deletion/048_Del_073_120_Canal View.mp4,deletion,Frame-Deletion,167,73,120,103,61.68,6
+Frame-Deletion/048_Del_082_129_Street View(N).mp4,deletion,Frame-Deletion,164,82,129,100,60.98,6
+Frame-Deletion/049_Del_039_087_Traffic.mov,deletion,Frame-Deletion,139,39,87,75,53.96,5
+Frame-Deletion/049_Del_069_117_Door Opening(N).mp4,deletion,Frame-Deletion,200,69,117,136,68.0,10
+Frame-Deletion/049_Del_069_117_Oil Tanker.mov,deletion,Frame-Deletion,170,69,117,106,62.35,6
+Frame-Deletion/049_Del_071_119_Office View.mp4,deletion,Frame-Deletion,153,71,119,89,58.17,4
+Frame-Deletion/049_Del_096_144_Calling Person(M).mp4,deletion,Frame-Deletion,147,96,144,83,56.46,4
+Frame-Deletion/049_Del_121_169_Standing Person.avi,deletion,Frame-Deletion,168,121,169,104,61.9,8
+Frame-Deletion/049_Del_131_179_Picture.avi,deletion,Frame-Deletion,207,131,179,143,69.08,11
+Frame-Deletion/049_Del_151_199_White Car.mov,deletion,Frame-Deletion,208,151,199,144,69.23,11
+Frame-Deletion/050_Del_006_055_Professor Hands 02.mp4,deletion,Frame-Deletion,443,6,55,406,91.65,47
+Frame-Deletion/050_Del_019_068_Shop Banners.mp4,deletion,Frame-Deletion,54,19,68,4,7.41,0
+Frame-Deletion/050_Del_106_155_Professor Hands 01.mp4,deletion,Frame-Deletion,650,106,155,586,90.15,67
+Frame-Deletion/050_Del_111_160_Oil Tanker.mov,deletion,Frame-Deletion,175,111,160,111,63.43,7
+Frame-Deletion/050_Del_111_160_Queen Street 01.mp4,deletion,Frame-Deletion,370,111,160,306,82.7,31
+Frame-Deletion/050_Del_131_180_Traffic 01.mp4,deletion,Frame-Deletion,172,131,180,108,62.79,9
+Frame-Deletion/050_Del_146_195_Laces_knot.mp4,deletion,Frame-Deletion,519,146,195,455,87.67,50
+Frame-Deletion/050_Del_181_230_CCTV RoadTurn02.mp4,deletion,Frame-Deletion,830,181,230,766,92.29,89
+Frame-Deletion/050_Del_211_260_CCTV RoadTurn 02.mp4,deletion,Frame-Deletion,830,211,260,766,92.29,89
+Frame-Deletion/050_Del_266_315_Man_Crossing.mp4,deletion,Frame-Deletion,610,266,315,546,89.51,62
+Frame-Deletion/050_Del_331_380_Aqarium01.mp4,deletion,Frame-Deletion,550,331,380,486,88.36,54
+Frame-Deletion/050_Del_336_385_UTurn 02.mp4,deletion,Frame-Deletion,460,336,385,396,86.09,42
+Frame-Deletion/053_Del_057_109_Children.mp4,deletion,Frame-Deletion,77,57,109,24,31.17,0
+Frame-Deletion/060_Del_041_100_Moving Fish 02.mp4,deletion,Frame-Deletion,151,41,100,87,57.62,6
+Frame-Deletion/060_Del_051_110_Lake View 01.mp4,deletion,Frame-Deletion,540,51,110,476,88.15,54
+Frame-Deletion/060_Del_101_160_Passing man 02.mp4,deletion,Frame-Deletion,206,101,160,142,68.93,11
+Frame-Deletion/060_Del_101_160_Queen Street 01.mp4,deletion,Frame-Deletion,360,101,160,296,82.22,30
+Frame-Deletion/060_Del_121_180_Laces_knot.mp4,deletion,Frame-Deletion,509,121,180,445,87.43,49
+Frame-Deletion/060_Del_151_210_Queen Street 02.mp4,deletion,Frame-Deletion,246,151,210,182,73.98,16
+Frame-Deletion/070_Del_036_105_Signal 01.mp4,deletion,Frame-Deletion,302,36,105,238,78.81,26
+Frame-Deletion/070_Del_051_120_Water 02.mp4,deletion,Frame-Deletion,280,51,120,216,77.14,21
+Frame-Deletion/070_Del_071_140_CCTV Blue Bus.mp4,deletion,Frame-Deletion,140,71,140,76,54.29,2
+Frame-Deletion/070_Del_071_140_Queen Street 02.mp4,deletion,Frame-Deletion,236,71,140,172,72.88,14
+Frame-Deletion/070_Del_231_300_RedBuilding 03.mp4,deletion,Frame-Deletion,317,231,300,253,79.81,24
+Frame-Deletion/070_Del_265_334_Man_Crossing.mp4,deletion,Frame-Deletion,590,265,334,526,89.15,59
+Frame-Deletion/070_Del_366_435_Street Night View 02.mp4,deletion,Frame-Deletion,770,366,435,706,91.69,81
+Frame-Deletion/076_Del_379_454_Pegions 01.mp4,deletion,Frame-Deletion,449,379,454,385,85.75,41
+Frame-Deletion/080_Del_051_130_Passing man 02.mp4,deletion,Frame-Deletion,186,51,130,122,65.59,10
+Frame-Deletion/080_Del_051_130_Swings 03.mp4,deletion,Frame-Deletion,805,51,130,741,92.05,87
+Frame-Deletion/080_Del_071_150_Moving Fish 02.mp4,deletion,Frame-Deletion,131,71,150,67,51.15,1
+Frame-Deletion/080_Del_101_180_Lake Side 03.mp4,deletion,Frame-Deletion,360,101,180,296,82.22,30
+Frame-Deletion/080_Del_121_200_Passing man 01.mp4,deletion,Frame-Deletion,221,121,200,157,71.04,13
+Frame-Deletion/080_Del_151_230_Laces_knot.mp4,deletion,Frame-Deletion,489,151,230,425,86.91,46
+Frame-Deletion/080_Del_166_245_Highway 03.mp4,deletion,Frame-Deletion,640,166,245,576,90.0,65
+Frame-Deletion/080_Del_186_265_Signal 03.mp4,deletion,Frame-Deletion,232,186,265,168,72.41,16
+Frame-Deletion/080_Del_231_310_Man_Crossing.mp4,deletion,Frame-Deletion,580,231,310,516,88.97,57
+Frame-Deletion/080_Del_301_380_Aquarium02.mp4,deletion,Frame-Deletion,340,301,380,276,81.18,30
+Frame-Deletion/080_Del_311_390_Signal 04.mp4,deletion,Frame-Deletion,320,311,390,278,86.88,31
+Frame-Deletion/080_Del_361_440_Street Night View 02.mp4,deletion,Frame-Deletion,760,361,440,696,91.58,81
+Frame-Deletion/090_Del_031_120_Swings 03.mp4,deletion,Frame-Deletion,795,31,120,733,92.2,88
+Frame-Deletion/090_Del_101_190_CCTV Red Car 02.mp4,deletion,Frame-Deletion,240,101,190,176,73.33,15
+Frame-Deletion/090_Del_141_230_Laces_knot.mp4,deletion,Frame-Deletion,479,141,230,415,86.64,45
+Frame-Deletion/090_Del_251_340_Man_Crossing.mp4,deletion,Frame-Deletion,570,251,340,506,88.77,57
+Frame-Deletion/100_Del_076_175_Street view 04.mp4,deletion,Frame-Deletion,560,76,175,496,88.57,55
+Frame-Deletion/100_Del_081_180_Passing man 01.mp4,deletion,Frame-Deletion,201,81,180,137,68.16,11
+Frame-Deletion/100_Del_086_185_Signal 03.mp4,deletion,Frame-Deletion,212,86,185,148,69.81,11
+Frame-Deletion/100_Del_091_190_Moving Fish 02.mp4,deletion,Frame-Deletion,111,91,190,58,52.25,4
+Frame-Deletion/100_Del_096_195_Passing man 02.mp4,deletion,Frame-Deletion,166,96,195,102,61.45,5
+Frame-Deletion/100_Del_161_260_Lake Side 03.mp4,deletion,Frame-Deletion,340,161,260,276,81.18,28
+Frame-Deletion/100_Del_171_270_Lake View 01.mp4,deletion,Frame-Deletion,500,171,270,436,87.2,48
+Frame-Deletion/100_Del_176_275_Signal 04.mp4,deletion,Frame-Deletion,300,176,275,236,78.67,22
+Frame-Deletion/100_Del_271_370_Laces_knot.mp4,deletion,Frame-Deletion,469,271,370,405,86.35,43
+Frame-Deletion/100_Del_331_430_Train Track 01.mp4,deletion,Frame-Deletion,500,331,430,436,87.2,48
+Frame-Deletion/110_Del_051_160_Aqarium01.mp4,deletion,Frame-Deletion,490,51,160,426,86.94,48
+Frame-Deletion/110_Del_071_180_Train Track 02.mp4,deletion,Frame-Deletion,910,71,180,846,92.97,99
+Frame-Deletion/110_Del_101_210_Moving Fish 01.mp4,deletion,Frame-Deletion,590,101,210,526,89.15,59
+Frame-Deletion/110_Del_151_260_Laces_knot.mp4,deletion,Frame-Deletion,459,151,260,395,86.06,42
+Frame-Deletion/110_Del_171_280_Train Track 01.mp4,deletion,Frame-Deletion,490,171,280,426,86.94,47
+Frame-Deletion/110_Del_251_360_Aquarium02.mp4,deletion,Frame-Deletion,310,251,360,246,79.35,24
+Frame-Deletion/120_Del_106_225_Passing man 02.mp4,deletion,Frame-Deletion,146,106,225,82,56.16,6
+Frame-Deletion/120_Del_131_250_Pegions 02.mp4,deletion,Frame-Deletion,330,131,250,266,80.61,27
+Frame-Deletion/120_Del_151_270_CCTV Red Car 02.mp4,deletion,Frame-Deletion,210,151,270,146,69.52,11
+Frame-Deletion/120_Del_191_310_Laces_knot.mp4,deletion,Frame-Deletion,449,191,310,385,85.75,41
+Frame-Deletion/120_Del_211_330_Lake Side 03.mp4,deletion,Frame-Deletion,320,211,330,256,80.0,25
+Frame-Deletion/130_Del_061_190_Lake View 01.mp4,deletion,Frame-Deletion,470,61,190,406,86.38,44
+Frame-Deletion/130_Del_081_210_Signal 05.mp4,deletion,Frame-Deletion,295,81,210,231,78.31,22
+Frame-Deletion/130_Del_081_210_Train Track 02.mp4,deletion,Frame-Deletion,890,81,210,826,92.81,97
+Frame-Deletion/130_Del_101_230_Aqarium01.mp4,deletion,Frame-Deletion,470,101,230,406,86.38,44
+Frame-Deletion/130_Del_201_330_Signal 05.mp4,deletion,Frame-Deletion,295,201,330,231,78.31,22
+Frame-Deletion/130_Del_221_350_Signal 04.mp4,deletion,Frame-Deletion,270,221,350,206,76.3,20
+Frame-Deletion/130_Del_231_360_Park 02.mp4,deletion,Frame-Deletion,500,231,360,436,87.2,47
+Frame-Deletion/140_Del_023_162_Professor Hands 01.mp4,deletion,Frame-Deletion,560,23,162,506,90.36,60
+Frame-Deletion/140_Del_112_251_Passing man 02.mp4,deletion,Frame-Deletion,126,112,251,79,62.7,6
+Frame-Deletion/140_Del_141_280_Signal 05.mp4,deletion,Frame-Deletion,285,141,280,221,77.54,21
+Frame-Deletion/140_Del_201_340_Laces_knot.mp4,deletion,Frame-Deletion,429,201,340,365,85.08,39
+Frame-Deletion/140_Del_211_350_Aquarium02.mp4,deletion,Frame-Deletion,280,211,350,216,77.14,20
+Frame-Deletion/140_Del_296_435_Street view 04.mp4,deletion,Frame-Deletion,520,296,435,456,87.69,50
+Frame-Deletion/140_Del_351_490_Turn 01.mp4,deletion,Frame-Deletion,634,351,490,570,89.91,64
+Frame-Deletion/150_Del_051_200_Waterfall 03.mp4,deletion,Frame-Deletion,750,51,200,686,91.47,80
+Frame-Deletion/150_Del_087_236_Signal 04.mp4,deletion,Frame-Deletion,250,87,236,186,74.4,16
+Frame-Deletion/150_Del_221_370_Aqarium01.mp4,deletion,Frame-Deletion,450,221,370,386,85.78,41
+Frame-Deletion/150_Del_251_400_Lake View 01.mp4,deletion,Frame-Deletion,450,251,400,386,85.78,42
+Frame-Deletion/160_Del_031_190_Professor Hands 02.mp4,deletion,Frame-Deletion,331,31,190,269,81.27,30
+Frame-Deletion/160_Del_086_245_Passing man 02.mp4,deletion,Frame-Deletion,106,86,245,53,50.0,3
+Frame-Deletion/160_Del_432_591_Street Night View 01.mp4,deletion,Frame-Deletion,590,432,591,526,89.15,58
+Frame-Deletion/170_Del_051_220_Passing man 02.mp4,deletion,Frame-Deletion,96,51,220,32,33.33,0
+Frame-Deletion/170_Del_071_240_Highway 03.mp4,deletion,Frame-Deletion,550,71,240,486,88.36,54
+Frame-Deletion/170_Del_131_300_Park 03.mp4,deletion,Frame-Deletion,370,131,300,306,82.7,32
+Frame-Deletion/170_Del_161_330_Laces_knot.mp4,deletion,Frame-Deletion,399,161,330,335,83.96,35
+Frame-Deletion/170_Del_201_370_Park 02.mp4,deletion,Frame-Deletion,460,201,370,396,86.09,43
+Frame-Deletion/170_Del_211_380_Moving Fish 01.mp4,deletion,Frame-Deletion,530,211,380,466,87.92,52
+Frame-Deletion/180_Del_041_220_Passing man 02.mp4,deletion,Frame-Deletion,86,41,220,22,25.58,0
+Frame-Deletion/180_Del_141_320_Pegions 02.mp4,deletion,Frame-Deletion,270,141,320,206,76.3,19
+Frame-Deletion/180_Del_171_350_Aquarium02.mp4,deletion,Frame-Deletion,240,171,350,176,73.33,15
+Frame-Deletion/180_Del_191_370_Lake View 01.mp4,deletion,Frame-Deletion,420,191,370,356,84.76,37
+Frame-Deletion/180_Del_351_530_Aqarium01.mp4,deletion,Frame-Deletion,420,351,530,356,84.76,37
+Frame-Deletion/180_Del_413_592_Street Night View 01.mp4,deletion,Frame-Deletion,570,413,592,506,88.77,56
+Frame-Deletion/190_Del_141_330_Train Track 03.mp4,deletion,Frame-Deletion,350,141,330,286,81.71,29
+Frame-Deletion/190_Del_198_387_Turn 03.mp4,deletion,Frame-Deletion,390,198,387,326,83.59,34
+Frame-Deletion/200_Del_031_230_Professor Hands 01.mp4,deletion,Frame-Deletion,500,31,230,438,87.6,51
+Frame-Deletion/200_Del_038_237_Street view 01.mp4,deletion,Frame-Deletion,610,38,237,546,89.51,64
+Frame-Deletion/200_Del_041_240_Professor Hands 02.mp4,deletion,Frame-Deletion,291,41,240,227,78.01,24
+Frame-Deletion/200_Del_211_410_Waterfall 03.mp4,deletion,Frame-Deletion,700,211,410,636,90.86,73
+Frame-Deletion/210_Del_081_290_RedBuilding 02.mp4,deletion,Frame-Deletion,210,81,290,146,69.52,12
+Frame-Deletion/210_Del_091_300_Aquarium02.mp4,deletion,Frame-Deletion,210,91,300,146,69.52,12
+Frame-Deletion/210_Del_211_420_Park 03.mp4,deletion,Frame-Deletion,330,211,420,266,80.61,27
+Frame-Deletion/220_Del_081_300_RedBuilding 02.mp4,deletion,Frame-Deletion,200,81,300,136,68.0,11
+Frame-Deletion/220_Del_164_383_Highway 03.mp4,deletion,Frame-Deletion,500,164,383,436,87.2,48
+Frame-Deletion/220_Del_261_480_Aqarium01.mp4,deletion,Frame-Deletion,380,261,480,316,83.16,33
+Frame-Deletion/220_Del_301_520_Moving Fish 01.mp4,deletion,Frame-Deletion,480,301,520,416,86.67,45
+Frame-Deletion/225_Del_101_325_Turn 02.mp4,deletion,Frame-Deletion,285,101,325,221,77.54,21
+Frame-Deletion/240_Del_131_370_Train Track 03.mp4,deletion,Frame-Deletion,300,131,370,236,78.67,23
+Frame-Deletion/310_Del_351_660_Moving Fish 01.mp4,deletion,Frame-Deletion,390,351,660,326,83.59,36
+Frame-Deletion/370_Del_601_970_Lake View 03.mp4,deletion,Frame-Deletion,935,601,970,871,93.16,102
+Frame-Deletion/400_Del_651_1050_Lake View 03.mp4,deletion,Frame-Deletion,905,651,1050,841,92.93,98
+Frame-Deletion/410_Del_336_745_RedBuilding 01.mp4,deletion,Frame-Deletion,370,336,745,306,82.7,34
+Frame-Duplication/010_Dup_061_070_CCTV Customer Footage(E).mp4,duplication,Frame-Duplication,113,61,70,39,34.51,0
+Frame-Duplication/010_Dup_062_071_Shop Banners.mp4,duplication,Frame-Duplication,109,62,71,35,32.11,0
+Frame-Duplication/010_Dup_064_073_CCTV Street Footage(N).mp4,duplication,Frame-Duplication,128,64,73,54,42.19,0
+Frame-Duplication/010_Dup_065_074_CCTV Customer Shoes(M).mp4,duplication,Frame-Duplication,119,65,74,45,37.82,1
+Frame-Duplication/010_Dup_076_085_Children.mp4,duplication,Frame-Duplication,132,76,85,58,43.94,2
+Frame-Duplication/010_Dup_077_086_CCTV Bikes in Fog.mp4,duplication,Frame-Duplication,150,77,86,76,50.67,3
+Frame-Duplication/010_Dup_093_102_CCTV Moving Vehicles(M).mp4,duplication,Frame-Duplication,176,93,102,102,57.95,6
+Frame-Duplication/010_Dup_102_111_CCTV Moving Person(N).mp4,duplication,Frame-Duplication,132,102,111,69,52.27,5
+Frame-Duplication/010_Dup_103_112_CCTV Bikes in Fog.mp4,duplication,Frame-Duplication,161,103,112,87,54.04,5
+Frame-Duplication/010_Dup_117_126_Door Opening(N).mp4,duplication,Frame-Duplication,260,117,126,186,71.54,16
+Frame-Duplication/010_Dup_141_150_Office View.mp4,duplication,Frame-Duplication,162,141,150,108,66.67,10
+Frame-Duplication/010_Dup_141_150_Oil Tanker.mov,duplication,Frame-Duplication,238,141,150,164,68.91,14
+Frame-Duplication/010_Dup_144_153_Canal View.mp4,duplication,Frame-Duplication,228,144,153,154,67.54,12
+Frame-Duplication/010_Dup_144_153_Street View(N).mp4,duplication,Frame-Duplication,225,144,153,151,67.11,12
+Frame-Duplication/010_Dup_146_155_Calling Person(M).mp4,duplication,Frame-Duplication,207,146,155,133,64.25,11
+Frame-Duplication/010_Dup_151_160_Black Car.avi,duplication,Frame-Duplication,240,151,160,166,69.17,14
+Frame-Duplication/010_Dup_151_160_Traffic.mov,duplication,Frame-Duplication,199,151,160,125,62.81,11
+Frame-Duplication/010_Dup_151_160_White Car.mov,duplication,Frame-Duplication,268,151,160,194,72.39,17
+Frame-Duplication/010_Dup_153_162_Slides.mp4,duplication,Frame-Duplication,229,153,162,155,67.69,13
+Frame-Duplication/010_Dup_179_188_Customer Dealing(E).mp4,duplication,Frame-Duplication,301,179,188,227,75.42,22
+Frame-Duplication/010_Dup_183_192_Flying Birds.mp4,duplication,Frame-Duplication,261,183,192,187,71.65,16
+Frame-Duplication/010_Dup_191_200_Picture.avi,duplication,Frame-Duplication,267,191,200,193,72.28,17
+Frame-Duplication/010_Dup_194_203_Moving Vehicle(E).mp4,duplication,Frame-Duplication,309,194,203,235,76.05,23
+Frame-Duplication/010_Dup_201_210_Standing Person.avi,duplication,Frame-Duplication,231,201,210,168,72.73,18
+Frame-Duplication/015_Dup_018_032_CCTV Customer Footage(E).mp4,duplication,Frame-Duplication,118,18,32,54,45.76,3
+Frame-Duplication/015_Dup_034_048_Flying Birds.mp4,duplication,Frame-Duplication,266,34,48,187,70.3,20
+Frame-Duplication/015_Dup_036_050_Street View(N).mp4,duplication,Frame-Duplication,230,36,50,151,65.65,15
+Frame-Duplication/015_Dup_059_073_White Car.mov,duplication,Frame-Duplication,273,59,73,194,71.06,18
+Frame-Duplication/015_Dup_063_077_Customer Dealing(E).mp4,duplication,Frame-Duplication,306,63,77,227,74.18,21
+Frame-Duplication/015_Dup_064_078_CCTV Customer Shoes(M).mp4,duplication,Frame-Duplication,124,64,78,45,36.29,0
+Frame-Duplication/015_Dup_066_080_CCTV Street Footage(N).mp4,duplication,Frame-Duplication,133,66,80,54,40.6,1
+Frame-Duplication/015_Dup_072_085_Shop Banners.mp4,duplication,Frame-Duplication,114,72,85,39,34.21,1
+Frame-Duplication/015_Dup_073_087_CCTV Moving Person(N).mp4,duplication,Frame-Duplication,137,73,87,58,42.34,2
+Frame-Duplication/015_Dup_075_089_CCTV Bikes in Fog.mp4,duplication,Frame-Duplication,166,75,89,87,52.41,4
+Frame-Duplication/015_Dup_077_091_CCTV Bikes in Fog.mp4,duplication,Frame-Duplication,155,77,91,76,49.03,3
+Frame-Duplication/015_Dup_079_092_Children.mp4,duplication,Frame-Duplication,137,79,92,59,43.07,2
+Frame-Duplication/015_Dup_099_113_CCTV Moving Vehicles(M).mp4,duplication,Frame-Duplication,181,99,113,102,56.35,6
+Frame-Duplication/015_Dup_119_133_Water Glass.mp4,duplication,Frame-Duplication,210,119,133,131,62.38,9
+Frame-Duplication/015_Dup_120_134_Office View.mp4,duplication,Frame-Duplication,218,120,134,139,63.76,10
+Frame-Duplication/015_Dup_121_135_Door Opening(N).mp4,duplication,Frame-Duplication,265,121,135,186,70.19,17
+Frame-Duplication/015_Dup_122_136_Oil Tanker.mov,duplication,Frame-Duplication,243,122,136,164,67.49,14
+Frame-Duplication/015_Dup_129_143_Traffic.mov,duplication,Frame-Duplication,204,129,143,125,61.27,9
+Frame-Duplication/015_Dup_131_145_Calling Person(M).mp4,duplication,Frame-Duplication,212,131,145,133,62.74,10
+Frame-Duplication/015_Dup_143_157_Black Car.avi,duplication,Frame-Duplication,245,143,157,166,67.76,14
+Frame-Duplication/015_Dup_150_164_Slides.mp4,duplication,Frame-Duplication,234,150,164,155,66.24,12
+Frame-Duplication/015_Dup_158_172_Canal View.mp4,duplication,Frame-Duplication,233,158,172,154,66.09,12
+Frame-Duplication/015_Dup_171_185_Picture.avi,duplication,Frame-Duplication,272,171,185,193,70.96,17
+Frame-Duplication/015_Dup_171_185_Standing Person.avi,duplication,Frame-Duplication,236,171,185,157,66.53,14
+Frame-Duplication/015_Dup_210_224_Moving Vehicle(E).mp4,duplication,Frame-Duplication,314,210,224,235,74.84,23
+Frame-Duplication/020_Dup_019_038_CCTV Moving Person(N).mp4,duplication,Frame-Duplication,125,19,38,55,44.0,3
+Frame-Duplication/020_Dup_045_064106_126_CCTV Bikes in Fog.mp4,duplication,Frame-Duplication,160,45,64,76,47.5,5
+Frame-Duplication/020_Dup_051_070_CCTV Customer Footage(E).mp4,duplication,Frame-Duplication,123,51,70,39,31.71,0
+Frame-Duplication/020_Dup_077_096_CCTV Customer Shoes(M).mp4,duplication,Frame-Duplication,129,77,96,45,34.88,2
+Frame-Duplication/020_Dup_083_102_CCTV Moving Person(N).mp4,duplication,Frame-Duplication,142,83,102,58,40.85,3
+Frame-Duplication/020_Dup_089_106_Shop Banners.mp4,duplication,Frame-Duplication,118,89,106,56,47.46,4
+Frame-Duplication/020_Dup_102_121_CCTV Bikes in Fog.mp4,duplication,Frame-Duplication,171,102,121,87,50.88,5
+Frame-Duplication/020_Dup_105_124_CCTV Moving Vehicles(M).mp4,duplication,Frame-Duplication,186,105,124,102,54.84,6
+Frame-Duplication/020_Dup_107_126_CCTV Street Footage(N).mp4,duplication,Frame-Duplication,138,107,126,74,53.62,6
+Frame-Duplication/020_Dup_126_145_Office View.mp4,duplication,Frame-Duplication,223,126,145,139,62.33,10
+Frame-Duplication/020_Dup_126_145_Oil Tanker.mov,duplication,Frame-Duplication,248,126,145,164,66.13,13
+Frame-Duplication/020_Dup_129_148_Door Opening(N).mp4,duplication,Frame-Duplication,270,129,148,186,68.89,17
+Frame-Duplication/020_Dup_133_153_Street View(N).mp4,duplication,Frame-Duplication,235,133,153,150,63.83,12
+Frame-Duplication/020_Dup_136_155_Canal View.mp4,duplication,Frame-Duplication,237,136,155,153,64.56,12
+Frame-Duplication/020_Dup_151_170_Calling Person(M).mp4,duplication,Frame-Duplication,217,151,170,133,61.29,11
+Frame-Duplication/020_Dup_151_170_Standing Person.avi,duplication,Frame-Duplication,241,151,170,157,65.15,12
+Frame-Duplication/020_Dup_154_173_Slides.mp4,duplication,Frame-Duplication,239,154,173,155,64.85,13
+Frame-Duplication/020_Dup_171_190_White Car.mov,duplication,Frame-Duplication,278,171,190,194,69.78,18
+Frame-Duplication/020_Dup_176_195_Traffic.mov,duplication,Frame-Duplication,209,176,195,143,68.42,14
+Frame-Duplication/020_Dup_181_200_Black Car.avi,duplication,Frame-Duplication,250,181,200,166,66.4,15
+Frame-Duplication/020_Dup_181_200_Picture.avi,duplication,Frame-Duplication,277,181,200,193,69.68,17
+Frame-Duplication/020_Dup_183_202_Flying Birds.mp4,duplication,Frame-Duplication,271,183,202,187,69.0,16
+Frame-Duplication/020_Dup_222_241_Customer Dealing(E).mp4,duplication,Frame-Duplication,311,222,241,227,72.99,21
+Frame-Duplication/020_Dup_230_249_Moving Vehicle(E).mp4,duplication,Frame-Duplication,319,230,249,235,73.67,22
+Frame-Duplication/025_Dup_015_039_CCTV Customer Footage(E).mp4,duplication,Frame-Duplication,128,15,39,57,44.53,4
+Frame-Duplication/025_Dup_056_080_Flying Birds.mp4,duplication,Frame-Duplication,276,56,80,187,67.75,17
+Frame-Duplication/025_Dup_063_087_Customer Dealing(E).mp4,duplication,Frame-Duplication,316,63,87,227,71.84,21
+Frame-Duplication/025_Dup_077_101_CCTV Bikes in Fog.mp4,duplication,Frame-Duplication,165,77,101,76,46.06,3
+Frame-Duplication/025_Dup_080_104_CCTV Street Footage(N).mp4,duplication,Frame-Duplication,143,80,104,54,37.76,2
+Frame-Duplication/025_Dup_081_105_CCTV Customer Shoes(M).mp4,duplication,Frame-Duplication,134,81,105,48,35.82,3
+Frame-Duplication/025_Dup_086_108_Shop Banners.mp4,duplication,Frame-Duplication,123,86,108,53,43.09,3
+Frame-Duplication/025_Dup_087_111_CCTV Moving Person(N).mp4,duplication,Frame-Duplication,147,87,111,58,39.46,3
+Frame-Duplication/025_Dup_090_114_CCTV Bikes in Fog.mp4,duplication,Frame-Duplication,176,90,114,87,49.43,4
+Frame-Duplication/025_Dup_098_122_Door Opening(N).mp4,duplication,Frame-Duplication,275,98,122,186,67.64,17
+Frame-Duplication/025_Dup_101_123_Children.mp4,duplication,Frame-Duplication,146,101,123,68,46.58,5
+Frame-Duplication/025_Dup_104_128_White Car.mov,duplication,Frame-Duplication,283,104,128,194,68.55,17
+Frame-Duplication/025_Dup_128_152_CCTV Moving Vehicles(M).mp4,duplication,Frame-Duplication,191,128,152,102,53.4,8
+Frame-Duplication/025_Dup_128_152_Calling Person(M).mp4,duplication,Frame-Duplication,222,128,152,133,59.91,9
+Frame-Duplication/025_Dup_132_156_Street View(N).mp4,duplication,Frame-Duplication,240,132,156,151,62.92,12
+Frame-Duplication/025_Dup_135_159_Oil Tanker.mov,duplication,Frame-Duplication,253,135,159,164,64.82,13
+Frame-Duplication/025_Dup_136_160_Office View.mp4,duplication,Frame-Duplication,228,136,160,139,60.96,10
+Frame-Duplication/025_Dup_148_172_Traffic.mov,duplication,Frame-Duplication,214,148,172,125,58.41,11
+Frame-Duplication/025_Dup_165_189_Black Car.avi,duplication,Frame-Duplication,255,165,189,166,65.1,14
+Frame-Duplication/025_Dup_171_195_Slides.mp4,duplication,Frame-Duplication,244,171,195,155,63.52,14
+Frame-Duplication/025_Dup_174_198_Standing Person.avi,duplication,Frame-Duplication,246,174,198,157,63.82,14
+Frame-Duplication/025_Dup_178_202_Canal View.mp4,duplication,Frame-Duplication,243,178,202,154,63.37,15
+Frame-Duplication/025_Dup_205_229_Picture.avi,duplication,Frame-Duplication,282,205,229,193,68.44,18
+Frame-Duplication/025_Dup_242_266_Moving Vehicle(E).mp4,duplication,Frame-Duplication,324,242,266,235,72.53,23
+Frame-Duplication/030_Dup_076_105_CCTV Customer Shoes(M).mp4,duplication,Frame-Duplication,139,76,105,45,32.37,2
+Frame-Duplication/030_Dup_079_109_CCTV Customer Footage(E).mp4,duplication,Frame-Duplication,133,79,109,46,34.59,2
+Frame-Duplication/030_Dup_092_119_Children.mp4,duplication,Frame-Duplication,151,92,119,59,39.07,4
+Frame-Duplication/030_Dup_093_123_CCTV Street Footage(N).mp4,duplication,Frame-Duplication,148,93,123,60,40.54,4
+Frame-Duplication/030_Dup_094_120_Shop Banners.mp4,duplication,Frame-Duplication,128,94,120,61,47.66,4
+Frame-Duplication/030_Dup_109_138_CCTV Moving Person(N).mp4,duplication,Frame-Duplication,152,109,138,76,50.0,6
+Frame-Duplication/030_Dup_110_139_CCTV Bikes in Fog.mp4,duplication,Frame-Duplication,181,110,139,87,48.07,6
+Frame-Duplication/030_Dup_117_146_CCTV Moving Vehicles(M).mp4,duplication,Frame-Duplication,196,117,146,102,52.04,7
+Frame-Duplication/030_Dup_121_150_Oil Tanker.mov,duplication,Frame-Duplication,258,121,150,164,63.57,14
+Frame-Duplication/030_Dup_135_164_Door Opening(N).mp4,duplication,Frame-Duplication,280,135,164,186,66.43,16
+Frame-Duplication/030_Dup_136_165_Office View.mp4,duplication,Frame-Duplication,233,136,165,139,59.66,10
+Frame-Duplication/030_Dup_144_173_Canal View.mp4,duplication,Frame-Duplication,248,144,173,154,62.1,12
+Frame-Duplication/030_Dup_148_177_Calling Person(M).mp4,duplication,Frame-Duplication,227,148,177,133,58.59,11
+Frame-Duplication/030_Dup_154_183_Street View(N).mp4,duplication,Frame-Duplication,245,154,183,151,61.63,12
+Frame-Duplication/030_Dup_161_190_Traffic.mov,duplication,Frame-Duplication,219,161,190,128,58.45,13
+Frame-Duplication/030_Dup_171_200_Black Car.avi,duplication,Frame-Duplication,260,171,200,166,63.85,14
+Frame-Duplication/030_Dup_171_200_Picture.avi,duplication,Frame-Duplication,287,171,200,193,67.25,17
+Frame-Duplication/030_Dup_183_212_Slides.mp4,duplication,Frame-Duplication,249,183,212,155,62.25,15
+Frame-Duplication/030_Dup_191_220_Standing Person.avi,duplication,Frame-Duplication,251,191,220,158,62.95,16
+Frame-Duplication/030_Dup_198_227_Flying Birds.mp4,duplication,Frame-Duplication,281,198,227,187,66.55,17
+Frame-Duplication/030_Dup_206_235_Customer Dealing (E).mp4,duplication,Frame-Duplication,321,206,235,227,70.72,21
+Frame-Duplication/030_Dup_220_249_Moving Vehicle(E).mp4,duplication,Frame-Duplication,329,220,249,235,71.43,23
+Frame-Duplication/030_Dup_251_280_White Car.mov,duplication,Frame-Duplication,288,251,280,218,75.69,24
+Frame-Duplication/035_Dup_030_064_CCTV Customer Footage(E).mp4,duplication,Frame-Duplication,138,30,64,42,30.43,2
+Frame-Duplication/035_Dup_051_085_Flying Birds.mp4,duplication,Frame-Duplication,286,51,85,187,65.38,18
+Frame-Duplication/035_Dup_059_093_Customer Dealing(E).mp4,duplication,Frame-Duplication,326,59,93,227,69.63,22
+Frame-Duplication/035_Dup_074_108_Street View(N).mp4,duplication,Frame-Duplication,250,74,108,151,60.4,12
+Frame-Duplication/035_Dup_077_111_CCTV Bikes in Fog.mp4,duplication,Frame-Duplication,175,77,111,76,43.43,3
+Frame-Duplication/035_Dup_077_111_White Car.mov,duplication,Frame-Duplication,293,77,111,194,66.21,17
+Frame-Duplication/035_Dup_092_123_Shop Banners.mp4,duplication,Frame-Duplication,132,92,123,59,44.7,4
+Frame-Duplication/035_Dup_095_129_CCTV Moving Person(N).mp4,duplication,Frame-Duplication,157,95,129,62,39.49,4
+Frame-Duplication/035_Dup_100_134_CCTV Customer Shoes(M).mp4,duplication,Frame-Duplication,144,100,134,67,46.53,5
+Frame-Duplication/035_Dup_102_133_Children.mp4,duplication,Frame-Duplication,156,102,133,69,44.23,5
+Frame-Duplication/035_Dup_111_145_CCTV Street Footage(N).mp4,duplication,Frame-Duplication,153,111,145,78,50.98,6
+Frame-Duplication/035_Dup_124_159_CCTV Bikes in Fog.mp4,duplication,Frame-Duplication,186,124,159,91,48.92,8
+Frame-Duplication/035_Dup_132_166_CCTV Moving Vehicles(M).mp4,duplication,Frame-Duplication,201,132,166,102,50.75,9
+Frame-Duplication/035_Dup_137_172_Canal View.mp4,duplication,Frame-Duplication,253,137,172,153,60.47,13
+Frame-Duplication/035_Dup_144_178_Calling Person(M).mp4,duplication,Frame-Duplication,232,144,178,133,57.33,10
+Frame-Duplication/035_Dup_147_181_Oil Tanker.mov,duplication,Frame-Duplication,263,147,181,164,62.36,14
+Frame-Duplication/035_Dup_152_186_Door Opening(N).mp4,duplication,Frame-Duplication,285,152,186,186,65.26,16
+Frame-Duplication/035_Dup_156_190_Traffic.mov,duplication,Frame-Duplication,224,156,190,125,55.8,12
+Frame-Duplication/035_Dup_165_199_Office View.mp4,duplication,Frame-Duplication,238,165,199,139,58.4,13
+Frame-Duplication/035_Dup_165_199_Slides.mp4,duplication,Frame-Duplication,254,165,199,155,61.02,13
+Frame-Duplication/035_Dup_169_203_Black Car.avi,duplication,Frame-Duplication,265,169,203,166,62.64,14
+Frame-Duplication/035_Dup_174_208_Standing Person.avi,duplication,Frame-Duplication,256,174,208,157,61.33,14
+Frame-Duplication/035_Dup_222_256_Picture.avi,duplication,Frame-Duplication,292,222,256,193,66.1,20
+Frame-Duplication/035_Dup_253_287_Moving Vehicle(E).mp4,duplication,Frame-Duplication,334,253,287,235,70.36,24
+Frame-Duplication/040_Dup_077_116_CCTV Bikes in Fog.mp4,duplication,Frame-Duplication,180,77,116,76,42.22,3
+Frame-Duplication/040_Dup_089_128_CCTV Customer Footage(E).mp4,duplication,Frame-Duplication,143,89,128,56,39.16,4
+Frame-Duplication/040_Dup_090_129_CCTV Customer Shoes(M).mp4,duplication,Frame-Duplication,149,90,129,57,38.26,4
+Frame-Duplication/040_Dup_091_130_Train Track 01.mp4,duplication,Frame-Duplication,640,91,130,536,83.75,60
+Frame-Duplication/040_Dup_098_134_Shop Banners.mp4,duplication,Frame-Duplication,137,98,134,65,47.45,5
+Frame-Duplication/040_Dup_103_142_CCTV Moving Person(N).mp4,duplication,Frame-Duplication,162,103,142,70,43.21,5
+Frame-Duplication/040_Dup_105_144_Water 02.mp4,duplication,Frame-Duplication,390,105,144,286,73.33,29
+Frame-Duplication/040_Dup_107_146_CCTV Street Footage(N).mp4,duplication,Frame-Duplication,158,107,146,74,46.84,6
+Frame-Duplication/040_Dup_111_147_Children.mp4,duplication,Frame-Duplication,160,111,147,78,48.75,6
+Frame-Duplication/040_Dup_111_151_CCTV Bikes in Fog.mp4,duplication,Frame-Duplication,191,111,151,86,45.03,6
+Frame-Duplication/040_Dup_129_168_CCTV Moving Vehicles(M).mp4,duplication,Frame-Duplication,206,129,168,102,49.51,9
+Frame-Duplication/040_Dup_137_176_Office View.mp4,duplication,Frame-Duplication,243,137,176,139,57.2,11
+Frame-Duplication/040_Dup_141_180_Passing man 02.mp4,duplication,Frame-Duplication,306,141,180,202,66.01,18
+Frame-Duplication/040_Dup_151_190_Traffic.mov,duplication,Frame-Duplication,229,151,190,125,54.59,11
+Frame-Duplication/040_Dup_161_200_Black Car.avi,duplication,Frame-Duplication,270,161,200,166,61.48,14
+Frame-Duplication/040_Dup_161_200_Picture.avi,duplication,Frame-Duplication,297,161,200,193,64.98,18
+Frame-Duplication/040_Dup_163_202_Calling Person(M).mp4,duplication,Frame-Duplication,237,163,202,133,56.12,13
+Frame-Duplication/040_Dup_164_203_Canal View.mp4,duplication,Frame-Duplication,258,164,203,154,59.69,13
+Frame-Duplication/040_Dup_164_203_Street View(N).mp4,duplication,Frame-Duplication,255,164,203,151,59.22,13
+Frame-Duplication/040_Dup_167_206_Door Opening(N).mp4,duplication,Frame-Duplication,290,167,206,186,64.14,16
+Frame-Duplication/040_Dup_176_215_Oil Tanker.mov,duplication,Frame-Duplication,268,176,215,164,61.19,14
+Frame-Duplication/040_Dup_183_222_Slides.mp4,duplication,Frame-Duplication,259,183,222,155,59.85,15
+Frame-Duplication/040_Dup_196_235_Standing Person.avi,duplication,Frame-Duplication,261,196,235,163,62.45,17
+Frame-Duplication/040_Dup_204_244_Moving Vehicle(E).mp4,duplication,Frame-Duplication,339,204,244,234,69.03,22
+Frame-Duplication/040_Dup_213_252_Flying Birds.mp4,duplication,Frame-Duplication,291,213,252,187,64.26,19
+Frame-Duplication/040_Dup_226_265_White Car.mov,duplication,Frame-Duplication,298,226,265,194,65.1,21
+Frame-Duplication/040_Dup_230_269_Customer Dealing(E).mp4,duplication,Frame-Duplication,331,230,269,227,68.58,21
+Frame-Duplication/045_Dup_015_059_CCTV Customer Footage(E).mp4,duplication,Frame-Duplication,148,15,59,57,38.51,4
+Frame-Duplication/045_Dup_048_092_Flying Birds.mp4,duplication,Frame-Duplication,297,48,92,188,63.3,18
+Frame-Duplication/045_Dup_053_098_Street View(N).mp4,duplication,Frame-Duplication,260,53,98,150,57.69,13
+Frame-Duplication/045_Dup_061_105_Customer Dealing(E).mp4,duplication,Frame-Duplication,336,61,105,227,67.56,21
+Frame-Duplication/045_Dup_077_121_CCTV Bikes in Fog.mp4,duplication,Frame-Duplication,185,77,121,76,41.08,3
+Frame-Duplication/045_Dup_081_125_CCTV Moving Person(N).mp4,duplication,Frame-Duplication,167,81,125,58,34.73,3
+Frame-Duplication/045_Dup_091_135_CCTV Customer Shoes(M).mp4,duplication,Frame-Duplication,154,91,135,58,37.66,4
+Frame-Duplication/045_Dup_095_139_White Car.mov,duplication,Frame-Duplication,303,95,139,194,64.03,17
+Frame-Duplication/045_Dup_097_138_Shop Banners.mp4,duplication,Frame-Duplication,141,97,138,64,45.39,5
+Frame-Duplication/045_Dup_108_147_Children.mp4,duplication,Frame-Duplication,165,108,147,75,45.45,6
+Frame-Duplication/045_Dup_112_156_CCTV Street Footage(N).mp4,duplication,Frame-Duplication,163,112,156,79,48.47,6
+Frame-Duplication/045_Dup_128_172_CCTV Moving Vehicles(M).mp4,duplication,Frame-Duplication,211,128,172,102,48.34,8
+Frame-Duplication/045_Dup_130_174_CCTV Bikes in Fog.mp4,duplication,Frame-Duplication,196,130,174,97,49.49,9
+Frame-Duplication/045_Dup_139_183_Calling Person(M).mp4,duplication,Frame-Duplication,242,139,183,133,54.96,10
+Frame-Duplication/045_Dup_142_186_Office View.mp4,duplication,Frame-Duplication,248,142,186,139,56.05,10
+Frame-Duplication/045_Dup_143_187_Traffic.mov,duplication,Frame-Duplication,234,143,187,125,53.42,10
+Frame-Duplication/045_Dup_170_214_Slides.mp4,duplication,Frame-Duplication,264,170,214,155,58.71,14
+Frame-Duplication/045_Dup_182_226_Oil Tanker.mov,duplication,Frame-Duplication,273,182,226,164,60.07,15
+Frame-Duplication/045_Dup_185_229_Standing.avi,duplication,Frame-Duplication,266,185,229,157,59.02,16
+Frame-Duplication/045_Dup_188_232_Canal View.mp4,duplication,Frame-Duplication,263,188,232,155,58.94,16
+Frame-Duplication/045_Dup_191_235_Black Car.avi,duplication,Frame-Duplication,275,191,235,166,60.36,16
+Frame-Duplication/045_Dup_192_236_Door Opening(N).mp4,duplication,Frame-Duplication,295,192,236,186,63.05,16
+Frame-Duplication/045_Dup_224_268_Picture.avi,duplication,Frame-Duplication,302,224,268,193,63.91,20
+Frame-Duplication/045_Dup_280_324_Moving Vehicle(E).mp4,duplication,Frame-Duplication,345,280,324,247,71.59,27
+Frame-Duplication/050_Dup_016_065_Signal 04.mp4,duplication,Frame-Duplication,450,16,65,353,78.44,41
+Frame-Duplication/050_Dup_020_069_CCTV Customer Footage(E).mp4,duplication,Frame-Duplication,153,20,69,52,33.99,3
+Frame-Duplication/050_Dup_021_070_RedBuilding 02.mp4,duplication,Frame-Duplication,470,21,70,368,78.3,43
+Frame-Duplication/050_Dup_054_103_Flying Birds.mp4,duplication,Frame-Duplication,302,54,103,188,62.25,17
+Frame-Duplication/050_Dup_071_120_Passing man 02.mp4,duplication,Frame-Duplication,316,71,120,202,63.92,18
+Frame-Duplication/050_Dup_071_120_White Car.mov,duplication,Frame-Duplication,308,71,120,194,62.99,17
+Frame-Duplication/050_Dup_077_126_CCTV Bikes in Fog.mp4,duplication,Frame-Duplication,190,77,126,76,40.0,3
+Frame-Duplication/050_Dup_094_139_Shop Banners.mp4,duplication,Frame-Duplication,146,94,139,61,41.78,4
+Frame-Duplication/050_Dup_102_151_CCTV Customer Shoes(M).mp4,duplication,Frame-Duplication,159,102,151,69,43.4,5
+Frame-Duplication/050_Dup_110_156_Children.mp4,duplication,Frame-Duplication,170,110,156,77,45.29,6
+Frame-Duplication/050_Dup_115_164_CCTV Street Footage(N).mp4,duplication,Frame-Duplication,168,115,164,82,48.81,7
+Frame-Duplication/050_Dup_116_165_CCTV Moving Person(N).mp4,duplication,Frame-Duplication,172,116,165,83,48.26,7
+Frame-Duplication/050_Dup_126_176_CCTV Bikes in Fog.mp4,duplication,Frame-Duplication,201,126,176,93,46.27,8
+Frame-Duplication/050_Dup_147_196_CCTV Moving Vehicles(M).mp4,duplication,Frame-Duplication,216,147,196,114,52.78,11
+Frame-Duplication/050_Dup_147_196_Calling Person(M).mp4,duplication,Frame-Duplication,247,147,196,133,53.85,11
+Frame-Duplication/050_Dup_156_205_Traffic.mov,duplication,Frame-Duplication,239,156,205,125,52.3,12
+Frame-Duplication/050_Dup_159_208_Office View.mp4,duplication,Frame-Duplication,253,159,208,139,54.94,12
+Frame-Duplication/050_Dup_162_211_Oil Tanker.mov,duplication,Frame-Duplication,278,162,211,164,58.99,14
+Frame-Duplication/050_Dup_176_225_Street View(N).mp4,duplication,Frame-Duplication,265,176,225,151,56.98,14
+Frame-Duplication/050_Dup_177_226_UTurn 02.mp4,duplication,Frame-Duplication,560,177,226,446,79.64,49
+Frame-Duplication/050_Dup_178_227_Canal View.mp4,duplication,Frame-Duplication,268,178,227,154,57.46,15
+Frame-Duplication/050_Dup_191_240_Customer Dealing(E).mp4,duplication,Frame-Duplication,341,191,240,227,66.57,21
+Frame-Duplication/050_Dup_191_240_Slides.mp4,duplication,Frame-Duplication,269,191,240,158,58.74,16
+Frame-Duplication/050_Dup_203_252_Black Car.avi,duplication,Frame-Duplication,280,203,252,170,60.71,18
+Frame-Duplication/050_Dup_208_257_Picture.avi,duplication,Frame-Duplication,307,208,257,193,62.87,18
+Frame-Duplication/050_Dup_218_267_Door Opening(N).mp4,duplication,Frame-Duplication,300,218,267,186,62.0,20
+Frame-Duplication/050_Dup_218_267_Standing Person.avi,duplication,Frame-Duplication,271,218,267,185,68.27,20
+Frame-Duplication/050_Dup_226_275_Moving Vehicle(E).mp4,duplication,Frame-Duplication,350,226,275,236,67.43,23
+Frame-Duplication/050_Dup_331_380_Laces_knot.mp4,duplication,Frame-Duplication,619,331,380,505,81.58,56
+Frame-Duplication/050_Dup_391_440_Man_Crossing.mp4,duplication,Frame-Duplication,710,391,440,596,83.94,67
+Frame-Duplication/050_Dup_401_450_Lake View 01.mp4,duplication,Frame-Duplication,650,401,450,536,82.46,61
+Frame-Duplication/050_Dup_521_570_Aqarium01.mp4,duplication,Frame-Duplication,650,521,570,536,82.46,61
+Frame-Duplication/050_Dup_574_623_Professor Hands 01.mp4,duplication,Frame-Duplication,750,574,623,636,84.8,72
+Frame-Duplication/060_Dup_161_220_Passing man 02.mp4,duplication,Frame-Duplication,326,161,220,202,61.96,19
+Frame-Duplication/060_Dup_181_240_Moving Fish 02.mp4,duplication,Frame-Duplication,271,181,240,148,54.61,15
+Frame-Duplication/070_Dup_301_370_Lake View 01.mp4,duplication,Frame-Duplication,670,301,370,536,80.0,60
+Frame-Duplication/080_Dup_021_100_Moving Fish 02.mp4,duplication,Frame-Duplication,291,21,100,159,54.64,16
+Frame-Duplication/080_Dup_071_150_Signal 04.mp4,duplication,Frame-Duplication,480,71,150,336,70.0,35
+Frame-Duplication/080_Dup_101_180_Aquarium02.mp4,duplication,Frame-Duplication,500,101,180,356,71.2,38
+Frame-Duplication/080_Dup_201_280_Passing man 02.mp4,duplication,Frame-Duplication,346,201,280,202,58.38,19
+Frame-Duplication/080_Dup_281_360_Passing man 01.mp4,duplication,Frame-Duplication,381,281,360,248,65.09,28
+Frame-Duplication/080_Dup_301_380_Lake Side 03.mp4,duplication,Frame-Duplication,520,301,380,376,72.31,40
+Frame-Duplication/080_Dup_401_480_Signal 05.mp4,duplication,Frame-Duplication,505,401,480,368,72.87,43
+Frame-Duplication/080_Dup_521_600_Highway 03.mp4,duplication,Frame-Duplication,800,521,600,656,82.0,76
+Frame-Duplication/080_Dup_551_630_Swings 03.mp4,duplication,Frame-Duplication,965,551,630,821,85.08,95
+Frame-Duplication/080_Dup_631_710_Street Night View 02.mp4,duplication,Frame-Duplication,920,631,710,776,84.35,90
+Frame-Duplication/090_Dup_251_340_CCTV Red Car 02.mp4,duplication,Frame-Duplication,420,251,340,266,63.33,27
+Frame-Duplication/090_Dup_251_340_Lake View 01.mp4,duplication,Frame-Duplication,690,251,340,536,77.68,60
+Frame-Duplication/090_Dup_371_460_Laces_knot.mp4,duplication,Frame-Duplication,659,371,460,505,76.63,56
+Frame-Duplication/090_Dup_631_720_Swings 03.mp4,duplication,Frame-Duplication,975,631,720,821,84.21,95
+Frame-Duplication/100_Dup_021_120_Passing man 01.mp4,duplication,Frame-Duplication,401,21,120,249,62.09,28
+Frame-Duplication/100_Dup_051_150_Moving Fish 02.mp4,duplication,Frame-Duplication,311,51,150,147,47.27,13
+Frame-Duplication/100_Dup_061_160_Passing man 02.mp4,duplication,Frame-Duplication,366,61,160,202,55.19,18
+Frame-Duplication/100_Dup_351_450_Lake Side 03.mp4,duplication,Frame-Duplication,540,351,450,376,69.63,40
+Frame-Duplication/110_Dup_091_200_Aquarium02.mp4,duplication,Frame-Duplication,530,91,200,356,67.17,38
+Frame-Duplication/110_Dup_151_260_Lake View 01.mp4,duplication,Frame-Duplication,710,151,260,536,75.49,60
+Frame-Duplication/110_Dup_401_510_Aquarium01.mp4,duplication,Frame-Duplication,710,401,510,536,75.49,61
+Frame-Duplication/110_Dup_501_610_Bicycle 01.mp4,duplication,Frame-Duplication,850,501,610,676,79.53,78
+Frame-Duplication/110_Dup_531_640_Moving Fish 01.mp4,duplication,Frame-Duplication,810,531,640,636,78.52,73
+Frame-Duplication/120_Dup_081_200_Passing man 02.mp4,duplication,Frame-Duplication,386,81,200,202,52.33,19
+Frame-Duplication/120_Dup_261_380_CCTV Red Car 02.mp4,duplication,Frame-Duplication,450,261,380,266,59.11,26
+Frame-Duplication/120_Dup_381_500_Signal 04.mp4,duplication,Frame-Duplication,520,381,500,348,66.92,40
+Frame-Duplication/120_Dup_391_510_Pegions 02.mp4,duplication,Frame-Duplication,570,391,510,386,67.72,41
+Frame-Duplication/120_Dup_421_540_Lake Side 03.mp4,duplication,Frame-Duplication,560,421,540,388,69.29,45
+Frame-Duplication/120_Dup_701_820_CCTV RoadTurn 02.mp4,duplication,Frame-Duplication,1000,701,820,816,81.6,95
+Frame-Duplication/130_Dup_051_180_Lake View 01.mp4,duplication,Frame-Duplication,730,51,180,536,73.42,61
+Frame-Duplication/130_Dup_301_430_Signal 05.mp4,duplication,Frame-Duplication,555,301,430,361,65.05,38
+Frame-Duplication/130_Dup_451_580_Aquarium01.mp4,duplication,Frame-Duplication,730,451,580,536,73.42,60
+Frame-Duplication/130_Dup_531_660_Park 02.mp4,duplication,Frame-Duplication,760,531,660,566,74.47,64
+Frame-Duplication/140_Dup_031_170_Passing man 02.mp4,duplication,Frame-Duplication,406,31,170,204,50.25,22
+Frame-Duplication/140_Dup_111_250_Aquarium02.mp4,duplication,Frame-Duplication,560,111,250,356,63.57,37
+Frame-Duplication/140_Dup_351_490_Signal 05.mp4,duplication,Frame-Duplication,565,351,490,361,63.89,38
+Frame-Duplication/140_Dup_591_730_Professor Hands 01.mp4,duplication,Frame-Duplication,840,591,730,636,75.71,72
+Frame-Duplication/141_Dup_071_211_Passing man 02.mp4,duplication,Frame-Duplication,407,71,211,202,49.63,18
+Frame-Duplication/150_Dup_051_200_Passing man 02.mp4,duplication,Frame-Duplication,416,51,200,202,48.56,20
+Frame-Duplication/150_Dup_201_350_CCTV Moving Dogs.mp4,duplication,Frame-Duplication,960,201,350,746,77.71,87
+Frame-Duplication/159_Dup_021_179_Signal 04.mp4,duplication,Frame-Duplication,559,21,179,348,62.25,40
+Frame-Duplication/160_Dup_401_560_Professor Hands 02.mp4,duplication,Frame-Duplication,651,401,560,427,65.59,47
+Frame-Duplication/164_Dup_301_464_Signal 04.mp4,duplication,Frame-Duplication,564,301,464,336,59.57,35
+Frame-Duplication/170_Dup_441_610_Highway 03.mp4,duplication,Frame-Duplication,890,441,610,656,73.71,76
+Frame-Duplication/170_Dup_441_610_Park 03.mp4,duplication,Frame-Duplication,710,441,610,476,67.04,53
+Frame-Duplication/170_Dup_521_690_Laces_knot.mp4,duplication,Frame-Duplication,739,521,690,505,68.34,58
+Frame-Duplication/170_Dup_571_740_Park 02.mp4,duplication,Frame-Duplication,800,571,740,566,70.75,64
+Frame-Duplication/170_Dup_631_800_Moving Fish 01.mp4,duplication,Frame-Duplication,870,631,800,636,73.1,72
+Frame-Duplication/180_Dup_91_270_Aquarium01.mp4,duplication,Frame-Duplication,780,91,270,536,68.72,60
+Frame-Duplication/190_Dup_511_700_Train Track 03.mp4,duplication,Frame-Duplication,730,511,700,478,65.48,56
+Frame-Duplication/200_Dup_381_580_Professor Hands 02.mp4,duplication,Frame-Duplication,691,381,580,427,61.79,46
+Frame-Duplication/200_Dup_621_820_Professor Hands 01.mp4,duplication,Frame-Duplication,900,621,820,636,70.67,73
+Frame-Duplication/200_Dup_721_920_Waterfall 03.mp4,duplication,Frame-Duplication,1100,721,920,836,76.0,98
+Frame-Duplication/210_Dup_401_610_Aquarium02.mp4,duplication,Frame-Duplication,630,401,610,368,58.41,43
+Frame-Duplication/210_Dup_511_720_Park 03.mp4,duplication,Frame-Duplication,750,511,720,478,63.73,56
+Frame-Duplication/220_Dup_111_330_Aquarium01.mp4,duplication,Frame-Duplication,820,111,330,536,65.37,60
+Frame-Duplication/220_Dup_641_860_Moving Fish 01.mp4,duplication,Frame-Duplication,920,641,860,636,69.13,73
+Frame-Duplication/220_Dup_651_870_Highway 03.mp4,duplication,Frame-Duplication,940,651,870,656,69.79,75
+Frame-Duplication/240_Dup_471_710_Train Track 03.mp4,duplication,Frame-Duplication,780,471,710,476,61.03,52
+Frame-Duplication/310_Dup_161_470_Moving Fish 01.mp4,duplication,Frame-Duplication,1010,161,470,636,62.97,73

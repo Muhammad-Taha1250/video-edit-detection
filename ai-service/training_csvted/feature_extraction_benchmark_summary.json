@@ -1,0 +1,39 @@
+{
+  "measurements": {
+    "benchmark_videos": [
+      {
+        "video": "008_Del_021_028_CCTV Moving Person(N).mp4",
+        "resolution": "1280x720",
+        "frames": 112,
+        "time_sec": 1.9724,
+        "fps": 56.78
+      },
+      {
+        "video": "008_Del_020_027_CCTV Bikes in Fog.mp4",
+        "resolution": "1280x720",
+        "frames": 140,
+        "time_sec": 1.822,
+        "fps": 76.84
+      },
+      {
+        "video": "010_Dup_065_074_CCTV Customer Shoes(M).mp4",
+        "resolution": "1280x720",
+        "frames": 119,
+        "time_sec": 1.6115,
+        "fps": 73.85
+      }
+    ],
+    "total_benchmark_frames": 371,
+    "total_benchmark_time_seconds": 5.4059,
+    "measured_single_worker_fps": 68.63
+  },
+  "estimates": {
+    "target_videos": 611,
+    "target_frames": 209225,
+    "max_workers": 5,
+    "estimated_single_worker_hours": 0.85,
+    "estimated_5_workers_ideal_minutes": 10.2,
+    "estimated_5_workers_realistic_minutes": 12.0,
+    "estimated_5_workers_realistic_hours": 0.2
+  }
+}

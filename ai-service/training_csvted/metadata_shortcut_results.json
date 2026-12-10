@@ -1,0 +1,54 @@
+{
+  "features_used": [
+    "fps",
+    "width",
+    "height",
+    "frame_count",
+    "container"
+  ],
+  "grouping": "normalized base scene id",
+  "validation": "5-fold StratifiedGroupKFold",
+  "overall_accuracy_pct": 68.74,
+  "per_class_accuracy_pct": {
+    "deletion": 73.57,
+    "duplication": 64.63,
+    "insertion": 65.0
+  },
+  "confusion_matrix": {
+    "labels": [
+      "deletion",
+      "duplication",
+      "insertion"
+    ],
+    "matrix": [
+      [
+        206,
+        50,
+        24
+      ],
+      [
+        69,
+        201,
+        41
+      ],
+      [
+        5,
+        2,
+        13
+      ]
+    ]
+  },
+  "feature_importances": {
+    "fps": 0.1617,
+    "width": 0.0569,
+    "height": 0.0542,
+    "frame_count": 0.713,
+    "container": 0.0142
+  },
+  "shortcut_risk_analysis": {
+    "insertion_recall_pct": 65.0,
+    "insertion_prior_pct": 3.27,
+    "relative_boost": 19.86,
+    "conclusion": "Metadata carries significant shortcut signal for Insertion due to missing short insertion files."
+  }
+}

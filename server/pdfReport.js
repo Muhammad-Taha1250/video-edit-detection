@@ -1,5 +1,5 @@
 // ==========================================================
-// VideoGuard - PDF Report Generator
+// VideoGuard - Forensic Video Edit Analysis Report Generator
 // Generates publication-grade, human-readable forensic reports.
 // ==========================================================
 
@@ -11,13 +11,17 @@ import fs from "fs";
  * Brand color palette matching the VideoGuard UI
  */
 const COLORS = {
-  primary: "#0f172a", // slate-900
-  secondary: "#334155", // slate-700
-  muted: "#64748b", // slate-500
-  border: "#e2e8f0", // slate-200
-  borderDark: "#cbd5e1", // slate-300
-  cardBg: "#f8fafc", // slate-50
-  cardBgAlt: "#f1f5f9", // slate-100
+  primary: "#0f172a",       // slate-900
+  secondary: "#334155",     // slate-700
+  muted: "#64748b",         // slate-500
+  border: "#e2e8f0",        // slate-200
+  borderDark: "#cbd5e1",    // slate-300
+  cardBg: "#f8fafc",        // slate-50
+  cardBgAlt: "#f1f5f9",     // slate-100
+  brandIndigo: "#4338ca",   // indigo-700
+  brandIndigoDark: "#1e1b4b", // indigo-950
+  brandViolet: "#6366f1",   // indigo-500
+  brandPurple: "#8b5cf6",   // violet-500
 
   // Alert colors
   redText: "#991b1b",
@@ -34,7 +38,7 @@ const COLORS = {
 };
 
 /**
- * Maps edit type to friendly label
+ * Maps edit type to friendly human-readable label
  */
 export function getFriendlyEditName(type) {
   const norm = (type || "").toLowerCase().trim();
@@ -49,61 +53,90 @@ export function getFriendlyEditName(type) {
       return "Same-shot cut (possible deletion)";
     case "frame_drop":
       return "Dropped frames";
+    case "possible_edit":
+      return "Possible edit (type uncertain)";
     default:
       return type ? type.replace(/_/g, " ") : "Unclassified edit";
   }
 }
 
 /**
- * Returns a plain language explanation for the edit type
+ * Returns hedged, non-definitive explanatory text
+ * (Strict forensic rule: no "manipulated" or "indicating footage was removed")
  */
-function getEditExplanation(type) {
+function getHedgedExplanation(type) {
   const norm = (type || "").toLowerCase().trim();
   switch (norm) {
     case "insertion":
-      return "A foreign scene segment was spliced into the footage before the original host scene resumes.";
+      return "This pattern is consistent with an inserted segment spliced into the footage before the prior shot resumes.";
     case "duplication":
-      return "A sequence of frames is repeated or held, indicating temporal looping or cloned frames.";
+      return "This pattern is consistent with repeated or held frames, suggesting cloned or looped content.";
     case "scene_cut":
-      return "An abrupt camera transition between two distinct scenes or perspectives.";
+      return "This pattern is consistent with an abrupt transition between two distinct scenes or camera angles.";
     case "deletion":
-      return "A sudden jump within the same camera shot, indicating footage was excised or removed.";
+      return "This pattern is consistent with a sudden visual discontinuity within the same shot, suggesting potential excision of frames.";
     case "frame_drop":
-      return "A sequence of dropped or skipped frames causing unnatural stutter or timing discontinuity.";
+      return "This pattern is consistent with skipped frames causing a temporal irregularity.";
+    case "possible_edit":
+      return "A temporal irregularity was localized here, but the edit type could not be determined reliably.";
     default:
-      return "A temporal anomaly was detected at this location in the video timeline.";
+      return "This pattern is consistent with an anomalous temporal transition at this point in the timeline.";
   }
 }
 
 /**
- * Classifies confidence based on evidence_z and confidence score
- * High = evidence_z >= 15
- * Low = evidence_z < 15 and score < 0.5
- * Medium = the rest
+ * Reliability rule of the v5_twostage model (mirrors ai-service/pipeline/two_stage_v5.py):
+ * low whenever confidence < 0.50, otherwise the class-based out-of-fold precision map.
+ */
+const RELIABILITY_MAP = {
+  scene_cut: "high",
+  insertion: "high",
+  duplication: "medium",
+  deletion: "low",
+  frame_drop: "low",
+  possible_edit: "low",
+};
+
+export function normalizeConfidence(ev) {
+  let c = ev && ev.confidence != null ? Number(ev.confidence) : 0;
+  if (!isFinite(c)) c = 0;
+  return c > 1 ? c / 100 : c;
+}
+
+export function computeReliability(ev) {
+  if (ev && typeof ev.reliability === "string" && ev.reliability) return ev.reliability.toLowerCase();
+  if (normalizeConfidence(ev) < 0.5) return "low";
+  return RELIABILITY_MAP[String((ev && (ev.edit_type || ev.type)) || "").toLowerCase().trim()] || "low";
+}
+
+/**
+ * Reliability-based styling (replaces the legacy z-score based High/Medium/Low confidence).
+ * Confidence % is the Stage 2 class probability; reliability is the class precision tier.
  */
 export function classifyConfidence(ev) {
-  const z = ev.evidence_z != null ? Number(ev.evidence_z) : 0;
-  const score = ev.confidence != null ? Number(ev.confidence) : 0;
-
-  if (z >= 15) {
-    return { level: "High", label: "High confidence", color: COLORS.redBorder, text: COLORS.redText, bg: COLORS.redBg };
-  } else if (z < 15 && score < 0.5) {
-    return { level: "Low", label: "Manual review needed", color: COLORS.amberBorder, text: COLORS.amberText, bg: COLORS.amberBg };
-  } else {
-    return { level: "Medium", label: "Medium confidence", color: COLORS.amberBorder, text: COLORS.amberText, bg: COLORS.amberBg };
+  const rel = computeReliability(ev);
+  const level = rel.charAt(0).toUpperCase() + rel.slice(1);
+  const pct = Math.round(normalizeConfidence(ev) * 100);
+  const label = `${pct}% | Reliability: ${level}`;
+  if (rel === "high") {
+    return { level, label, color: COLORS.redBorder, text: COLORS.redText, bg: COLORS.redBg };
   }
+  return { level, label, color: COLORS.amberBorder, text: COLORS.amberText, bg: COLORS.amberBg };
 }
+
+export const NO_EDITS_TEXT =
+  "No edits detected at the current sensitivity. This check cannot rule out subtle edits.";
 
 /**
  * Formats time in seconds as mm:ss.s
  */
 function formatTime(seconds) {
   if (seconds == null || isNaN(seconds)) return "00:00.0";
-  const mins = Math.floor(seconds / 60);
-  const secs = seconds % 60;
-  const mm = String(mins).padStart(2, "0");
-  const ss = secs.toFixed(1).padStart(4, "0");
-  return `${mm}:${ss}`;
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
+  const mStr = String(m).padStart(2, "0");
+  const sStr = s.toFixed(1).padStart(4, "0");
+  return `${mStr}:${sStr}`;
 }
 
 /**
@@ -118,7 +151,51 @@ function formatFileSize(bytes) {
 }
 
 /**
- * Locates an extracted frame on disk
+ * Formats date in UTC and Pakistan Time (PKT, UTC+5)
+ * Format: YYYY-MM-DD HH:mm:ss UTC (YYYY-MM-DD HH:mm:ss PKT)
+ */
+function formatUtcAndPkt(dateInput) {
+  if (!dateInput) return "Not recorded";
+  const d = new Date(dateInput);
+  if (isNaN(d.getTime())) return "Not recorded";
+
+  const pad = (n) => String(n).padStart(2, "0");
+  const uYear = d.getUTCFullYear();
+  const uMonth = pad(d.getUTCMonth() + 1);
+  const uDay = pad(d.getUTCDate());
+  const uHours = pad(d.getUTCHours());
+  const uMin = pad(d.getUTCMinutes());
+  const uSec = pad(d.getUTCSeconds());
+  const utcStr = `${uYear}-${uMonth}-${uDay} ${uHours}:${uMin}:${uSec} UTC`;
+
+  const pktDate = new Date(d.getTime() + 5 * 60 * 60 * 1000);
+  const pYear = pktDate.getUTCFullYear();
+  const pMonth = pad(pktDate.getUTCMonth() + 1);
+  const pDay = pad(pktDate.getUTCDate());
+  const pHours = pad(pktDate.getUTCHours());
+  const pMin = pad(pktDate.getUTCMinutes());
+  const pSec = pad(pktDate.getUTCSeconds());
+  const pktStr = `${pYear}-${pMonth}-${pDay} ${pHours}:${pMin}:${pSec} PKT`;
+
+  return `${utcStr} (${pktStr})`;
+}
+
+/**
+ * Formats SHA-256 hash wrapped across 2 lines of 32 characters in monospace
+ */
+function formatSha256(hash) {
+  if (!hash || typeof hash !== "string" || hash.trim().length < 32) {
+    return "Not recorded";
+  }
+  const clean = hash.trim();
+  if (clean.length === 64) {
+    return `${clean.substring(0, 32)}\n${clean.substring(32)}`;
+  }
+  return clean;
+}
+
+/**
+ * Locates an extracted evidence frame on disk
  */
 function findFramePath(fInfo) {
   if (!fInfo) return null;
@@ -135,7 +212,11 @@ function findFramePath(fInfo) {
       const fn = parts[parts.length - 1];
       candidates.push(path.resolve("../ai-service/extracted_frames", jobId, fn));
       candidates.push(path.resolve("ai-service/extracted_frames", jobId, fn));
+      candidates.push(path.resolve("server/uploads", fn));
     }
+  }
+  if (fInfo.filename) {
+    candidates.push(path.resolve("ai-service/extracted_frames", fInfo.filename));
   }
   for (const c of candidates) {
     if (fs.existsSync(c)) return c;
@@ -154,7 +235,7 @@ export async function generatePdfReport(data, outStream) {
   return new Promise((resolve, reject) => {
     const doc = new PDFDocument({
       size: "A4",
-      margins: { top: 40, bottom: 25, left: 40, right: 40 },
+      margins: { top: 35, bottom: 35, left: 40, right: 40 },
       bufferPages: true,
       info: {
         Title: `VideoGuard Report - ${data.summary?.filename || "Video Analysis"}`,
@@ -174,84 +255,122 @@ export async function generatePdfReport(data, outStream) {
     const cadence = data.cadence || summary.cadence || null;
 
     const videoId = summary.video_id || data.video_id || 0;
-    const year = new Date().getFullYear();
-    const reportId = `VG-${year}-${String(videoId).padStart(6, "0")}`;
+    const genDate = new Date();
+    const reportYear = genDate.getUTCFullYear();
+    const reportId = `VG-${reportYear}-${String(videoId).padStart(6, "0")}`;
 
     const pageWidth = 595.28;
     const pageHeight = 841.89;
     const margin = 40;
     const contentWidth = pageWidth - 2 * margin; // 515.28 pt
+    const maxContentY = 790; // Bottom limit before footer
+
+    // Widow control helper
+    const ensureSpace = (neededHeight) => {
+      if (doc.y + neededHeight > maxContentY) {
+        doc.addPage();
+        doc.y = 48; // Start below running header
+      }
+    };
 
     // Determine Overall Verdict
-    let hasHigh = false;
-    let hasEvents = events.length > 0;
+    let highCount = 0;
     for (const ev of events) {
       const conf = classifyConfidence(ev);
-      if (conf.level === "High") {
-        hasHigh = true;
-        break;
-      }
+      if (conf.level === "High") highCount++;
     }
 
-    const cadenceDetected = Boolean(cadence && cadence.detected);
+    const cadencePeriodic = Boolean(cadence && (cadence.periodic === true || cadence.detected === true));
 
     let verdictStatus = "clean"; // "edits_detected" | "possible_edits" | "clean"
-    if (hasHigh) {
+    if (highCount > 0 || cadencePeriodic) {
       verdictStatus = "edits_detected";
-    } else if (hasEvents) {
-      verdictStatus = "possible_edits";
-    } else if (cadenceDetected) {
+    } else if (events.length > 0) {
       verdictStatus = "possible_edits";
     }
 
-    // ─────────────────────────────────────────────────────────
-    // 1. TOP VERDICT BANNER (Primary)
-    // ─────────────────────────────────────────────────────────
-    doc.y = 56; // Below running header
+    const isCleanReport = events.length === 0;
+    const thresholdModeStr = summary.threshold_mode || data.threshold_mode || "Not recorded";
+    const candidateList = Array.isArray(data.candidates) ? data.candidates : null;
 
-    const bannerH = 48;
-    const bannerY = doc.y;
+    // Helper: section headings
+    const sectionHeading = (title) => {
+      doc
+        .fillColor(COLORS.primary)
+        .font("Helvetica-Bold")
+        .fontSize(9.5)
+        .text(title, margin, doc.y);
+      doc.y += 3;
+    };
 
-    let bannerBg, bannerBorder, bannerTitleColor, bannerTitle, bannerSub;
+    // =========================================================
+    // PAGE 1: TITLE BLOCK & EXECUTIVE SUMMARY
+    // =========================================================
+    doc.y = 46;
+
+    // Document Header Title Block
+    doc
+      .fillColor(COLORS.primary)
+      .font("Helvetica-Bold")
+      .fontSize(15)
+      .text(`Forensic Edit Analysis: ${summary.filename || "Video File"}`, margin, doc.y, { width: contentWidth });
+
+    doc
+      .fillColor(COLORS.muted)
+      .font("Helvetica")
+      .fontSize(8)
+      .text("Automated temporal discontinuity, cut, splice, and cadence authenticity verification", margin, doc.y + 2);
+
+    doc.y += 10;
+
+    // Executive Summary Box Container
+    const execBoxY = doc.y;
+    let bannerTitle = "";
+    let bannerSub = "";
+    let bannerCadenceLine = null;
+    let bannerBg = COLORS.greenBg;
+    let bannerBorder = COLORS.greenBorder;
+    let bannerTextColor = COLORS.greenText;
 
     if (verdictStatus === "edits_detected") {
       bannerBg = COLORS.redBg;
       bannerBorder = COLORS.redBorder;
-      bannerTitleColor = COLORS.redText;
+      bannerTextColor = COLORS.redText;
       bannerTitle = "EDITS DETECTED";
-      bannerSub = "One or more high-confidence manipulated segments were detected in this video.";
+      bannerSub = "One or more segments show strong signs of editing and should be reviewed by a person.";
+      if (cadencePeriodic) {
+        const periodP = cadence.period || cadence.period_frames || cadence.pattern_period || "P";
+        const confPct = Math.round((cadence.confidence || cadence.acf_peak || 0.85) * 100);
+        bannerCadenceLine = `Cadence analysis: repeating removal pattern detected (period ~${periodP} frames, confidence ${confPct}%).`;
+      }
     } else if (verdictStatus === "possible_edits") {
       bannerBg = COLORS.amberBg;
       bannerBorder = COLORS.amberBorder;
-      bannerTitleColor = COLORS.amberText;
+      bannerTextColor = COLORS.amberText;
       bannerTitle = "POSSIBLE EDITS - MANUAL REVIEW NEEDED";
-      if (!hasEvents && cadenceDetected) {
-        bannerSub = "No cuts, insertions or repeated segments were found, but the missing-frame check flagged this video";
-      } else {
-        bannerSub = "Potential temporal edit anomalies were detected that require manual expert review.";
-      }
+      bannerSub = "Potential anomalies detected; manual examination recommended to confirm or rule out edits.";
     } else {
       bannerBg = COLORS.greenBg;
       bannerBorder = COLORS.greenBorder;
-      bannerTitleColor = COLORS.greenText;
+      bannerTextColor = COLORS.greenText;
       bannerTitle = "NO EDITS DETECTED";
-      bannerSub = "No splices, insertions, duplicated frames, or dropped frame segments were detected.";
+      bannerSub = NO_EDITS_TEXT;
     }
 
+    const bannerH = bannerCadenceLine ? 50 : 40;
     doc
-      .roundedRect(margin, bannerY, contentWidth, bannerH, 6)
+      .roundedRect(margin, execBoxY, contentWidth, bannerH, 4)
       .fillAndStroke(bannerBg, bannerBorder);
 
-    // Draw vector icon inside banner
+    // Banner Vector Icon
     if (verdictStatus === "clean") {
-      // Circle with checkmark
       const chkX = margin + 14;
-      const chkY = bannerY + 11;
+      const chkY = execBoxY + 12;
       doc
         .save()
-        .circle(chkX + 7, chkY + 7, 7.5)
+        .circle(chkX + 7, chkY + 7, 7)
         .fill(COLORS.greenBorder)
-        .lineWidth(1.6)
+        .lineWidth(1.5)
         .strokeColor("#ffffff")
         .moveTo(chkX + 3.5, chkY + 7)
         .lineTo(chkX + 6, chkY + 9.5)
@@ -259,667 +378,912 @@ export async function generatePdfReport(data, outStream) {
         .stroke()
         .restore();
     } else {
-      // Triangle with exclamation mark
       const triX = margin + 14;
-      const triY = bannerY + 10;
+      const triY = execBoxY + 10;
       doc
         .save()
-        .polygon([triX, triY + 14], [triX + 8, triY], [triX + 16, triY + 14])
+        .polygon([triX, triY + 13], [triX + 7.5, triY], [triX + 15, triY + 13])
         .fill(bannerBorder)
-        .rect(triX + 7.1, triY + 4.5, 1.8, 5)
+        .rect(triX + 6.6, triY + 4, 1.8, 4.5)
         .fill("#ffffff")
-        .circle(triX + 8, triY + 11.5, 1)
+        .circle(triX + 7.5, triY + 10.5, 0.9)
         .fill("#ffffff")
         .restore();
     }
 
     doc
-      .fillColor(bannerTitleColor)
+      .fillColor(bannerTextColor)
       .font("Helvetica-Bold")
-      .fontSize(13.5)
-      .text(bannerTitle, margin + 38, bannerY + 10.5);
+      .fontSize(11.5)
+      .text(bannerTitle, margin + 36, execBoxY + 7.5);
 
     doc
       .fillColor(COLORS.secondary)
       .font("Helvetica")
-      .fontSize(8.5)
-      .text(bannerSub, margin + 38, bannerY + 28);
+      .fontSize(8)
+      .text(bannerSub, margin + 36, execBoxY + 22.5);
 
-    doc.y = bannerY + bannerH + 8;
-
-    // ─────────────────────────────────────────────────────────
-    // 1b. OPTIONAL SECOND BANNER: Cadence (Periodic Frame Drops)
-    // ─────────────────────────────────────────────────────────
-    if (cadenceDetected) {
-      const cadH = 34;
-      const cadY = doc.y;
-
+    if (bannerCadenceLine) {
       doc
-        .roundedRect(margin, cadY, contentWidth, cadH, 5)
-        .fillAndStroke(COLORS.amberBg, COLORS.amberBorder);
-
-      // Warning icon for cadence
-      const cadIconX = margin + 14;
-      const cadIconY = cadY + 8;
-      doc
-        .save()
-        .polygon([cadIconX, cadIconY + 13], [cadIconX + 7.5, cadIconY], [cadIconX + 15, cadIconY + 13])
-        .fill(COLORS.amberBorder)
-        .rect(cadIconX + 6.6, cadIconY + 4.2, 1.8, 4.2)
-        .fill("#ffffff")
-        .circle(cadIconX + 7.5, cadIconY + 10.5, 0.9)
-        .fill("#ffffff")
-        .restore();
-
-      const periodStr = cadence.period_frames ? ` (period: ${cadence.period_frames} frames)` : "";
-      doc
-        .fillColor(COLORS.amberText)
+        .fillColor(COLORS.redText)
         .font("Helvetica-Bold")
-        .fontSize(10)
-        .text(`Regular missing-frame pattern found${periodStr}`, margin + 36, cadY + 7);
-
-      doc
-        .fillColor(COLORS.secondary)
-        .font("Helvetica")
-        .fontSize(8)
-        .text("Cadence analysis indicates cyclical frame removal or temporal resampling across the video.", margin + 36, cadY + 20);
-
-      doc.y = cadY + cadH + 10;
-    } else {
-      doc.y += 2;
+        .fontSize(7.5)
+        .text(bannerCadenceLine, margin + 36, execBoxY + 35);
     }
 
-    // ─────────────────────────────────────────────────────────
-    // 2. CASE DETAILS TABLE
-    // ─────────────────────────────────────────────────────────
-    const sectionTitle = (title) => {
+    doc.y = execBoxY + bannerH + 6;
+
+    // 4-Cell Key Facts Row (in executive summary)
+    const factsY = doc.y;
+    const factsH = 34;
+    const cellW = (contentWidth - 18) / 4;
+
+    const keyFacts = [
+      { label: "PREPARED FOR", val: summary.requested_by || "Not recorded", boldVal: true },
+      { label: "ORG / CASE REF", val: summary.case_ref || "Not recorded", boldVal: false },
+      { label: "EVENTS DETECTED", val: `${events.length} (${highCount} high reliability)`, boldVal: true },
+      { label: "THRESHOLD MODE", val: thresholdModeStr, boldVal: true },
+    ];
+
+    keyFacts.forEach((kf, idx) => {
+      const cX = margin + idx * (cellW + 6);
       doc
-        .fillColor(COLORS.primary)
+        .roundedRect(cX, factsY, cellW, factsH, 3)
+        .fillAndStroke(COLORS.cardBg, COLORS.border);
+
+      doc
         .font("Helvetica-Bold")
-        .fontSize(10.5)
-        .text(title, margin, doc.y);
-      doc.y += 4;
-    };
+        .fontSize(6)
+        .fillColor(COLORS.muted)
+        .text(kf.label, cX + 6, factsY + 5, { width: cellW - 12 });
 
-    sectionTitle("Case & Video Metadata");
+      doc
+        .font(kf.boldVal ? "Helvetica-Bold" : "Helvetica")
+        .fontSize(7.5)
+        .fillColor(COLORS.primary)
+        .text(kf.val, cX + 6, factsY + 16, { width: cellW - 12, lineBreak: false, ellipsis: true });
+    });
 
-    const tableStartY = doc.y;
-    const rowH = 16.5;
-    const standardRows = 5;
-    const fullWidthRows = 2; // Model set & training, SHA-256
-    const tableRows = standardRows + fullWidthRows;
-    const tableH = rowH * tableRows;
+    doc.y = factsY + factsH + 5;
 
-    // Table container background & border
+    // Sign-off Reference Line: "Requested by: <name>"
     doc
-      .roundedRect(margin, tableStartY, contentWidth, tableH, 4)
+      .font("Helvetica-Bold")
+      .fontSize(7.5)
+      .fillColor(COLORS.secondary)
+      .text(`Requested by: ${summary.requested_by || "Not recorded"}`, margin + 2, doc.y);
+
+    doc.y += 11;
+
+    // =========================================================
+    // INTEGRITY & CHAIN OF CUSTODY TABLE
+    // =========================================================
+    sectionHeading("Integrity & Chain of Custody");
+
+    const integrityY = doc.y;
+    const rowH = 15.5;
+    const doubleRowH = 25; // For SHA-256 (wrapped over 2 lines)
+
+    // Calculate analysis duration
+    let analysisDurationStr = "Not recorded";
+    const uploadTimeVal = summary.created_at || summary.upload_date;
+    if (uploadTimeVal && summary.analysis_date) {
+      const t1 = new Date(uploadTimeVal).getTime();
+      const t2 = new Date(summary.analysis_date).getTime();
+      if (!isNaN(t1) && !isNaN(t2) && t2 >= t1) {
+        const diffSec = (t2 - t1) / 1000;
+        analysisDurationStr = `${diffSec.toFixed(1)} s`;
+      }
+    }
+
+    const modelSetDisplay = summary.model_set || "Not recorded";
+    const trainingDescDisplay = summary.training_data_description || "Not recorded";
+    const modelFullStr = `${modelSetDisplay} — ${trainingDescDisplay}`;
+
+    const integrityFields = [
+      { label: "File name", val: summary.filename || "Not recorded", mono: false, twoLines: false },
+      { label: "File size", val: formatFileSize(summary.file_size), mono: false, twoLines: false },
+      { label: "SHA-256", val: formatSha256(summary.file_sha256), mono: true, twoLines: true },
+      { label: "Received (Upload time)", val: formatUtcAndPkt(uploadTimeVal), mono: false, twoLines: false },
+      { label: "Analysis completed", val: formatUtcAndPkt(summary.analysis_date), mono: false, twoLines: false },
+      { label: "Report generated", val: formatUtcAndPkt(genDate), mono: false, twoLines: false },
+      { label: "Analysis duration", val: analysisDurationStr, mono: false, twoLines: false },
+      { label: "Threshold mode", val: thresholdModeStr, mono: false, twoLines: false },
+      { label: "System version", val: "VideoGuard v3.1.0 (Express + Flask AI Engine)", mono: false, twoLines: false },
+      { label: "Model set & training", val: modelFullStr, mono: false, twoLines: false },
+    ];
+
+    const totalTableH = integrityFields.reduce((sum, f) => sum + (f.twoLines ? doubleRowH : rowH), 0);
+
+    doc
+      .roundedRect(margin, integrityY, contentWidth, totalTableH, 4)
       .fillAndStroke(COLORS.cardBg, COLORS.border);
 
-    // Inner horizontal dividing lines
-    for (let r = 1; r < tableRows; r++) {
-      doc
-        .moveTo(margin, tableStartY + r * rowH)
-        .lineTo(margin + contentWidth, tableStartY + r * rowH)
-        .strokeColor(COLORS.border)
-        .lineWidth(0.5)
-        .stroke();
-    }
-    // Mid column divider (for standard rows only)
-    const midX = margin + contentWidth / 2;
-    doc
-      .moveTo(midX, tableStartY)
-      .lineTo(midX, tableStartY + standardRows * rowH)
-      .strokeColor(COLORS.border)
-      .lineWidth(0.5)
-      .stroke();
+    const labelColW = 135;
+    let curRowY = integrityY;
 
-    const formatDateStr = (dStr) => {
-      if (!dStr) return "Not recorded";
-      try {
-        const d = new Date(dStr);
-        if (isNaN(d.getTime())) return String(dStr);
-        return d.toUTCString().replace("GMT", "UTC");
-      } catch {
-        return String(dStr);
+    integrityFields.forEach((field, fIdx) => {
+      const thisH = field.twoLines ? doubleRowH : rowH;
+
+      if (fIdx > 0) {
+        doc
+          .moveTo(margin, curRowY)
+          .lineTo(margin + contentWidth, curRowY)
+          .strokeColor(COLORS.border)
+          .lineWidth(0.5)
+          .stroke();
       }
-    };
 
-    const formatResolution = () => {
-      if (summary.resolution && summary.resolution !== "Not recorded") return String(summary.resolution);
-      return "Not recorded";
-    };
-
-    const leftFields = [
-      ["Requested by", summary.requested_by || "Not recorded"],
-      ["Organization / case reference", summary.case_ref || "Not recorded"],
-      ["Request date & time", formatDateStr(summary.analysis_date || summary.upload_date)],
-      ["File name", summary.filename || "Not recorded"],
-      ["File size", formatFileSize(summary.file_size)],
-    ];
-
-    const rightFields = [
-      ["Duration", summary.duration != null ? `${Number(summary.duration).toFixed(2)} s (${formatTime(summary.duration)})` : "Not recorded"],
-      ["Resolution", formatResolution()],
-      ["Frame rate", summary.fps != null ? `${Number(summary.fps).toFixed(2)} fps` : "Not recorded"],
-      ["Analysis date", formatDateStr(summary.analysis_date)],
-      ["System version", "VideoGuard 3.0"],
-    ];
-
-    const col1KeyW = 115;
-    const col2KeyW = 95;
-
-    for (let i = 0; i < standardRows; i++) {
-      const curY = tableStartY + i * rowH + 3.5;
-
-      // Left Column
-      const [lKey, lVal] = leftFields[i];
       doc
         .font("Helvetica-Bold")
-        .fontSize(7.5)
+        .fontSize(7)
         .fillColor(COLORS.secondary)
-        .text(lKey, margin + 8, curY, { width: col1KeyW, lineBreak: false });
+        .text(field.label, margin + 8, curRowY + (field.twoLines ? 4.5 : 3.8), { width: labelColW, lineBreak: false });
 
-      doc
-        .font("Helvetica")
-        .fontSize(7.5)
-        .fillColor(COLORS.primary)
-        .text(String(lVal), margin + 8 + col1KeyW, curY, { width: midX - (margin + 8 + col1KeyW) - 6, lineBreak: false, ellipsis: true });
+      if (field.mono && field.val !== "Not recorded") {
+        doc
+          .font("Courier")
+          .fontSize(7)
+          .fillColor(COLORS.primary)
+          .text(field.val, margin + labelColW + 8, curRowY + 3, { width: contentWidth - labelColW - 16, lineBreak: true });
+      } else {
+        doc
+          .font("Helvetica")
+          .fontSize(7)
+          .fillColor(COLORS.primary)
+          .text(field.val, margin + labelColW + 8, curRowY + 3.8, { width: contentWidth - labelColW - 16, lineBreak: false, ellipsis: true });
+      }
 
-      // Right Column
-      const [rKey, rVal] = rightFields[i];
+      curRowY += thisH;
+    });
+
+    doc.y = integrityY + totalTableH + 9;
+
+    // =========================================================
+    // "HOW THE ANALYSIS WORKS" (4 BULLETED LINES — FIXED NO OVERLAP)
+    // =========================================================
+    sectionHeading("How the Analysis Works");
+
+    const howBoxY = doc.y;
+    const methodology = [
+      { step: "1. Frame-pair features:", desc: "Computes pixel-level difference metrics, color histogram correlations, and perceptual hashes across consecutive video frames." },
+      { step: "2. Edit detection:", desc: "Identifies anomalies characteristic of splices, insertions, frame duplications, and scene cuts using trained forensic classifiers." },
+      { step: "3. Periodic removal check:", desc: "Evaluates autocorrelation functions across the sequence to detect rhythmic, cyclical, or periodic frame excisions." },
+      { step: "4. Evidence frames:", desc: "Extracts and archives exact frame pairs before and after candidate edit points for objective human inspection." },
+    ];
+
+    const stepLabelW = 115;
+    const descTextW = contentWidth - stepLabelW - 22;
+
+    // Calculate total box height dynamically to eliminate any overlap
+    let calculatedHowH = 10;
+    methodology.forEach((m) => {
+      const h = doc.heightOfString(m.desc, { width: descTextW, fontSize: 6.8, font: "Helvetica" });
+      calculatedHowH += Math.max(12, h + 3);
+    });
+
+    doc
+      .roundedRect(margin, howBoxY, contentWidth, calculatedHowH, 4)
+      .fillAndStroke(COLORS.cardBg, COLORS.border);
+
+    let curItemY = howBoxY + 6;
+    methodology.forEach((m) => {
       doc
         .font("Helvetica-Bold")
-        .fontSize(7.5)
+        .fontSize(6.8)
+        .fillColor(COLORS.primary)
+        .text(m.step, margin + 8, curItemY, { width: stepLabelW, lineBreak: false });
+
+      doc
+        .font("Helvetica")
+        .fontSize(6.8)
         .fillColor(COLORS.secondary)
-        .text(rKey, midX + 8, curY, { width: col2KeyW, lineBreak: false });
+        .text(m.desc, margin + 8 + stepLabelW, curItemY, { width: descTextW, lineBreak: true });
 
-      doc
-        .font("Helvetica")
-        .fontSize(7.5)
-        .fillColor(COLORS.primary)
-        .text(String(rVal), midX + 8 + col2KeyW, curY, { width: margin + contentWidth - (midX + 8 + col2KeyW) - 6, lineBreak: false, ellipsis: true });
-    }
+      const itemH = doc.heightOfString(m.desc, { width: descTextW, fontSize: 6.8, font: "Helvetica" });
+      curItemY += Math.max(12, itemH + 3);
+    });
 
-    // Row 6: Model set & training description (Full width)
-    const row6Y = tableStartY + standardRows * rowH + 3.5;
-    doc
-      .font("Helvetica-Bold")
-      .fontSize(7.5)
-      .fillColor(COLORS.secondary)
-      .text("Model set & training", margin + 8, row6Y, { width: col1KeyW, lineBreak: false });
+    doc.y = howBoxY + calculatedHowH + 9;
 
-    const modelDesc = `${summary.model_set || "final_v3"} (${summary.training_data_description || "standard"})`;
-    doc
-      .font("Helvetica")
-      .fontSize(7.5)
-      .fillColor(COLORS.primary)
-      .text(modelDesc, margin + 8 + col1KeyW, row6Y, { width: contentWidth - col1KeyW - 16, lineBreak: false, ellipsis: true });
-
-    // Row 7: SHA-256 (Full width, Monospace)
-    const row7Y = tableStartY + (standardRows + 1) * rowH + 3.5;
-    doc
-      .font("Helvetica-Bold")
-      .fontSize(7.5)
-      .fillColor(COLORS.secondary)
-      .text("SHA-256", margin + 8, row7Y, { width: col1KeyW, lineBreak: false });
-
-    const shaVal = summary.file_sha256 || "Not recorded";
-    if (shaVal !== "Not recorded") {
-      doc
-        .font("Courier")
-        .fontSize(7.5)
-        .fillColor(COLORS.primary)
-        .text(shaVal, margin + 8 + col1KeyW, row7Y + 0.5, { width: contentWidth - col1KeyW - 16, lineBreak: false });
-    } else {
-      doc
-        .font("Helvetica")
-        .fontSize(7.5)
-        .fillColor(COLORS.primary)
-        .text("Not recorded", margin + 8 + col1KeyW, row7Y, { width: contentWidth - col1KeyW - 16, lineBreak: false });
-    }
-
-    doc.y = tableStartY + tableH + 10;
-
-    // ─────────────────────────────────────────────────────────
-    // 3. HORIZONTAL TIMELINE BAR
-    // ─────────────────────────────────────────────────────────
-    sectionTitle("Video Timeline Overview");
+    // =========================================================
+    // TIMELINE BAR (Ticks every 10% + Numbered Markers)
+    // =========================================================
+    sectionHeading("Video Timeline Overview");
 
     const totalDur = summary.duration || (events.length > 0 ? Math.max(...events.map((e) => e.end_time || 0)) : 10) || 10;
     const timelineY = doc.y;
-    const timelineH = 13;
+    const timelineH = 10;
 
-    // Background track
+    // Timeline Bar Track
     doc
       .roundedRect(margin, timelineY, contentWidth, timelineH, 3)
       .fillAndStroke(COLORS.cardBgAlt, COLORS.borderDark);
 
-    // Event markers
-    events.forEach((ev) => {
+    // Event segments / markers on track
+    events.forEach((ev, eIdx) => {
       const conf = classifyConfidence(ev);
       const sT = Math.max(0, ev.start_time || 0);
       const eT = Math.max(sT, ev.end_time != null ? ev.end_time : sT);
 
       const xS = margin + (sT / totalDur) * contentWidth;
       const xE = margin + (eT / totalDur) * contentWidth;
-      const segW = Math.max(4.5, xE - xS);
+      const segW = Math.max(5, xE - xS);
 
-      const fillColor = conf.level === "High" ? COLORS.redBorder : COLORS.amberBorder;
+      const markerColor = conf.level === "High" ? COLORS.redBorder : COLORS.amberBorder;
       doc
         .roundedRect(Math.min(margin + contentWidth - segW, Math.max(margin, xS)), timelineY, segW, timelineH, 2)
-        .fill(fillColor);
+        .fill(markerColor);
+
+      // Marker badge circle with event index above bar
+      const badgeCenterX = Math.min(margin + contentWidth - 5, Math.max(margin + 5, xS + segW / 2));
+      doc
+        .save()
+        .circle(badgeCenterX, timelineY - 4, 4)
+        .fill(markerColor)
+        .fillColor("#ffffff")
+        .font("Helvetica-Bold")
+        .fontSize(5)
+        .text(String(eIdx + 1), badgeCenterX - 4, timelineY - 6, { width: 8, align: "center" })
+        .restore();
     });
 
-    // Time ticks under timeline
+    // 10% Ticks along timeline
     const ticksY = timelineY + timelineH;
-    const numTicks = 5;
-    for (let tIdx = 0; tIdx <= numTicks; tIdx++) {
-      const frac = tIdx / numTicks;
+    for (let t = 0; t <= 10; t++) {
+      const frac = t / 10;
       const tickX = margin + frac * contentWidth;
       const tVal = frac * totalDur;
 
       doc
         .moveTo(tickX, ticksY)
-        .lineTo(tickX, ticksY + 3)
+        .lineTo(tickX, ticksY + 2.5)
         .strokeColor(COLORS.muted)
         .lineWidth(0.5)
         .stroke();
 
-      const tLabel = formatTime(tVal);
-      const lblAlign = tIdx === 0 ? "left" : tIdx === numTicks ? "right" : "center";
-      const lblX = tIdx === 0 ? tickX : tIdx === numTicks ? tickX - 40 : tickX - 20;
+      const tLabel = `${(frac * 100).toFixed(0)}% (${formatTime(tVal)})`;
+      const lblAlign = t === 0 ? "left" : t === 10 ? "right" : "center";
+      const lblX = t === 0 ? tickX : t === 10 ? tickX - 50 : tickX - 25;
 
       doc
         .font("Helvetica")
-        .fontSize(6.5)
+        .fontSize(5.5)
         .fillColor(COLORS.muted)
-        .text(tLabel, lblX, ticksY + 3.5, { width: 40, align: lblAlign });
+        .text(tLabel, lblX, ticksY + 3.5, { width: 50, align: lblAlign });
     }
 
-    // Legend
-    const legendY = ticksY + 15;
+    // Legend below timeline
+    const legendY = ticksY + 14;
     doc
-      .rect(margin, legendY + 1, 7.5, 7.5)
+      .circle(margin + 4, legendY + 3.5, 3)
       .fill(COLORS.redBorder);
     doc
       .font("Helvetica")
-      .fontSize(7)
+      .fontSize(6.5)
       .fillColor(COLORS.secondary)
-      .text("High confidence edit", margin + 11, legendY + 1.5);
+      .text("High reliability", margin + 10, legendY + 1);
 
     doc
-      .rect(margin + 110, legendY + 1, 7.5, 7.5)
+      .circle(margin + 115, legendY + 3.5, 3)
       .fill(COLORS.amberBorder);
     doc
       .font("Helvetica")
-      .fontSize(7)
+      .fontSize(6.5)
       .fillColor(COLORS.secondary)
-      .text("Manual review needed / Medium", margin + 121, legendY + 1.5);
+      .text("Medium / Low reliability", margin + 121, legendY + 1);
 
-    doc.y = legendY + 16;
+    doc.y = legendY + 13;
 
-    // ─────────────────────────────────────────────────────────
-    // 4. "WHAT WE FOUND" (Plain language, NO numerical scores)
-    // ─────────────────────────────────────────────────────────
-    sectionTitle("What We Found");
+    // Helper: Render Stage 1/2 candidate list (frames the model examined, with top class + probability)
+    const renderCandidateList = () => {
+      ensureSpace(60);
+      sectionHeading("Candidate List (points examined by the detector)");
+      if (!candidateList) {
+        doc
+          .font("Helvetica-Oblique")
+          .fontSize(6.8)
+          .fillColor(COLORS.muted)
+          .text("Candidate list was not recorded for this analysis.", margin + 2, doc.y);
+        doc.y += 12;
+        return;
+      }
+      if (candidateList.length === 0) {
+        doc
+          .font("Helvetica-Oblique")
+          .fontSize(6.8)
+          .fillColor(COLORS.muted)
+          .text("The detector proposed no candidate points.", margin + 2, doc.y);
+        doc.y += 12;
+        return;
+      }
+      const cCols = [50, 60, 150, 70, 85, 100]; // 515
+      const cHdr = ["Frame", "Time", "Most likely class", "Probability", "pHash jump", "Reported"];
+      const drawHeader = () => {
+        const y0 = doc.y;
+        doc.rect(margin, y0, contentWidth, 12).fill(COLORS.cardBgAlt);
+        let x = margin;
+        cHdr.forEach((h, i) => {
+          doc.font("Helvetica-Bold").fontSize(6.3).fillColor(COLORS.secondary).text(h, x + 4, y0 + 3.2, { width: cCols[i] - 8, lineBreak: false });
+          x += cCols[i];
+        });
+        doc.y = y0 + 12;
+      };
+      drawHeader();
+      candidateList.slice(0, 40).forEach((c, idx) => {
+        if (doc.y + 11 > maxContentY) {
+          doc.addPage();
+          doc.y = 48;
+          drawHeader();
+        }
+        const y0 = doc.y;
+        if (idx % 2 === 0) doc.rect(margin, y0, contentWidth, 11).fill(COLORS.cardBg);
+        const reported = events.some((ev) => Math.abs((ev.start_frame || 0) - c.frame) <= 1 || Math.abs((ev.end_frame || 0) - c.frame) <= 1);
+        const vals = [
+          String(c.frame),
+          formatTime(c.time),
+          getFriendlyEditName(c.top_class === "not_edit" ? "No edit" : c.top_class),
+          `${(Number(c.top_prob) * 100).toFixed(0)}%`,
+          c.phash != null ? String(c.phash) : "-",
+          reported ? "Yes" : "No (below threshold)",
+        ];
+        let x = margin;
+        vals.forEach((v, i) => {
+          doc.font("Helvetica").fontSize(6.2).fillColor(COLORS.primary).text(v, x + 4, y0 + 3, { width: cCols[i] - 8, lineBreak: false, ellipsis: true });
+          x += cCols[i];
+        });
+        doc.y = y0 + 11;
+      });
+      if (candidateList.length > 40) {
+        doc.font("Helvetica-Oblique").fontSize(6.3).fillColor(COLORS.muted).text(`... ${candidateList.length - 40} more candidates not shown`, margin + 2, doc.y + 2);
+        doc.y += 10;
+      }
+      doc.y += 8;
+    };
 
-    if (events.length === 0) {
-      const cleanBoxH = 46;
-      const boxY = doc.y;
+    // Helper: Render Scope & Guidance block
+    const renderScopeAndGuidance = () => {
+      sectionHeading("Scope & Guidance");
+      const scopeY = doc.y;
+      const scopeH = 58;
+      const halfW = (contentWidth - 10) / 2;
+
+      // Box 1: Covers
       doc
-        .roundedRect(margin, boxY, contentWidth, cleanBoxH, 5)
+        .roundedRect(margin, scopeY, halfW, scopeH, 3)
+        .fillAndStroke(COLORS.cardBg, COLORS.border);
+
+      doc
+        .fillColor(COLORS.primary)
+        .font("Helvetica-Bold")
+        .fontSize(7)
+        .text("What this check covers", margin + 7, scopeY + 5);
+
+      const covers = [
+        "• Direct cuts, same-shot excisions, and deletions",
+        "• Inserted foreign segment splices",
+        "• Repeated frames, loops, and temporal cloning",
+        "• Periodic missing-frame patterns (cadence analysis)",
+      ];
+      let cY = scopeY + 16;
+      covers.forEach((c) => {
+        doc.font("Helvetica").fontSize(6.2).fillColor(COLORS.secondary).text(c, margin + 7, cY);
+        cY += 9.5;
+      });
+
+      // Box 2: Does not cover
+      const col2X = margin + halfW + 10;
+      doc
+        .roundedRect(col2X, scopeY, halfW, scopeH, 3)
+        .fillAndStroke(COLORS.cardBg, COLORS.border);
+
+      doc
+        .fillColor(COLORS.primary)
+        .font("Helvetica-Bold")
+        .fontSize(7)
+        .text("What this check does not cover", col2X + 7, scopeY + 5);
+
+      const doesNotCover = [
+        "• Audio track alteration or audio-video synchronization",
+        "• Color grading, lighting changes, or visual filters",
+        "• Generative AI inpainting, deepfakes, or synthetic faces",
+        "• Re-compression artifacts without temporal motion jumps",
+      ];
+      let dncY = scopeY + 16;
+      doesNotCover.forEach((d) => {
+        doc.font("Helvetica").fontSize(6.2).fillColor(COLORS.secondary).text(d, col2X + 7, dncY);
+        dncY += 9.5;
+      });
+
+      doc.y = scopeY + scopeH + 7;
+    };
+
+    // Helper: Render Examiner Sign-Off and Notes block
+    const renderSignOffBlock = () => {
+      const signY = doc.y;
+      const signH = 74;
+
+      doc
+        .roundedRect(margin, signY, contentWidth, signH, 4)
+        .fillAndStroke(COLORS.cardBg, COLORS.border);
+
+      // Left Column: Requester Details
+      const signCol1W = 180;
+      doc
+        .font("Helvetica-Bold")
+        .fontSize(7.2)
+        .fillColor(COLORS.primary)
+        .text("Requester Details:", margin + 8, signY + 6);
+
+      doc
+        .font("Helvetica-Bold")
+        .fontSize(6.5)
+        .fillColor(COLORS.secondary)
+        .text("Requested by: ", margin + 8, signY + 19, { continued: true });
+      doc
+        .font("Helvetica")
+        .fillColor(COLORS.primary)
+        .text(summary.requested_by || "Not recorded");
+
+      doc
+        .font("Helvetica-Bold")
+        .fontSize(6.5)
+        .fillColor(COLORS.secondary)
+        .text("Case reference: ", margin + 8, signY + 30, { continued: true });
+      doc
+        .font("Helvetica")
+        .fillColor(COLORS.primary)
+        .text(summary.case_ref || "Not recorded");
+
+      doc
+        .font("Helvetica-Bold")
+        .fontSize(6.5)
+        .fillColor(COLORS.secondary)
+        .text("Submission date: ", margin + 8, signY + 41, { continued: true });
+      doc
+        .font("Helvetica")
+        .fillColor(COLORS.primary)
+        .text(formatUtcAndPkt(uploadTimeVal).split(" (")[0]);
+
+      // Center Column: Reviewer Sign-off Lines
+      const signCol2X = margin + signCol1W + 12;
+      const signCol2W = 160;
+
+      doc
+        .font("Helvetica-Bold")
+        .fontSize(7.2)
+        .fillColor(COLORS.primary)
+        .text("Forensic Examiner Sign-off:", signCol2X, signY + 6);
+
+      const signFields = [
+        { name: "Reviewed by", y: signY + 20 },
+        { name: "Role", y: signY + 33 },
+        { name: "Date & Signature", y: signY + 46 },
+      ];
+
+      signFields.forEach((sf) => {
+        doc
+          .font("Helvetica")
+          .fontSize(6.5)
+          .fillColor(COLORS.secondary)
+          .text(`${sf.name}:`, signCol2X, sf.y);
+
+        doc
+          .moveTo(signCol2X + 64, sf.y + 6.5)
+          .lineTo(signCol2X + signCol2W, sf.y + 6.5)
+          .strokeColor(COLORS.borderDark)
+          .lineWidth(0.6)
+          .stroke();
+      });
+
+      // Right Column: Analyst Notes Box
+      const notesX = signCol2X + signCol2W + 12;
+      const notesW = margin + contentWidth - notesX - 8;
+      const notesH = signH - 14;
+
+      doc
+        .font("Helvetica-Bold")
+        .fontSize(6.8)
+        .fillColor(COLORS.primary)
+        .text("Analyst Notes:", notesX, signY + 6);
+
+      doc
+        .rect(notesX, signY + 16, notesW, notesH - 7)
+        .strokeColor(COLORS.borderDark)
+        .lineWidth(0.5)
+        .stroke();
+
+      doc.y = signY + signH + 6;
+    };
+
+    // =========================================================
+    // PAGE 1 BOTTOM: FOR CLEAN REPORT -> FITS ON 1 PAGE!
+    // FOR EDITED REPORT -> SUMMARY TABLE ON PAGE 1, CARDS ON PAGE 2!
+    // =========================================================
+    if (isCleanReport) {
+      // Clean Report: Render clean box, scope, and sign-off directly on Page 1
+      const cleanBoxH = 34;
+      const cBoxY = doc.y;
+      doc
+        .roundedRect(margin, cBoxY, contentWidth, cleanBoxH, 4)
         .fillAndStroke(COLORS.greenBg, COLORS.greenBorder);
 
       doc
         .fillColor(COLORS.greenText)
         .font("Helvetica-Bold")
-        .fontSize(9.5)
-        .text("No edited segment was found", margin + 14, boxY + 10);
+        .fontSize(8.5)
+        .text("No edits detected at the current sensitivity", margin + 12, cBoxY + 7);
 
       doc
         .fillColor(COLORS.secondary)
         .font("Helvetica")
-        .fontSize(8)
+        .fontSize(7)
         .text(
-          "The video timeline exhibits continuous temporal motion without sudden cut junctions, duplicated frames, or inserted material.",
-          margin + 14,
-          boxY + 25,
-          { width: contentWidth - 28 }
+          `${NO_EDITS_TEXT} Threshold mode: ${thresholdModeStr}. No edit found at the current sensitivity | Confidence: n/a | Reliability: n/a.`,
+          margin + 12,
+          cBoxY + 19,
+          { width: contentWidth - 24 }
         );
 
-      doc.y = boxY + cleanBoxH + 10;
+      doc.y = cBoxY + cleanBoxH + 8;
+
+      renderCandidateList();
+      renderScopeAndGuidance();
+      renderSignOffBlock();
     } else {
-      for (let eIdx = 0; eIdx < events.length; eIdx++) {
-        const ev = events[eIdx];
+      // Edited Report: Render compact Summary Table on Page 1, then proceed to Page 2 for Findings
+      sectionHeading("Detected Events Summary");
+
+      const tHeaderY = doc.y;
+      const tRowH = 13.5;
+      const colWidths = [45, 120, 75, 60, 65, 75, 70]; // Total 510
+
+      // Table Header
+      doc
+        .rect(margin, tHeaderY, contentWidth, tRowH)
+        .fill(COLORS.cardBgAlt);
+
+      const headers = ["Event #", "Type", "Frames", "Timestamp", "Reliability", "Confidence", "Duration"];
+      let hX = margin;
+      headers.forEach((hTitle, hIdx) => {
+        doc
+          .font("Helvetica-Bold")
+          .fontSize(6.5)
+          .fillColor(COLORS.secondary)
+          .text(hTitle, hX + 4, tHeaderY + 3.5, { width: colWidths[hIdx] - 8, align: hIdx >= 4 ? "right" : "left" });
+        hX += colWidths[hIdx];
+      });
+
+      let curTY = tHeaderY + tRowH;
+      events.slice(0, 6).forEach((ev, idx) => {
+        const bg = idx % 2 === 0 ? COLORS.cardBg : "#ffffff";
+        doc.rect(margin, curTY, contentWidth, tRowH).fill(bg);
+
+        const sTime = formatTime(ev.start_time);
+        const fRange = ev.start_frame === ev.end_frame ? String(ev.start_frame) : `${ev.start_frame}-${ev.end_frame}`;
+        const zStr = classifyConfidence(ev).level;
+        const cStr = ev.confidence != null ? `${(normalizeConfidence(ev) * 100).toFixed(0)}%` : "N/A";
+        const durVal = ev.duration != null ? `${Number(ev.duration).toFixed(2)} s` : "N/A";
+
+        const rowVals = [
+          `#${idx + 1}`,
+          getFriendlyEditName(ev.edit_type),
+          fRange,
+          sTime,
+          zStr,
+          cStr,
+          durVal,
+        ];
+
+        let rX = margin;
+        rowVals.forEach((val, rIdx) => {
+          doc
+            .font("Helvetica")
+            .fontSize(6.2)
+            .fillColor(COLORS.primary)
+            .text(val, rX + 4, curTY + 3.5, { width: colWidths[rIdx] - 8, align: rIdx >= 4 ? "right" : "left" });
+          rX += colWidths[rIdx];
+        });
+
+        curTY += tRowH;
+      });
+
+      doc.y = curTY + 6;
+
+      doc
+        .font("Helvetica-Oblique")
+        .fontSize(6.8)
+        .fillColor(COLORS.muted)
+        .text("Detailed finding cards with side-by-side evidence frames continue on next page →", margin, doc.y, { align: "right" });
+
+      // =========================================================
+      // PAGE 2+: DETAILED FINDINGS CARDS (WIDOW CONTROL)
+      // =========================================================
+      doc.addPage();
+      doc.y = 48;
+
+      sectionHeading("Detailed Findings & Evidence");
+
+      const cardH = 212; // Full card height with two ~215x121 pt thumbnails + detail line
+
+      events.forEach((ev, eIdx) => {
+        // Widow control: move entire card to next page if it doesn't fit
+        ensureSpace(cardH);
+
+        const cardY = doc.y;
         const conf = classifyConfidence(ev);
 
-        // Check if block fits on current page (need ~80 pt); if not, add new page
-        if (doc.y > pageHeight - 130) {
-          doc.addPage();
-          doc.y = 56;
-        }
-
-        const blockY = doc.y;
-        const blockH = 70;
-
-        // Background box
+        // Card Container
         doc
-          .roundedRect(margin, blockY, contentWidth, blockH, 4)
+          .roundedRect(margin, cardY, contentWidth, cardH, 4)
           .fillAndStroke(COLORS.cardBg, COLORS.border);
 
         // Coloured left bar
         const barColor = conf.level === "High" ? COLORS.redBorder : COLORS.amberBorder;
         doc
-          .rect(margin, blockY, 4.5, blockH)
+          .rect(margin, cardY, 5, cardH)
           .fill(barColor);
 
-        // Header line: Friendly title + time range + frame range
+        // Number Badge
+        const badgeR = 8;
+        const badgeX = margin + 17;
+        const badgeY = cardY + 14;
+        doc
+          .save()
+          .circle(badgeX, badgeY, badgeR)
+          .fill(barColor)
+          .fillColor("#ffffff")
+          .font("Helvetica-Bold")
+          .fontSize(8)
+          .text(String(eIdx + 1), badgeX - badgeR, badgeY - 5, { width: badgeR * 2, align: "center" })
+          .restore();
+
+        // Title and Timestamps
         const friendlyTitle = getFriendlyEditName(ev.edit_type);
         const sTime = formatTime(ev.start_time);
         const eTime = formatTime(ev.end_time);
-        const timeRangeStr = ev.start_frame === ev.end_frame ? `${sTime} (Frame ${ev.start_frame})` : `${sTime} - ${eTime} (Frames ${ev.start_frame} - ${ev.end_frame})`;
+        const timeRangeStr =
+          ev.start_frame === ev.end_frame
+            ? `${sTime} (Frame ${ev.start_frame})`
+            : `${sTime} – ${eTime} (Frames ${ev.start_frame}–${ev.end_frame})`;
+        const durStr = ev.duration != null ? `Duration: ${Number(ev.duration).toFixed(2)} s` : "";
 
         doc
           .fillColor(COLORS.primary)
           .font("Helvetica-Bold")
-          .fontSize(9)
-          .text(`${eIdx + 1}. ${friendlyTitle}`, margin + 12, blockY + 7, { continued: true });
+          .fontSize(9.5)
+          .text(`${friendlyTitle}`, margin + 30, cardY + 8, { continued: true });
 
         doc
           .font("Helvetica")
-          .fontSize(8)
+          .fontSize(7.5)
           .fillColor(COLORS.muted)
-          .text(`   |   ${timeRangeStr}`);
+          .text(`   |   ${timeRangeStr}${durStr ? `   |   ${durStr}` : ""}`);
 
-        // Explanatory sentence (plain language)
-        const explText = getEditExplanation(ev.edit_type);
+        // Confidence Pill on upper right
+        const pillText = conf.label;
+        const pillW = doc.widthOfString(pillText, { fontSize: 6.8, font: "Helvetica-Bold" }) + 10;
+        const pillX = margin + contentWidth - pillW - 10;
+        const pillY = cardY + 7;
+        doc
+          .roundedRect(pillX, pillY, pillW, 13, 3)
+          .fillAndStroke(conf.bg, conf.color);
+        doc
+          .fillColor(conf.text)
+          .font("Helvetica-Bold")
+          .fontSize(6.8)
+          .text(pillText, pillX + 5, pillY + 3);
+
+        // Hedged description sentence
+        const hedgedText = getHedgedExplanation(ev.edit_type);
         doc
           .fillColor(COLORS.secondary)
           .font("Helvetica")
-          .fontSize(7.5)
-          .text(explText, margin + 12, blockY + 22, { width: 335 });
+          .fontSize(7.2)
+          .text(hedgedText, margin + 14, cardY + 24, { width: contentWidth - 28 });
 
-        // Confidence badge (no scores!)
-        const badgeText = conf.label; // "High confidence", "Medium confidence", or "Manual review needed"
-        const badgeBg = conf.bg;
-        const badgeBorder = conf.color;
-        const badgeTextColor = conf.text;
-
-        const badgeW = doc.widthOfString(badgeText, { fontSize: 7, font: "Helvetica-Bold" }) + 10;
-        const badgeX = margin + 12;
-        const badgeY = blockY + 49;
-
+        // Detail line: edit type, confidence %, reliability, threshold mode
         doc
-          .roundedRect(badgeX, badgeY, badgeW, 14, 3)
-          .fillAndStroke(badgeBg, badgeBorder);
-
-        doc
-          .fillColor(badgeTextColor)
+          .fillColor(COLORS.primary)
           .font("Helvetica-Bold")
-          .fontSize(7)
-          .text(badgeText, badgeX + 5, badgeY + 3.5);
+          .fontSize(6.8)
+          .text(
+            `Edit type: ${friendlyTitle}   |   Confidence: ${(normalizeConfidence(ev) * 100).toFixed(0)}%   |   Reliability: ${conf.level}   |   Threshold mode: ${thresholdModeStr}`,
+            margin + 14,
+            cardY + 40,
+            { width: contentWidth - 28, lineBreak: false, ellipsis: true }
+          );
 
-        // Two Evidence Thumbnails (Before & After frames)
+        // Two Larger Evidence Thumbnails (~215x121 pt, 16:9 aspect preserved)
+        const thumbW = 215;
+        const thumbH = 121;
+        const thumb1X = margin + 20;
+        const thumb2X = margin + contentWidth - thumbW - 20;
+        const thumbY = cardY + 53;
+
         const ef = ev.extracted_frames || {};
         const beforeInfo = ef.before || ef.before_start || ef.junction;
         const afterInfo = ef.after || ef.after_start || ef.after_end || ef.end;
 
-        const thumbW = 70;
-        const thumbH = 44;
-        const thumb1X = margin + contentWidth - 2 * thumbW - 20;
-        const thumb2X = margin + contentWidth - thumbW - 10;
-        const thumbY = blockY + 11;
-
-        const renderThumb = (fInfo, xPos, labelFallback) => {
-          // Dark background box
+        const renderLargeThumb = (fInfo, xPos, defaultRole) => {
           doc
-            .roundedRect(xPos, thumbY, thumbW, thumbH, 2)
+            .roundedRect(xPos, thumbY, thumbW, thumbH, 3)
             .fillAndStroke("#0f172a", COLORS.borderDark);
 
           const imgPath = findFramePath(fInfo);
           if (imgPath) {
             try {
-              doc.image(imgPath, xPos, thumbY, {
-                fit: [thumbW, thumbH],
+              doc.image(imgPath, xPos + 1, thumbY + 1, {
+                fit: [thumbW - 2, thumbH - 2],
                 align: "center",
                 valign: "center",
               });
             } catch {
-              drawPlaceholderText(xPos, labelFallback);
+              drawPlaceholder(xPos, defaultRole);
             }
           } else {
-            drawPlaceholderText(xPos, labelFallback);
+            drawPlaceholder(xPos, defaultRole);
           }
 
-          const frameNum = fInfo?.frame != null ? `Frame ${fInfo.frame}` : labelFallback;
+          // Caption: "Before – frame N – mm:ss.s" or "After – frame N – mm:ss.s"
+          const fNum = fInfo?.frame != null ? fInfo.frame : (defaultRole === "Before" ? ev.start_frame : ev.end_frame);
+          const fTime = fInfo?.timestamp != null ? formatTime(fInfo.timestamp) : (defaultRole === "Before" ? sTime : eTime);
+          const caption = `${defaultRole} – frame ${fNum} – ${fTime}`;
+
           doc
-            .font("Helvetica")
-            .fontSize(6.5)
-            .fillColor(COLORS.muted)
-            .text(frameNum, xPos, thumbY + thumbH + 2, { width: thumbW, align: "center" });
+            .font("Helvetica-Bold")
+            .fontSize(6.8)
+            .fillColor(COLORS.secondary)
+            .text(caption, xPos, thumbY + thumbH + 4, { width: thumbW, align: "center" });
         };
 
-        const drawPlaceholderText = (xPos, label) => {
+        const drawPlaceholder = (xPos, defaultRole) => {
           doc
             .font("Helvetica")
-            .fontSize(6.5)
+            .fontSize(7)
             .fillColor(COLORS.muted)
-            .text(label, xPos, thumbY + 18, { width: thumbW, align: "center" });
+            .text("Evidence frame not archived", xPos, thumbY + thumbH / 2 - 5, { width: thumbW, align: "center" });
         };
 
-        renderThumb(beforeInfo, thumb1X, "Before");
-        renderThumb(afterInfo, thumb2X, "After");
+        renderLargeThumb(beforeInfo, thumb1X, "Before");
+        renderLargeThumb(afterInfo, thumb2X, "After");
 
-        doc.y = blockY + blockH + 6;
-      }
-    }
+        doc.y = cardY + cardH + 9;
+      });
 
-    doc.y += 4;
+      // Thresholds, Scope & Sign-off on final page
+      renderCandidateList();
+      ensureSpace(160);
 
-    // ─────────────────────────────────────────────────────────
-    // 5. SCOPE & HOW TO READ THIS REPORT
-    // ─────────────────────────────────────────────────────────
-    if (doc.y > pageHeight - 190) {
-      doc.addPage();
-      doc.y = 56;
-    }
-
-    sectionTitle("Scope & Guidance");
-
-    const scopeBoxY = doc.y;
-    const scopeBoxH = 82;
-    const colW = (contentWidth - 12) / 2;
-
-    // Box 1: Covers
-    doc
-      .roundedRect(margin, scopeBoxY, colW, scopeBoxH, 4)
-      .fillAndStroke(COLORS.cardBg, COLORS.border);
-
-    doc
-      .fillColor(COLORS.primary)
-      .font("Helvetica-Bold")
-      .fontSize(8)
-      .text("What this check covers", margin + 8, scopeBoxY + 7);
-
-    const coversList = [
-      "- Cuts (direct scene changes and same-shot deletions)",
-      "- Segment insertions (foreign clip splices)",
-      "- Repeated segments (frame duplication and loops)",
-      "- Dropped frames (bursts of skipped frames)",
-      "- Regular frame removal (periodic motion cadence)",
-    ];
-    let listY = scopeBoxY + 20;
-    coversList.forEach((item) => {
+      // Thresholds block
+      const confBoxY = doc.y;
+      const confBoxH = 64;
       doc
-        .font("Helvetica")
-        .fontSize(7)
-        .fillColor(COLORS.secondary)
-        .text(item, margin + 8, listY);
-      listY += 11;
-    });
+        .roundedRect(margin, confBoxY, contentWidth, confBoxH, 3)
+        .fillAndStroke(COLORS.cardBg, COLORS.border);
 
-    // Box 2: Does not cover
-    const col2X = margin + colW + 12;
-    doc
-      .roundedRect(col2X, scopeBoxY, colW, scopeBoxH, 4)
-      .fillAndStroke(COLORS.cardBg, COLORS.border);
-
-    doc
-      .fillColor(COLORS.primary)
-      .font("Helvetica-Bold")
-      .fontSize(8)
-      .text("What it does not cover", col2X + 8, scopeBoxY + 7);
-
-    const notCoversList = [
-      "- Audio track alteration or silence edits",
-      "- Color grading, lighting changes, or filters",
-      "- Reverse playback without temporal discontinuities",
-      "- AI-generated deepfakes / synthetic face swaps",
-      "- Edits that leave no visible temporal motion jump",
-    ];
-    listY = scopeBoxY + 20;
-    notCoversList.forEach((item) => {
-      doc
-        .font("Helvetica")
-        .fontSize(7)
-        .fillColor(COLORS.secondary)
-        .text(item, col2X + 8, listY);
-      listY += 11;
-    });
-
-    doc.y = scopeBoxY + scopeBoxH + 6;
-
-    // How to Read this Report (4 Bullets)
-    const bulletsBoxY = doc.y;
-    const bulletsBoxH = 48;
-
-    doc
-      .roundedRect(margin, bulletsBoxY, contentWidth, bulletsBoxH, 4)
-      .fillAndStroke(COLORS.cardBg, COLORS.border);
-
-    doc
-      .fillColor(COLORS.primary)
-      .font("Helvetica-Bold")
-      .fontSize(8)
-      .text("How to read this report", margin + 8, bulletsBoxY + 5.5);
-
-    const bullets = [
-      "1. Not detecting an edit does not prove the video is authentic; detecting one is an indication that needs human review.",
-      "2. High confidence indicates strong mathematical and visual evidence of a temporal jump or content manipulation.",
-      "3. Manual review needed flags subtle discontinuities that may stem from natural camera motion or compression artifacts.",
-      "4. All flagged timestamps and evidence frames should be cross-examined against original unedited source material.",
-    ];
-
-    let bY = bulletsBoxY + 16.5;
-    bullets.forEach((bText) => {
-      doc
-        .font("Helvetica")
-        .fontSize(6.8)
-        .fillColor(COLORS.secondary)
-        .text(bText, margin + 8, bY, { width: contentWidth - 16 });
-      bY += 7.2;
-    });
-
-    doc.y = bulletsBoxY + bulletsBoxH + 8;
-
-    // ─────────────────────────────────────────────────────────
-    // 6. SIGN-OFF BLOCK WITH BLANK LINES
-    // ─────────────────────────────────────────────────────────
-    if (doc.y > pageHeight - 85) {
-      doc.addPage();
-      doc.y = 56;
-    }
-
-    sectionTitle("Analyst Review & Verification");
-
-    const signY = doc.y;
-    const signH = 36;
-
-    doc
-      .roundedRect(margin, signY, contentWidth, signH, 4)
-      .fillAndStroke(COLORS.cardBg, COLORS.border);
-
-    const signFieldW = (contentWidth - 40) / 4;
-    const signFields = ["Reviewed by", "Role", "Date", "Signature"];
-
-    signFields.forEach((fName, idx) => {
-      const fX = margin + 10 + idx * (signFieldW + 6);
       doc
         .font("Helvetica-Bold")
         .fontSize(7)
-        .fillColor(COLORS.secondary)
-        .text(`${fName}:`, fX, signY + 6);
+        .fillColor(COLORS.primary)
+        .text("Classifier Configuration & Forensic Thresholds", margin + 8, confBoxY + 5);
 
-      // Blank line
-      doc
-        .moveTo(fX, signY + 25)
-        .lineTo(fX + signFieldW - 4, signY + 25)
-        .strokeColor(COLORS.borderDark)
-        .lineWidth(0.8)
-        .stroke();
-    });
+      const confLines = [
+        "• Confidence = Stage 2 class probability. Reliability = low if confidence < 50%, else by class (scene cut / insertion: high; repeated segment: medium; same-shot cut, dropped frames, possible edit: low)",
+        `• Threshold mode: ${thresholdModeStr} (strict / balanced / sensitive scale the per-class decision thresholds)`,
+        `• Active Model Set: ${summary.model_set || "Not recorded"} (${summary.training_data_description || "Not recorded"})`,
+      ];
+      let cY = confBoxY + 16;
+      confLines.forEach((cline) => {
+        doc.font("Helvetica").fontSize(6.2).fillColor(COLORS.secondary).text(cline, margin + 8, cY);
+        cY += 9.5;
+      });
+      doc.y = confBoxY + confBoxH + 8;
 
-    // ─────────────────────────────────────────────────────────
-    // 7. RUNNING HEADERS & FOOTERS ON ALL PAGES
-    // ─────────────────────────────────────────────────────────
+      renderScopeAndGuidance();
+      renderSignOffBlock();
+    }
+
+    // =========================================================
+    // RUNNING HEADER & FOOTER ON EVERY PAGE
+    // =========================================================
     const range = doc.bufferedPageRange();
 
     for (let pIdx = range.start; pIdx < range.start + range.count; pIdx++) {
       doc.switchToPage(pIdx);
 
-      // Temporarily clear bottom margin so footer text does not trigger auto-page-add
       const savedBottomMargin = doc.page.margins.bottom;
       doc.page.margins.bottom = 0;
 
-      // Header
+      // 1. Top Header Bar (Brand Indigo Bar, 32 pt height)
+      doc
+        .rect(0, 0, pageWidth, 32)
+        .fill(COLORS.brandIndigoDark);
+
+      // VideoGuard Vector Brand Logo: Camera inside rounded rectangle
+      const iconX = margin;
+      const iconY = 7;
+      const iconSize = 18;
+      const iconR = 4;
+
+      doc
+        .save()
+        .roundedRect(iconX, iconY, iconSize, iconSize, iconR)
+        .fill(COLORS.brandViolet);
+
+      // Camera body (white rounded rect)
+      const camX = iconX + 3.5;
+      const camY = iconY + 5;
+      const camW = 7.5;
+      const camH = 7.5;
+      doc
+        .roundedRect(camX, camY, camW, camH, 1.2)
+        .fill("#ffffff");
+
+      // Camera lens triangle
+      doc
+        .moveTo(camX + camW + 0.6, camY + 1.8)
+        .lineTo(camX + camW + 3.2, camY + 0.5)
+        .lineTo(camX + camW + 3.2, camY + camH - 0.5)
+        .lineTo(camX + camW + 0.6, camY + camH - 1.8)
+        .closePath()
+        .fill("#ffffff")
+        .restore();
+
+      // Brand Title & Tagline
       doc
         .font("Helvetica-Bold")
-        .fontSize(8.5)
-        .fillColor(COLORS.primary)
-        .text("VideoGuard - Video Edit Analysis Report", margin, 32, { lineBreak: false });
+        .fontSize(9.5)
+        .fillColor("#ffffff")
+        .text("VideoGuard", iconX + iconSize + 6, 9.5, { continued: true });
+      doc
+        .font("Helvetica")
+        .fontSize(8)
+        .fillColor("#cbd5e1")
+        .text("  |  Forensic Video Edit Analysis Report", { lineBreak: false });
 
+      // Header Right: Report ID & Generation Time
+      const genShortUtc = formatUtcAndPkt(genDate).split(" (")[0];
       doc
         .font("Helvetica-Bold")
-        .fontSize(8.5)
-        .fillColor(COLORS.secondary)
-        .text(`Report ID: ${reportId}`, margin, 32, { width: contentWidth, align: "right", lineBreak: false });
-
+        .fontSize(8)
+        .fillColor("#ffffff")
+        .text(`Report ID: ${reportId}`, margin, 6.5, { width: contentWidth, align: "right", lineBreak: false });
       doc
-        .moveTo(margin, 44)
-        .lineTo(margin + contentWidth, 44)
+        .font("Helvetica")
+        .fontSize(6.8)
+        .fillColor("#94a3b8")
+        .text(`Generated: ${genShortUtc}`, margin, 17, { width: contentWidth, align: "right", lineBreak: false });
+
+      // 2. Footer Divider Line
+      doc
+        .moveTo(margin, pageHeight - 30)
+        .lineTo(margin + contentWidth, pageHeight - 30)
         .strokeColor(COLORS.border)
-        .lineWidth(0.75)
+        .lineWidth(0.5)
         .stroke();
 
-      // Footer divider line
-      doc
-        .moveTo(margin, pageHeight - 34)
-        .lineTo(margin + contentWidth, pageHeight - 34)
-        .strokeColor(COLORS.border)
-        .lineWidth(0.75)
-        .stroke();
-
-      // Footer Left
+      // Footer Left: Disclaimer
       doc
         .font("Helvetica-Oblique")
-        .fontSize(7)
+        .fontSize(6.5)
         .fillColor(COLORS.muted)
-        .text("Experimental analysis - not a legal certificate", margin, pageHeight - 26, { lineBreak: false });
+        .text("Experimental analysis - not a legal certificate", margin, pageHeight - 22, { lineBreak: false });
 
-      // Footer Center: SHA-256 (first 12 chars)
-      const shaStr = summary.file_sha256 ? `${summary.file_sha256.substring(0, 12)}...` : "Not recorded";
+      // Footer Center: First 12 characters of SHA-256
+      const shaFooterStr = summary.file_sha256 ? summary.file_sha256.substring(0, 12) : "Not recorded";
+      doc
+        .font("Courier")
+        .fontSize(6.5)
+        .fillColor(COLORS.muted)
+        .text(`SHA-256: ${shaFooterStr}`, margin, pageHeight - 22, { width: contentWidth, align: "center", lineBreak: false });
+
+      // Footer Right: Page X of Y
       doc
         .font("Helvetica")
-        .fontSize(7)
+        .fontSize(6.5)
         .fillColor(COLORS.muted)
-        .text(`SHA-256: ${shaStr}`, margin, pageHeight - 26, { width: contentWidth, align: "center", lineBreak: false });
-
-      // Footer Right: Page x of y
-      doc
-        .font("Helvetica")
-        .fontSize(7)
-        .fillColor(COLORS.muted)
-        .text(`Page ${pIdx + 1} of ${range.count}`, margin, pageHeight - 26, { width: contentWidth, align: "right", lineBreak: false });
+        .text(`Page ${pIdx + 1} of ${range.count}`, margin, pageHeight - 22, { width: contentWidth, align: "right", lineBreak: false });
 
       doc.page.margins.bottom = savedBottomMargin;
     }

@@ -1,0 +1,256 @@
+{
+  "clean_real_total_windows": 18039,
+  "clean_real_csvted_windows": 16681,
+  "clean_real_viffd_windows": 1358,
+  "clean_synth_total_windows": 6667,
+  "missing_real_files": 0,
+  "missing_synth_files": 0,
+  "discriminator_real_vs_synth": {
+    "balanced_accuracy_pct": 67.28,
+    "std_pct": 4.24,
+    "per_fold_pct": [
+      63.63,
+      64.7,
+      71.77,
+      63.22,
+      73.06
+    ],
+    "top_features": [
+      [
+        "self_best_lag",
+        0.3138
+      ],
+      [
+        "self_min_dist",
+        0.0999
+      ],
+      [
+        "edge_diff",
+        0.0808
+      ],
+      [
+        "hsv_hist_diff",
+        0.0653
+      ],
+      [
+        "pixel_mad",
+        0.0573
+      ],
+      [
+        "orb_ratio",
+        0.0427
+      ],
+      [
+        "ctx_hsv",
+        0.0371
+      ],
+      [
+        "ssim_dist",
+        0.0346
+      ],
+      [
+        "flow_mag",
+        0.0321
+      ],
+      [
+        "self_lag_run",
+        0.025
+      ]
+    ],
+    "n_samples_each": 5000
+  },
+  "discriminator_viffd_vs_csvted": {
+    "balanced_accuracy_pct": 73.24,
+    "std_pct": 4.98,
+    "per_fold_pct": [
+      68.38,
+      69.06,
+      75.71,
+      71.27,
+      81.79
+    ],
+    "top_features": [
+      [
+        "edge_diff",
+        0.188
+      ],
+      [
+        "hsv_hist_diff",
+        0.0929
+      ],
+      [
+        "pixel_mad",
+        0.0719
+      ],
+      [
+        "self_min_dist",
+        0.0644
+      ],
+      [
+        "ctx_hsv",
+        0.0637
+      ],
+      [
+        "rob_orb",
+        0.0513
+      ],
+      [
+        "ssim_dist",
+        0.0467
+      ],
+      [
+        "ctx_flow",
+        0.0433
+      ],
+      [
+        "orb_ratio",
+        0.0419
+      ],
+      [
+        "rob_phash",
+        0.036
+      ]
+    ],
+    "n_samples_each": 1358
+  },
+  "window_counts_by_fold": {
+    "fold_1": {
+      "real_cached": {
+        "original": 4013,
+        "buffer_ignore": 745,
+        "deletion": 175,
+        "duplication": 352,
+        "ignore": 945,
+        "insertion": 120
+      },
+      "real_unique": {
+        "original": 3497,
+        "buffer_ignore": 677,
+        "deletion": 175,
+        "duplication": 352,
+        "ignore": 605,
+        "insertion": 40
+      },
+      "synthetic": {
+        "original": 1467,
+        "buffer_ignore": 983,
+        "deletion": 160,
+        "insertion": 246,
+        "scene_cut": 160,
+        "frame_drop": 250
+      }
+    },
+    "fold_2": {
+      "real_cached": {
+        "deletion": 172,
+        "buffer_ignore": 670,
+        "original": 3387,
+        "duplication": 234,
+        "ignore": 785,
+        "insertion": 117
+      },
+      "real_unique": {
+        "deletion": 172,
+        "buffer_ignore": 598,
+        "original": 2775,
+        "duplication": 234,
+        "ignore": 451,
+        "insertion": 39
+      },
+      "synthetic": {
+        "original": 1262,
+        "deletion": 160,
+        "buffer_ignore": 993,
+        "insertion": 259,
+        "scene_cut": 160,
+        "frame_drop": 247
+      }
+    },
+    "fold_3": {
+      "real_cached": {
+        "buffer_ignore": 711,
+        "deletion": 169,
+        "original": 3075,
+        "duplication": 401,
+        "ignore": 512,
+        "insertion": 69
+      },
+      "real_unique": {
+        "buffer_ignore": 679,
+        "deletion": 169,
+        "original": 2555,
+        "duplication": 401,
+        "ignore": 280,
+        "insertion": 23
+      },
+      "synthetic": {
+        "original": 1424,
+        "buffer_ignore": 999,
+        "deletion": 160,
+        "insertion": 269,
+        "scene_cut": 160,
+        "frame_drop": 246
+      }
+    },
+    "fold_4": {
+      "real_cached": {
+        "original": 3772,
+        "buffer_ignore": 1138,
+        "deletion": 252,
+        "duplication": 621,
+        "ignore": 604,
+        "insertion": 75
+      },
+      "real_unique": {
+        "original": 3474,
+        "buffer_ignore": 1090,
+        "deletion": 252,
+        "duplication": 621,
+        "ignore": 434,
+        "insertion": 25
+      },
+      "synthetic": {
+        "original": 1166,
+        "buffer_ignore": 932,
+        "deletion": 159,
+        "insertion": 263,
+        "scene_cut": 160,
+        "frame_drop": 244
+      }
+    },
+    "fold_5": {
+      "real_cached": {
+        "buffer_ignore": 993,
+        "deletion": 270,
+        "original": 3792,
+        "duplication": 513,
+        "ignore": 398,
+        "insertion": 39
+      },
+      "real_unique": {
+        "buffer_ignore": 969,
+        "deletion": 270,
+        "original": 3700,
+        "duplication": 513,
+        "ignore": 334,
+        "insertion": 13
+      },
+      "synthetic": {
+        "original": 1348,
+        "buffer_ignore": 981,
+        "deletion": 160,
+        "insertion": 260,
+        "scene_cut": 160,
+        "frame_drop": 243
+      }
+    }
+  },
+  "disk_usage_mb": {
+    "synthetic_v3_cache_mb": 15.74,
+    "real_recompressed_cache_mb": 26.0,
+    "test_sets_cache_mb": 1.66,
+    "features_cache_total_mb": 43.4,
+    "synthetic_dataset_v3_videos_mb": 147.26,
+    "total_disk_mb": 190.66
+  }
+}
